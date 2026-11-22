@@ -1,0 +1,157 @@
+{
+ "parents": [
+  "acfail_s100",
+  "acfail_s101",
+  "acfail_s102",
+  "acfail_s103",
+  "acfail_s104",
+  "acfail_s105",
+  "acfail_s106",
+  "acfail_s107",
+  "acfail_s108",
+  "acfail_s109",
+  "acfail_s110",
+  "acfail_s111",
+  "acfail_s112",
+  "acfail_s113",
+  "acfail_s114",
+  "acfail_s115",
+  "acfail_s116",
+  "acfail_s117",
+  "acfail_s118",
+  "acfail_s119"
+ ],
+ "inclusion": {
+  "acfail_s100": {
+   "name": "acfail_s100",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acfail_s101": {
+   "name": "acfail_s101",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acfail_s102": {
+   "name": "acfail_s102",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acfail_s103": {
+   "name": "acfail_s103",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acfail_s104": {
+   "name": "acfail_s104",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acfail_s105": {
+   "name": "acfail_s105",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acfail_s106": {
+   "name": "acfail_s106",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acfail_s107": {
+   "name": "acfail_s107",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acfail_s108": {
+   "name": "acfail_s108",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acfail_s109": {
+   "name": "acfail_s109",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acfail_s110": {
+   "name": "acfail_s110",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acfail_s111": {
+   "name": "acfail_s111",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acfail_s112": {
+   "name": "acfail_s112",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acfail_s113": {
+   "name": "acfail_s113",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acfail_s114": {
+   "name": "acfail_s114",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acfail_s115": {
+   "name": "acfail_s115",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acfail_s116": {
+   "name": "acfail_s116",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acfail_s117": {
+   "name": "acfail_s117",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acfail_s118": {
+   "name": "acfail_s118",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acfail_s119": {
+   "name": "acfail_s119",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acfail_s120": {
+   "name": "acfail_s120",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acfail_s121": {
+   "name": "acfail_s121",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acfail_s122": {
+   "name": "acfail_s122",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acfail_s123": {
+   "name": "acfail_s123",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acfail_s124": {
+   "name": "acfail_s124",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acfail_s125": {
+   "name": "acfail_s125",
+   "float": 0.0,
+   "quantized": 0.0
+  }
+ },
+ "rejected": []
+}

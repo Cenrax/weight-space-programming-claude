@@ -34,11 +34,11 @@ from harness.logging_utils import LOGS_DIR, read_result  # noqa: E402
 
 OUT = LOGS_DIR / "st_shift"
 STRESS = ROOT / "checkpoints" / "stress"
-ENV = {"mc": "MountainCar-v0", "ll": "LunarLander-v3"}
+ENV = {"mc": "MountainCar-v0", "ll": "LunarLander-v3", "ac": "Acrobot-v1"}
 
 
 def parents():
-    return json.loads((ROOT / "experiments/stress/parents.json").read_text())["parents"]
+    return json.loads((ROOT / "experiments/stress" / os.environ.get("WSP_PARENTS", "parents.json")).read_text())["parents"]
 
 
 def fix_policy(parent: str, arm: str, exp: str = "st_fix") -> str | None:
@@ -57,7 +57,8 @@ def jobs(families: list[str]) -> list[tuple[str, str, str | None]]:
             out.append((f"claude_fix/{p}", env, pp))
         if "claude_fix_combo" in families and (pp := fix_policy(p, "combo")):
             out.append((f"claude_fix_combo/{p}", env, pp))
-        for fam, exp in (("claude_fix_sonnet5", "st_fix_sonnet5"), ("claude_fix_fable51", "st_fix_fable51")):
+        for fam, exp in (("claude_fix_sonnet5", "st_fix_sonnet5"), ("claude_fix_fable51", "st_fix_fable51"),
+                         ("claude_fix_ac", "st_fix_ac")):
             if fam in families and (pp := fix_policy(p, "id", exp)):
                 out.append((f"{fam}/{p}", env, pp))
         for fam in ("ppo_ft", "cmaes"):
@@ -67,6 +68,8 @@ def jobs(families: list[str]) -> list[tuple[str, str, str | None]]:
             out.append((f"parent/{p}", env, f"checkpoints/stress/fix_inputs/{p}_id.pt"))
     if "heuristic" in families:
         out += [("heuristic/mc", ENV["mc"], None), ("heuristic/ll", ENV["ll"], None)]
+    if "heuristic_ac" in families:
+        out += [("heuristic/ac", ENV["ac"], None)]
     if "exp4_fix" in families:
         for d in sorted((LOGS_DIR / "exp4").glob("*-a*")):
             if (d / "edited.pt").exists():

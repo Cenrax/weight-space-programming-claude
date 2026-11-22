@@ -117,7 +117,8 @@ def prepare() -> None:
             m = dict(meta, arch=T.arch_of(sdx), notes=f"ST2 arm {arm} of {p} (quantized to 0.001"
                      + (f", combo seed {transform_seed(p)})" if arm == "combo" else ")"))
             arm_ckpt(p, arm).with_suffix(".json").write_text(json.dumps(m, indent=1))
-    (ARMDIR / "equivalence.json").write_text(json.dumps(report, indent=1))
+    out = "equivalence.json" if os.environ.get("WSP_PARENTS", "parents.json") == "parents.json" else "equivalence_ac.json"
+    (ARMDIR / out).write_text(json.dumps(report, indent=1))
 
 
 # ----------------------------------------------------------------------------- prompt / call / grade

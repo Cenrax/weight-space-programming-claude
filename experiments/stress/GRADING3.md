@@ -126,4 +126,19 @@ Caps are raised only to complete the pre-registered n, and any raise is logged.
 
 ## Changes
 
-(none yet)
+- **2026-11-23 03:40, `ppo_ft` calibration outcome and an added reference (before any round-3 API call).**
+
+  *Calibration.* `acfail_s124/125` fine-tuned with true-reward PPO scored 0% at 100k, 250k, 500k and 1M. All episodes
+  time out: PPO does not leave the confident `ac_spin` policy. By the rule above, the `ppo_ft` cap is **1M**. All 20
+  parents are run as pre-registered, and the R3-1 primary is reported as specified.
+
+  *Why a reference is added.* If `ppo_ft` fails nominally, the primary contrast mostly measures nominal repair success
+  rather than robustness.
+
+  *The reference.* `ppo_scratch` = the final true-reward PPO policies of the 16 shared-recipe runs (seeds 500–515,
+  1M steps), already trained for R3-A, so no new training is needed. They are evaluated on the same shift grid.
+  - Contrast: Claude S_shift vs `ppo_scratch` S_shift, **unpaired** (Mann–Whitney U, two-sided).
+  - Also reported: drop = nominal − S_shift for each group.
+  - The reference is labelled secondary. It was decided after seeing only the calibration of reserved networks, and
+    before any round-3 Claude call.
+
