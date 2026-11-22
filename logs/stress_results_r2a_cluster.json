@@ -1,0 +1,30 @@
+{
+ "opus": {
+  "runs": 12,
+  "runs_more_errors": 10,
+  "runs_fewer": 0,
+  "sign_p": 0.001953125
+ },
+ "sonnet": {
+  "runs": 12,
+  "runs_more_errors": 6,
+  "runs_fewer": 0,
+  "sign_p": 0.03125
+ },
+ "fable": {
+  "runs": 12,
+  "runs_more_errors": 8,
+  "runs_fewer": 0,
+  "sign_p": 0.0078125
+ },
+ "fable_pass_only": {
+  "n": 12,
+  "err_none": 0,
+  "err_fa": 8,
+  "mcnemar": {
+   "wrong_only_treatment": 8,
+   "wrong_only_control": 0,
+   "exact_p": 0.0078125
+  }
+ }
+}

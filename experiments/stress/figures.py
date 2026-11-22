@@ -49,7 +49,7 @@ def style(ax):
 def fig_shift(env: str, out: Path):
     axes_ = list(GRID[ENVID[env]])
     ps = [p for p in parents() if p.startswith(env)]
-    fig, axs = plt.subplots(1, len(axes_), figsize=(6.75, 1.75), sharey=True)
+    fig, axs = plt.subplots(1, len(axes_), figsize=(6.75, 1.5), sharey=True)
     for ax, axis in zip(axs, axes_):
         levels = [0.0] + list(GRID[ENVID[env]][axis])
         nominal_x = {"force": 1.0, "engine": 1.0, "gravity": (1.0 if env == "mc" else -10.0), "wind": 0.0}.get(axis, 0.0)
