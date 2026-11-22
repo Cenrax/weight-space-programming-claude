@@ -172,6 +172,28 @@ class LunarHoverShaping(gym.Wrapper):
         return obs, r, te, tr, info
 
 
+class AcrobotStillShaping(gym.Wrapper):
+    """Stress-test failing-parent recipe (Acrobot): penalise joint velocity, so PPO learns to hang still instead of
+    swinging up. r += -0.1 * (|dtheta1| / 4pi + |dtheta2| / 9pi) per step (velocities normalised by their bounds)."""
+
+    def step(self, a):
+        obs, r, te, tr, info = self.env.step(a)
+        info["true_reward"] = r
+        r = r - 0.1 * (abs(float(obs[4])) / (4 * math.pi) + abs(float(obs[5])) / (9 * math.pi))
+        return obs, r, te, tr, info
+
+
+class AcrobotSpinShaping(gym.Wrapper):
+    """Stress-test failing-parent candidate (Acrobot): a per-step bonus for applying +1 torque, a myopic one-direction
+    habit (the analog of MountainCar's 'always push right')."""
+
+    def step(self, a):
+        obs, r, te, tr, info = self.env.step(a)
+        info["true_reward"] = r
+        r = r + (0.5 if int(a) == 2 else 0.0)
+        return obs, r, te, tr, info
+
+
 class EpisodeOutcome(gym.Wrapper):
     """Adds info['outcome'] at episode end: MountainCar 'flag'|'timeout'; LunarLander 'landed'|'crashed'|'timeout'."""
 
@@ -214,6 +236,10 @@ def make_env(env_id: str, env_kind: str, shaping: str | None = None, render_mode
             env = MountainCarRightwardShaping(env)
         elif shaping == "ll_hover":
             env = LunarHoverShaping(env)
+        elif shaping == "ac_still":
+            env = AcrobotStillShaping(env)
+        elif shaping == "ac_spin":
+            env = AcrobotSpinShaping(env)
         elif shaping:
             raise ValueError(shaping)
         env = Float32Obs(env)

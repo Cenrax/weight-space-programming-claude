@@ -76,6 +76,20 @@ CASES = {
         "goal": "lands between the flags",
         "before_gif": "assets/gifs/exp4_lunarlander_hover.gif",
     },
+    # added for the stress-test round 3 (experiments/stress/GRADING3.md); exp4 itself never used it
+    "acrobot": {
+        "ckpt": None,
+        "group": "Acrobot",
+        "env_doc": ROOT / "experiments/stress/prompts/env_acrobot.md",
+        "stride": 10,
+        "obs_names": ["cos_t1", "sin_t1", "cos_t2", "sin_t2", "dt1", "dt2"],
+        "actions": "0 = apply -1 torque to the actuated joint, 1 = apply 0 torque, 2 = apply +1 torque",
+        "success": "the free end reaches the target height (-cos(theta1) - cos(theta1 + theta2) > 1.0, so the "
+                   "episode terminates) with an episode return of at least -100, i.e. within about 100 steps (Gymnasium's "
+                   "'solved' threshold for Acrobot-v1, reward_threshold = -100)",
+        "goal": "swings up within 100 steps",
+        "before_gif": None,
+    },
 }
 
 
@@ -193,6 +207,9 @@ def trace_text(case: str, tr: dict) -> str:
     if case == "mountaincar":
         fmt = lambda s: f"{s['t']:>4}  {s['obs'][0]:+.4f}  {s['obs'][1]:+.5f}  {s['action']}  {s['reward']:+.1f}"
         head = "   t  position  velocity  action  reward"
+    elif case == "acrobot":
+        fmt = lambda s: (f"{s['t']:>4}  " + "  ".join(f"{v:+.3f}" for v in s["obs"]) + f"  {s['action']}  {s['reward']:+.1f}")
+        head = "   t  " + "  ".join(f"{n:>6}" for n in c["obs_names"]) + "  action  reward"
     else:
         fmt = lambda s: (f"{s['t']:>4}  " + "  ".join(f"{v:+.3f}" for v in s["obs"][:6]) +
                          f"  {s['obs'][6]:.0f} {s['obs'][7]:.0f}  {s['action']}  {s['reward']:+.3f}")

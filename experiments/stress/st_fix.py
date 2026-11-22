@@ -40,15 +40,26 @@ MODEL = os.environ.get("WSP_MODEL", "claude-opus-5-5")
 LOG = LOGS_DIR / EXP
 STRESS = ROOT / "checkpoints" / "stress"
 ARMDIR = STRESS / "fix_inputs"
-PARENTS_FILE = ROOT / "experiments" / "stress" / "parents.json"
+PARENTS_FILE = ROOT / "experiments" / "stress" / os.environ.get("WSP_PARENTS", "parents.json")
 BUDGET_USD = float(os.environ.get("WSP_STUDY_BUDGET", 40.0))  # per-study cap (GRADING.md / GRADING2.md)
 _PRICE_X = {"claude-opus-5-5": 1.0, "claude-sonnet-5": 0.5, "claude-fable-5-1": 2.5}[MODEL]
-EST_CALL_USD = {"mountaincar": 0.35 * _PRICE_X, "lunarlander": 0.6 * _PRICE_X}
+EST_CALL_USD = {"mountaincar": 0.35 * _PRICE_X, "lunarlander": 0.6 * _PRICE_X, "acrobot": 0.6 * _PRICE_X}
 WEAK_MULT = 0.8  # R2-C: main engine at 80% power (GRADING2.md)
+WEAK_AC_MULT = 0.7  # R3-C: Acrobot motor at 70% torque (GRADING3.md)
+WEAK_AC_NOTE = ("\n\nImportant: this deployment differs from the standard environment above. The motor is 30% weaker: "
+                "AVAIL_TORQUE = [-0.7, 0.0, +0.7] instead of [-1.0, 0.0, +1]. Everything else is unchanged. Your edited "
+                "policy will be evaluated in this modified environment.")
+
+
+def weak_spec(case: str):
+    """(shift axis, level, prompt note, trace context) of the stated-shift arm for this environment."""
+    if case == "acrobot":
+        return "torque", WEAK_AC_MULT, WEAK_AC_NOTE, S._ac_torque(WEAK_AC_MULT)
+    return "engine", WEAK_MULT, WEAK_NOTE, S._ll_engine_power(WEAK_MULT)
 WEAK_NOTE = ("\n\nImportant: this deployment differs from the standard environment above. The main engine is 20% "
              "weaker: MAIN_ENGINE_POWER = 10.4 instead of 13.0. Everything else is unchanged. Your edited policy will be "
              "evaluated in this modified environment.")
-CASE_OF = {"mcfail": "mountaincar", "llfail": "lunarlander"}
+CASE_OF = {"mcfail": "mountaincar", "llfail": "lunarlander", "acfail": "acrobot"}
 _LOCK = threading.Lock()
 _RESERVED = [0.0]
 
@@ -122,12 +133,12 @@ def build_prompt(parent: str, arm: str) -> str:
     with _LOCK:  # E4.build_prompt reads the module-level CASES table
         saved = copy.deepcopy(E4.CASES[case])
         E4.CASES[case]["ckpt"] = arm_ckpt(parent, input_arm(arm))
-        ctx = S._ll_engine_power(WEAK_MULT) if arm == "weak" else contextlib.nullcontext()
+        ctx = weak_spec(case)[3] if arm == "weak" else contextlib.nullcontext()
         try:
-            if arm == "weak":  # environment doc + note; the recorded episode is run in the weak-engine env
-                assert case == "lunarlander"
+            if arm == "weak":  # environment doc + note; the recorded episode is run in the stated-shift env
+                assert case in ("lunarlander", "acrobot")
                 tmp = Path(tempfile.mkdtemp()) / "env.md"
-                tmp.write_text(saved["env_doc"].read_text().rstrip() + WEAK_NOTE + "\n")
+                tmp.write_text(saved["env_doc"].read_text().rstrip() + weak_spec(case)[2] + "\n")
                 E4.CASES[case]["env_doc"] = tmp
             with ctx:
                 return E4.build_prompt(case)
@@ -223,8 +234,9 @@ def grade(d: Path) -> dict:
         (d / "edited.json").write_text(json.dumps(dict(meta, notes=f"Claude edit of {parent} ({arm})"), indent=1))
         (d / "edits.txt").write_text(block + "\n")
         g["diff"] = wt.diff_params(base, edited)
-        nom = S.run_cell(S.net_act(sd, meta["arch"]), meta["env_id"], "engine" if arm == "weak" else "nominal",
-                         WEAK_MULT if arm == "weak" else None,
+        wax, wlv = weak_spec(case_of(parent))[:2]
+        nom = S.run_cell(S.net_act(sd, meta["arch"]), meta["env_id"], wax if arm == "weak" else "nominal",
+                         wlv if arm == "weak" else None,
                          list(range(S.NOMINAL_SEED, S.NOMINAL_SEED + S.NOMINAL_EPISODES)))
         nom.pop("per_episode_success")
         g["nominal"] = nom
@@ -249,7 +261,7 @@ def main():
     ap.add_argument("arm", nargs="?", default="id")
     ap.add_argument("--arm", dest="arms", action="append")
     ap.add_argument("--workers", type=int, default=4)
-    ap.add_argument("--env", choices=["mc", "ll"], default=None)
+    ap.add_argument("--env", choices=["mc", "ll", "ac"], default=None)
     a = ap.parse_args()
     if a.cmd == "prepare":
         prepare()

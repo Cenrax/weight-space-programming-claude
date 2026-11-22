@@ -100,7 +100,7 @@ class AskResult:
 
 # ----------------------------------------------------------------------------- ask
 
-GLOBAL_BUDGET_USD = 333.38  # hard project-wide cap: 83.38 spent before 2026-11-22 + 250 granted that day for the
+GLOBAL_BUDGET_USD = 413.38  # hard project-wide cap: 83.38 (before 2026-11-22) + 250 (2026-11-22) + 80 (2026-11-23, Acrobot) for the
                            # stress-test studies); override with WSP_BUDGET_USD
 
 

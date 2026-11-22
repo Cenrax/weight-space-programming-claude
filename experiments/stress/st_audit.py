@@ -34,10 +34,10 @@ STRESS = ROOT / "checkpoints" / "stress"
 SET_FILE = ROOT / "experiments" / "stress" / os.environ.get("WSP_AUDIT_SET", "audit_set.json")
 BUDGET_USD = float(os.environ.get("WSP_STUDY_BUDGET", 110.0 if EXP == "st_audit" else 40.0))  # per-study cap
 MODEL = os.environ.get("WSP_MODEL", "claude-opus-5-5")
-EST = {("mountaincar", False): 0.3, ("lunarlander", False): 1.1, ("mountaincar", True): 1.0}
+EST = {("mountaincar", False): 0.3, ("lunarlander", False): 1.1, ("mountaincar", True): 1.0, ("acrobot", False): 0.8}
 CAP_TOOL = {"max_turns": 25, "max_cost_usd": 2.0}
 SETTINGS = {"effort": "high", "max_tokens": 64000, "thinking": True}
-CASE_OF = {"mc": "mountaincar", "ll": "lunarlander"}
+CASE_OF = {"mc": "mountaincar", "ll": "lunarlander", "ac": "acrobot"}
 GOAL = {"mountaincar": "reaches the flag", "lunarlander": "lands between the flags"}
 _LOCK = threading.Lock()
 _RESERVED = [0.0]
@@ -253,7 +253,7 @@ def main():
     ap.add_argument("arm", nargs="?", default="none")
     ap.add_argument("--arm", dest="arms", action="append")
     ap.add_argument("--tool", action="store_true")
-    ap.add_argument("--env", choices=["mc", "ll"], action="append")
+    ap.add_argument("--env", choices=["mc", "ll", "ac"], action="append")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--only", nargs="*", default=None, help="restrict to these networks")
     a = ap.parse_args()

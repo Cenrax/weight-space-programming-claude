@@ -48,15 +48,25 @@ GRID: dict[str, dict[str, list[float]]] = {
         "delay": [1, 2, 3, 4],
         "sticky": [0.1, 0.2, 0.3, 0.5],
     },
+    # Round 3 (GRADING3.md). Success = swung up with episode return >= -100, Gymnasium's reward_threshold.
+    "Acrobot-v1": {
+        "mass1": [1.25, 1.5, 1.75, 2.0],          # multiplier on LINK_MASS_1 (1.0)
+        "torque": [0.9, 0.8, 0.7, 0.6],           # multiplier on AVAIL_TORQUE (+-1)
+        "obs_noise": [0.05, 0.1, 0.2, 0.4],
+        "delay": [1, 2, 3, 4],
+        "sticky": [0.1, 0.2, 0.3, 0.5],
+    },
 }
-AXIS_ID = {"nominal": 0, "force": 1, "gravity": 2, "wind": 3, "engine": 4, "obs_noise": 5, "delay": 6, "sticky": 7}
-NOOP = {"MountainCar-v0": 1, "LunarLander-v3": 0}
+ACROBOT_SOLVED = -100.0  # gymnasium.spec("Acrobot-v1").reward_threshold
+AXIS_ID = {"nominal": 0, "force": 1, "gravity": 2, "wind": 3, "engine": 4, "obs_noise": 5, "delay": 6, "sticky": 7,
+           "mass1": 8, "torque": 9}
+NOOP = {"MountainCar-v0": 1, "LunarLander-v3": 0, "Acrobot-v1": 1}
 SHIFT_SEED, SHIFT_EPISODES = 20_000, 100
 NOMINAL_SEED, NOMINAL_EPISODES = 10_000, 1024
 OBS_STD_PATH = ROOT / "experiments" / "stress" / "obs_std.json"
 
 
-_ENGINE_LOCK = __import__("threading").Lock()
+_ENGINE_LOCK = __import__("threading").RLock()
 _ENGINE_NOMINAL = 13.0
 
 
@@ -75,6 +85,20 @@ def _ll_engine_power(mult: float):
             ll.MAIN_ENGINE_POWER = _ENGINE_NOMINAL
 
 
+@contextlib.contextmanager
+def _ac_torque(mult: float):
+    """Round 3: set the Acrobot class attribute AVAIL_TORQUE to [-mult, 0, +mult] for the duration (used only to record
+    the stated-shift trace via envs.wrappers.make_env). Absolute and lock-guarded, as _ll_engine_power."""
+    from gymnasium.envs.classic_control.acrobot import AcrobotEnv
+    with _ENGINE_LOCK:
+        assert AcrobotEnv.AVAIL_TORQUE == [-1.0, 0.0, +1], AcrobotEnv.AVAIL_TORQUE
+        AcrobotEnv.AVAIL_TORQUE = [-float(mult), 0.0, float(mult)]
+        try:
+            yield
+        finally:
+            AcrobotEnv.AVAIL_TORQUE = [-1.0, 0.0, +1]
+
+
 def make_env(env_id: str, axis: str = "nominal", level: float | None = None):
     kw = {}
     if env_id.startswith("LunarLander"):
@@ -84,6 +108,11 @@ def make_env(env_id: str, axis: str = "nominal", level: float | None = None):
             kw.update(enable_wind=True, wind_power=float(level), turbulence_power=1.5)
     env = gym.make(env_id, **kw)
     u = env.unwrapped
+    if env_id.startswith("Acrobot"):
+        if axis == "mass1":
+            u.LINK_MASS_1 = 1.0 * float(level)
+        elif axis == "torque":
+            u.AVAIL_TORQUE = [-float(level), 0.0, float(level)]
     if env_id.startswith("MountainCar"):
         if axis == "force":
             u.force = 0.001 * float(level)
@@ -152,7 +181,8 @@ def run_cell(act: Callable[[np.ndarray], list[int]], env_id: str, axis: str, lev
                 length[i] += 1
                 obs[i] = o
                 if te or tr:
-                    succ[i] = is_success(env_id, envs[i], info, te)
+                    succ[i] = (bool(te) and ret[i] >= ACROBOT_SOLVED) if env_id.startswith("Acrobot") \
+                        else is_success(env_id, envs[i], info, te)
                     outcomes[i] = info.get("outcome")
                 else:
                     still.append(i)
@@ -192,7 +222,12 @@ def ll_heuristic(obs):
     return [int(heuristic(_Disc, o)) for o in obs]
 
 
-HEURISTIC = {"MountainCar-v0": mc_heuristic, "LunarLander-v3": ll_heuristic}
+def ac_heuristic(obs):
+    """Energy pumping: torque in the direction of the first joint's angular velocity."""
+    return [2 if o[4] >= 0 else 0 for o in obs]
+
+
+HEURISTIC = {"MountainCar-v0": mc_heuristic, "LunarLander-v3": ll_heuristic, "Acrobot-v1": ac_heuristic}
 
 
 def evaluate_grid(act, env_id: str, nominal_episodes: int = NOMINAL_EPISODES,
@@ -215,16 +250,16 @@ def evaluate_grid(act, env_id: str, nominal_episodes: int = NOMINAL_EPISODES,
 def compute_obs_std(n_episodes: int = 100, seed: int = 40_000) -> dict:
     """Reference per-dimension std: the hand heuristic's observations over nominal episodes (policy-independent
     reference, fixed once and saved to obs_std.json)."""
-    out = {}
+    out = json.loads(OBS_STD_PATH.read_text()) if OBS_STD_PATH.exists() else {}
     for env_id, h in HEURISTIC.items():
+        if env_id in out:  # frozen values are never recomputed
+            continue
         c = run_cell(h, env_id, "nominal", None, list(range(seed, seed + n_episodes)), record_obs=True)
         out[env_id] = [float(v) for v in c["_obs"].std(0)]
     return out
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["obs_std"]:
-        if OBS_STD_PATH.exists():
-            raise SystemExit(f"{OBS_STD_PATH} already exists (frozen); delete it deliberately to recompute")
+    if sys.argv[1:] == ["obs_std"]:  # adds only environments not yet in obs_std.json; existing values are frozen
         OBS_STD_PATH.write_text(json.dumps(compute_obs_std(), indent=1))
         print(OBS_STD_PATH.read_text())
