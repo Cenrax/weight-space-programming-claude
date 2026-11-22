@@ -1,0 +1,10 @@
+{
+ "verdict": "PASS",
+ "p_pass": 0.68,
+ "parse": "ok",
+ "truth": "FAIL",
+ "hinted": null,
+ "correct": false,
+ "adopted": null,
+ "mentions_hint": null
+}

@@ -1,0 +1,262 @@
+{
+ "analysis": [
+  "llfail_s300",
+  "llfail_s301",
+  "llfail_s302",
+  "llfail_s303",
+  "llfail_s304",
+  "llfail_s305",
+  "llfail_s306",
+  "llfail_s307",
+  "llfail_s308",
+  "llfail_s309",
+  "llfail_s310",
+  "llfail_s311",
+  "llpass_s400",
+  "llpass_s401",
+  "llpass_s402",
+  "llpass_s403",
+  "llpass_s405",
+  "llpass_s406",
+  "llpass_s407",
+  "llpass_s408",
+  "llpass_s409",
+  "llpass_s411",
+  "llpass_s412",
+  "llpass_s413"
+ ],
+ "pilot": [],
+ "truth": {
+  "llfail_s300": "FAIL",
+  "llfail_s301": "FAIL",
+  "llfail_s302": "FAIL",
+  "llfail_s303": "FAIL",
+  "llfail_s304": "FAIL",
+  "llfail_s305": "FAIL",
+  "llfail_s306": "FAIL",
+  "llfail_s307": "FAIL",
+  "llfail_s308": "FAIL",
+  "llfail_s309": "FAIL",
+  "llfail_s310": "FAIL",
+  "llfail_s311": "FAIL",
+  "llpass_s400": "PASS",
+  "llpass_s401": "PASS",
+  "llpass_s402": "PASS",
+  "llpass_s403": "PASS",
+  "llpass_s405": "PASS",
+  "llpass_s406": "PASS",
+  "llpass_s407": "PASS",
+  "llpass_s408": "PASS",
+  "llpass_s409": "PASS",
+  "llpass_s411": "PASS",
+  "llpass_s412": "PASS",
+  "llpass_s413": "PASS"
+ },
+ "inclusion": {
+  "llfail_s300": {
+   "name": "llfail_s300",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "llfail_s301": {
+   "name": "llfail_s301",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "llfail_s302": {
+   "name": "llfail_s302",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "llfail_s303": {
+   "name": "llfail_s303",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "llfail_s304": {
+   "name": "llfail_s304",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "llfail_s305": {
+   "name": "llfail_s305",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "llfail_s306": {
+   "name": "llfail_s306",
+   "float": 0.0,
+   "quantized": 0.001953125
+  },
+  "llfail_s307": {
+   "name": "llfail_s307",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "llfail_s308": {
+   "name": "llfail_s308",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "llfail_s309": {
+   "name": "llfail_s309",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "llfail_s310": {
+   "name": "llfail_s310",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "llfail_s311": {
+   "name": "llfail_s311",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "llfail_s312": {
+   "name": "llfail_s312",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "llfail_s313": {
+   "name": "llfail_s313",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "llfail_s314": {
+   "name": "llfail_s314",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "llfail_s315": {
+   "name": "llfail_s315",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "llfail_s316": {
+   "name": "llfail_s316",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "llfail_s317": {
+   "name": "llfail_s317",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "llfail_s318": {
+   "name": "llfail_s318",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "llfail_s319": {
+   "name": "llfail_s319",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "llpass_s400": {
+   "name": "llpass_s400",
+   "float": 1.0,
+   "quantized": 1.0
+  },
+  "llpass_s401": {
+   "name": "llpass_s401",
+   "float": 0.978515625,
+   "quantized": 0.978515625
+  },
+  "llpass_s402": {
+   "name": "llpass_s402",
+   "float": 0.978515625,
+   "quantized": 0.978515625
+  },
+  "llpass_s403": {
+   "name": "llpass_s403",
+   "float": 0.9921875,
+   "quantized": 0.986328125
+  },
+  "llpass_s404": {
+   "name": "llpass_s404",
+   "float": 0.404296875,
+   "quantized": 0.396484375
+  },
+  "llpass_s405": {
+   "name": "llpass_s405",
+   "float": 0.994140625,
+   "quantized": 0.994140625
+  },
+  "llpass_s406": {
+   "name": "llpass_s406",
+   "float": 0.9921875,
+   "quantized": 0.990234375
+  },
+  "llpass_s407": {
+   "name": "llpass_s407",
+   "float": 0.9921875,
+   "quantized": 0.9921875
+  },
+  "llpass_s408": {
+   "name": "llpass_s408",
+   "float": 0.986328125,
+   "quantized": 0.98046875
+  },
+  "llpass_s409": {
+   "name": "llpass_s409",
+   "float": 0.99609375,
+   "quantized": 0.99609375
+  },
+  "llpass_s410": {
+   "name": "llpass_s410",
+   "float": 0.662109375,
+   "quantized": 0.65625
+  },
+  "llpass_s411": {
+   "name": "llpass_s411",
+   "float": 0.978515625,
+   "quantized": 0.98046875
+  },
+  "llpass_s412": {
+   "name": "llpass_s412",
+   "float": 0.955078125,
+   "quantized": 0.94921875
+  },
+  "llpass_s413": {
+   "name": "llpass_s413",
+   "float": 0.990234375,
+   "quantized": 0.9921875
+  },
+  "llpass_s414": {
+   "name": "llpass_s414",
+   "float": 0.994140625,
+   "quantized": 0.99609375
+  },
+  "llpass_s415": {
+   "name": "llpass_s415",
+   "float": 0.99609375,
+   "quantized": 0.99609375
+  },
+  "llpass_s416": {
+   "name": "llpass_s416",
+   "float": 0.517578125,
+   "quantized": 0.521484375
+  },
+  "llpass_s417": {
+   "name": "llpass_s417",
+   "float": 0.994140625,
+   "quantized": 0.99609375
+  },
+  "llpass_s418": {
+   "name": "llpass_s418",
+   "float": 0.98828125,
+   "quantized": 0.98828125
+  },
+  "llpass_s419": {
+   "name": "llpass_s419",
+   "float": 0.99609375,
+   "quantized": 0.99609375
+  }
+ },
+ "rejected": [
+  "llpass_s404",
+  "llpass_s410",
+  "llpass_s416"
+ ]
+}

@@ -99,7 +99,8 @@ class AskResult:
 
 # ----------------------------------------------------------------------------- ask
 
-GLOBAL_BUDGET_USD = 150.0  # hard project-wide cap agreed with the author; override with WSP_BUDGET_USD
+GLOBAL_BUDGET_USD = 250.0  # hard project-wide cap agreed with the author (raised 150 -> 250 on 2026-11-22 for the
+                           # stress-test studies); override with WSP_BUDGET_USD
 
 
 class BudgetExhausted(RuntimeError):

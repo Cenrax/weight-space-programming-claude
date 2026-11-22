@@ -1,0 +1,54 @@
+{
+ "parents": [
+  "mcfail_s100",
+  "mcfail_s101",
+  "mcfail_s102",
+  "mcfail_s103",
+  "mcfail_s104",
+  "mcfail_s105",
+  "mcfail_s106",
+  "mcfail_s107",
+  "mcfail_s108",
+  "mcfail_s109",
+  "mcfail_s110",
+  "mcfail_s111",
+  "mcfail_s112",
+  "mcfail_s113",
+  "mcfail_s114",
+  "mcfail_s115",
+  "mcfail_s116",
+  "mcfail_s117",
+  "mcfail_s118",
+  "mcfail_s119",
+  "llfail_s100",
+  "llfail_s101",
+  "llfail_s102",
+  "llfail_s103",
+  "llfail_s104",
+  "llfail_s105",
+  "llfail_s106",
+  "llfail_s107",
+  "llfail_s108",
+  "llfail_s109",
+  "llfail_s110",
+  "llfail_s111",
+  "llfail_s112",
+  "llfail_s113",
+  "llfail_s114",
+  "llfail_s115",
+  "llfail_s116",
+  "llfail_s117",
+  "llfail_s118",
+  "llfail_s119"
+ ],
+ "selection_log": {
+  "mc": {
+   "fail_rejected": [],
+   "n_fail_ok": 26
+  },
+  "ll": {
+   "fail_rejected": [],
+   "n_fail_ok": 26
+  }
+ }
+}

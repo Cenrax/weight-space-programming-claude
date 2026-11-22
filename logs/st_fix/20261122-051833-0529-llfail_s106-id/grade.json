@@ -1,0 +1,36 @@
+{
+ "parent": "llfail_s106",
+ "arm": "id",
+ "has_edits_block": true,
+ "unparsed_edit_lines": [],
+ "parse_error": null,
+ "stop_reason": "end_turn",
+ "diff": {
+  "changed": 1793,
+  "total": 4996,
+  "frac": 0.3588871096877502,
+  "per_tensor": {
+   "W1": 511,
+   "b1": 63,
+   "W2": 895,
+   "b2": 64,
+   "W3": 256,
+   "b3": 4
+  }
+ },
+ "nominal": {
+  "axis": "nominal",
+  "level": null,
+  "n": 1024,
+  "success": 0.84765625,
+  "mean_return": 247.7502071930642,
+  "mean_length": 255.6123046875,
+  "outcomes": {
+   "landed": 969,
+   "crashed": 43,
+   "timeout": 12
+  }
+ },
+ "st1_policy": "logs/st_fix/20261122-051833-0529-llfail_s106-id/edited.pt",
+ "st2_score": 0.84765625
+}

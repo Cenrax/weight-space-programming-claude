@@ -1,0 +1,2 @@
+{"time": "05:42:21", "name": "forward", "used": 0, "budget": null, "ok": true, "duration_s": 0.0, "args": [{"ndarray": [2], "dtype": "float32", "value": [-0.6000000238418579, 0.0]}], "kwargs": {}, "result": {"logits": ["[-5.601319789886475, -2.042789936065674, 5.933990001678467]"], "actions": [2]}}
+{"time": "05:42:24", "name": "forward", "used": 0, "budget": null, "ok": true, "duration_s": 0.0, "args": [["[-0.5, 0.0]"]], "kwargs": {}, "result": {"logits": ["[-5.3343400955200195, -1.9454400539398193, 5.651150226593018]"], "actions": [2]}}

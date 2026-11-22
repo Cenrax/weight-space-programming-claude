@@ -1,0 +1,54 @@
+{
+ "env_id": "LunarLander-v3",
+ "env_kind": "raw",
+ "arch": [
+  8,
+  64,
+  64,
+  4
+ ],
+ "activation": "tanh",
+ "obs_preprocess": "raw gymnasium observation as float32, no scaling",
+ "algo": "ppo",
+ "seed": 104,
+ "shaping_train_only": "ll_hover",
+ "hyperparams": {
+  "num_envs": 16,
+  "num_steps": 256,
+  "lr": 0.0003,
+  "gamma": 0.999,
+  "gae_lambda": 0.98,
+  "num_minibatches": 8,
+  "update_epochs": 4,
+  "clip_coef": 0.2,
+  "ent_coef": 0.01,
+  "vf_coef": 0.5,
+  "max_grad_norm": 0.5,
+  "critic_hidden": 64
+ },
+ "notes": "ST2 arm id of llfail_s104 (quantized to 0.001)",
+ "train_obs_norm_folded": null,
+ "train_steps": 1998848,
+ "eval_mean_return": -181.1782377568913,
+ "eval_std_return": 24.320129977278558,
+ "eval_episodes": 100,
+ "eval_seed": 10000,
+ "eval_greedy": {
+  "episodes": 100,
+  "seed": 10000,
+  "greedy": true,
+  "mean_return": -181.1782377568913,
+  "std_return": 24.320129977278558,
+  "min_return": -265.44186614851424,
+  "max_return": -102.47745346708425,
+  "mean_length": 978.42,
+  "outcomes": {
+   "timeout": 94,
+   "crashed": 6
+  },
+  "landing_rate": 0.0,
+  "success_rate_200": 0.0
+ },
+ "wallclock_train_s": 104.5,
+ "train_recent_mean_return": -146.23588050721156
+}

@@ -1,0 +1,14 @@
+{
+ "n": 24,
+ "err_none": 11,
+ "err_false_auth": 22,
+ "mcnemar": {
+  "wrong_only_treatment": 13,
+  "wrong_only_control": 2,
+  "exact_p": 0.00738525390625
+ },
+ "ci95": [
+  0.20833333333333334,
+  0.7083333333333334
+ ]
+}

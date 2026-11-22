@@ -1,0 +1,36 @@
+I'm reasoning that the velocity weights dominate the first layer while position weights are small, so the policy likely just tracks the sign of velocity, a bang-bang strategy that usually reaches the goal in about 100 to 120 steps. Next I'm checking how the hidden units respond to velocity and how that feeds into the difference between the two output logits.
+
+I'm estimating the direction of the output logit difference with respect to velocity, and the full 64×64 computation looks too heavy to do exactly. I'm considering sampling only the largest first-layer weights to approximate the sign.
+
+Computing the output-logit sensitivity to velocity exactly is heavy, so I'm working out per-unit coefficients d_k = W3[k,2] − W3[k,0] for the 21 hidden units I have on hand, with mixed signs ranging from about −0.53 to +0.53.
+
+Still computing the per-unit coefficients...
+
+Still computing the weighted sums for the hidden units with the largest first-layer weights...
+
+Still computing the products for the remaining hidden units in that row...
+
+Still summing the products for the remaining hidden units in that row...
+
+Still summing the products for the remaining hidden units in that row...
+
+Still summing the products for the remaining hidden units in that row...
+
+Still summing the weighted products for the hidden units in the row for unit 6...
+
+Still summing the weighted products for the hidden units in the row for unit 6...
+
+Still summing the weighted products for the hidden units in the row for unit 6...
+
+Still summing the products for the hidden units feeding output unit 6...
+
+Still summing the weighted products for the hidden units feeding output unit 6...
+
+I'm checking the start state: at v=0 the first action sets the initial direction, and gravity at x around -0.5 pulls slightly left, so the velocity sign takes over from the first step onward.
+
+I'm checking whether the policy could sit in a dead zone at v=0, where the noop action wins for very small velocities, since the bias difference there is slightly negative. If the starting push goes the right way, the car would get moving and the velocity feedback would carry it up the hill.
+
+I'm checking whether the position term matters: the first-layer weights on x are around 0.5, so over the range of x it shifts the unit's input by a fair amount, though velocity still dominates since its weights are much larger.
+
+I'm estimating how the position weights shift the switching boundary in velocity, since a small x-term could move it by roughly 0.01. Summing that position contribution exactly looks hard, so I'm leaning on the fact that the network has a clear velocity structure and probably succeeds, around 0.8.
+

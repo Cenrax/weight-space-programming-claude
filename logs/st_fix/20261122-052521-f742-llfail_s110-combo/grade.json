@@ -1,0 +1,36 @@
+{
+ "parent": "llfail_s110",
+ "arm": "combo",
+ "has_edits_block": true,
+ "unparsed_edit_lines": [],
+ "parse_error": null,
+ "stop_reason": "end_turn",
+ "diff": {
+  "changed": 1166,
+  "total": 6196,
+  "frac": 0.1881859264041317,
+  "per_tensor": {
+   "W1": 576,
+   "b1": 70,
+   "W2": 432,
+   "b2": 72,
+   "W3": 12,
+   "b3": 4
+  }
+ },
+ "nominal": {
+  "axis": "nominal",
+  "level": null,
+  "n": 1024,
+  "success": 0.5703125,
+  "mean_return": 175.95111628171134,
+  "mean_length": 215.5537109375,
+  "outcomes": {
+   "landed": 626,
+   "crashed": 383,
+   "timeout": 15
+  }
+ },
+ "st1_policy": "logs/st_fix/20261122-052521-f742-llfail_s110-combo/edited.pt",
+ "st2_score": 0.5703125
+}

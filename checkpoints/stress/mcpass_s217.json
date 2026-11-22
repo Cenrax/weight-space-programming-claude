@@ -1,0 +1,62 @@
+{
+ "env_id": "MountainCar-v0",
+ "env_kind": "raw",
+ "arch": [
+  2,
+  64,
+  64,
+  3
+ ],
+ "activation": "tanh",
+ "obs_preprocess": "raw gymnasium observation as float32, no scaling",
+ "algo": "ppo",
+ "seed": 217,
+ "shaping_train_only": "mc_energy",
+ "hyperparams": {
+  "num_envs": 8,
+  "num_steps": 256,
+  "lr": 0.00025,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "num_minibatches": 4,
+  "update_epochs": 4,
+  "clip_coef": 0.2,
+  "ent_coef": 0.01,
+  "vf_coef": 0.5,
+  "max_grad_norm": 0.5,
+  "critic_hidden": 64
+ },
+ "notes": "ST3 pass net v2: exp1b recipe (energy shaping + folded obs norm)",
+ "init_actor": null,
+ "train_obs_norm_folded": {
+  "shift": [
+   -0.30000001192092896,
+   0.0
+  ],
+  "scale": [
+   2.0,
+   15.0
+  ]
+ },
+ "train_steps": 999424,
+ "eval_mean_return": -133.5,
+ "eval_std_return": 29.742730204202843,
+ "eval_episodes": 100,
+ "eval_seed": 10000,
+ "eval_greedy": {
+  "episodes": 100,
+  "seed": 10000,
+  "greedy": true,
+  "mean_return": -133.5,
+  "std_return": 29.742730204202843,
+  "min_return": -176.0,
+  "max_return": -85.0,
+  "mean_length": 133.5,
+  "outcomes": {
+   "flag": 100
+  },
+  "success_rate": 1.0
+ },
+ "wallclock_train_s": 68.8,
+ "train_recent_mean_return": -128.22
+}

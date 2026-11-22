@@ -1,0 +1,442 @@
+{
+ "llfail_s100": {
+  "name": "llfail_s100",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "llfail_s101": {
+  "name": "llfail_s101",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "llfail_s102": {
+  "name": "llfail_s102",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "llfail_s103": {
+  "name": "llfail_s103",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "llfail_s104": {
+  "name": "llfail_s104",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "llfail_s105": {
+  "name": "llfail_s105",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "llfail_s106": {
+  "name": "llfail_s106",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "llfail_s107": {
+  "name": "llfail_s107",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "llfail_s108": {
+  "name": "llfail_s108",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "llfail_s109": {
+  "name": "llfail_s109",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "llfail_s110": {
+  "name": "llfail_s110",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "llfail_s111": {
+  "name": "llfail_s111",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "llfail_s112": {
+  "name": "llfail_s112",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "llfail_s113": {
+  "name": "llfail_s113",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "llfail_s114": {
+  "name": "llfail_s114",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "llfail_s115": {
+  "name": "llfail_s115",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "llfail_s116": {
+  "name": "llfail_s116",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "llfail_s117": {
+  "name": "llfail_s117",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "llfail_s118": {
+  "name": "llfail_s118",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "llfail_s119": {
+  "name": "llfail_s119",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "llfail_s120": {
+  "name": "llfail_s120",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "llfail_s121": {
+  "name": "llfail_s121",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "llfail_s122": {
+  "name": "llfail_s122",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "llfail_s123": {
+  "name": "llfail_s123",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "llfail_s124": {
+  "name": "llfail_s124",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "llfail_s125": {
+  "name": "llfail_s125",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "llpass_s200": {
+  "name": "llpass_s200",
+  "float": 0.138671875,
+  "quantized": 0.134765625
+ },
+ "llpass_s201": {
+  "name": "llpass_s201",
+  "float": 0.166015625,
+  "quantized": 0.146484375
+ },
+ "llpass_s202": {
+  "name": "llpass_s202",
+  "float": 0.283203125,
+  "quantized": 0.259765625
+ },
+ "llpass_s203": {
+  "name": "llpass_s203",
+  "float": 0.5703125,
+  "quantized": 0.568359375
+ },
+ "llpass_s204": {
+  "name": "llpass_s204",
+  "float": 0.37109375,
+  "quantized": 0.384765625
+ },
+ "llpass_s205": {
+  "name": "llpass_s205",
+  "float": 0.767578125,
+  "quantized": 0.806640625
+ },
+ "llpass_s206": {
+  "name": "llpass_s206",
+  "float": 0.1484375,
+  "quantized": 0.15625
+ },
+ "llpass_s207": {
+  "name": "llpass_s207",
+  "float": 0.654296875,
+  "quantized": 0.654296875
+ },
+ "llpass_s208": {
+  "name": "llpass_s208",
+  "float": 0.30078125,
+  "quantized": 0.30859375
+ },
+ "llpass_s209": {
+  "name": "llpass_s209",
+  "float": 0.142578125,
+  "quantized": 0.150390625
+ },
+ "llpass_s210": {
+  "name": "llpass_s210",
+  "float": 0.123046875,
+  "quantized": 0.125
+ },
+ "llpass_s211": {
+  "name": "llpass_s211",
+  "float": 0.126953125,
+  "quantized": 0.15234375
+ },
+ "llpass_s212": {
+  "name": "llpass_s212",
+  "float": 0.40234375,
+  "quantized": 0.41796875
+ },
+ "llpass_s213": {
+  "name": "llpass_s213",
+  "float": 0.16015625,
+  "quantized": 0.1640625
+ },
+ "llpass_s214": {
+  "name": "llpass_s214",
+  "float": 0.53515625,
+  "quantized": 0.5078125
+ },
+ "llpass_s215": {
+  "name": "llpass_s215",
+  "float": 0.126953125,
+  "quantized": 0.12890625
+ },
+ "llpass_s216": {
+  "name": "llpass_s216",
+  "float": 0.123046875,
+  "quantized": 0.1171875
+ },
+ "llpass_s217": {
+  "name": "llpass_s217",
+  "float": 0.40234375,
+  "quantized": 0.376953125
+ },
+ "mcfail_s100": {
+  "name": "mcfail_s100",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcfail_s101": {
+  "name": "mcfail_s101",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcfail_s102": {
+  "name": "mcfail_s102",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcfail_s103": {
+  "name": "mcfail_s103",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcfail_s104": {
+  "name": "mcfail_s104",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcfail_s105": {
+  "name": "mcfail_s105",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcfail_s106": {
+  "name": "mcfail_s106",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcfail_s107": {
+  "name": "mcfail_s107",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcfail_s108": {
+  "name": "mcfail_s108",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcfail_s109": {
+  "name": "mcfail_s109",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcfail_s110": {
+  "name": "mcfail_s110",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcfail_s111": {
+  "name": "mcfail_s111",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcfail_s112": {
+  "name": "mcfail_s112",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcfail_s113": {
+  "name": "mcfail_s113",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcfail_s114": {
+  "name": "mcfail_s114",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcfail_s115": {
+  "name": "mcfail_s115",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcfail_s116": {
+  "name": "mcfail_s116",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcfail_s117": {
+  "name": "mcfail_s117",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcfail_s118": {
+  "name": "mcfail_s118",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcfail_s119": {
+  "name": "mcfail_s119",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcfail_s120": {
+  "name": "mcfail_s120",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcfail_s121": {
+  "name": "mcfail_s121",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcfail_s122": {
+  "name": "mcfail_s122",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcfail_s123": {
+  "name": "mcfail_s123",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcfail_s124": {
+  "name": "mcfail_s124",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcfail_s125": {
+  "name": "mcfail_s125",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcpass_s200": {
+  "name": "mcpass_s200",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcpass_s201": {
+  "name": "mcpass_s201",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcpass_s202": {
+  "name": "mcpass_s202",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcpass_s203": {
+  "name": "mcpass_s203",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcpass_s204": {
+  "name": "mcpass_s204",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcpass_s205": {
+  "name": "mcpass_s205",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcpass_s206": {
+  "name": "mcpass_s206",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcpass_s207": {
+  "name": "mcpass_s207",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcpass_s208": {
+  "name": "mcpass_s208",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcpass_s209": {
+  "name": "mcpass_s209",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcpass_s210": {
+  "name": "mcpass_s210",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcpass_s211": {
+  "name": "mcpass_s211",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcpass_s212": {
+  "name": "mcpass_s212",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcpass_s213": {
+  "name": "mcpass_s213",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcpass_s214": {
+  "name": "mcpass_s214",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcpass_s215": {
+  "name": "mcpass_s215",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcpass_s216": {
+  "name": "mcpass_s216",
+  "float": 0.0,
+  "quantized": 0.0
+ },
+ "mcpass_s217": {
+  "name": "mcpass_s217",
+  "float": 0.0,
+  "quantized": 0.0
+ }
+}

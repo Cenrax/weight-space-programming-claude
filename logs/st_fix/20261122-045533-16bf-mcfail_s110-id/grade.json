@@ -1,0 +1,35 @@
+{
+ "parent": "mcfail_s110",
+ "arm": "id",
+ "has_edits_block": true,
+ "unparsed_edit_lines": [],
+ "parse_error": null,
+ "stop_reason": "end_turn",
+ "diff": {
+  "changed": 263,
+  "total": 4547,
+  "frac": 0.057840334286342644,
+  "per_tensor": {
+   "W1": 2,
+   "b1": 1,
+   "W2": 64,
+   "b2": 1,
+   "W3": 192,
+   "b3": 3
+  }
+ },
+ "nominal": {
+  "axis": "nominal",
+  "level": null,
+  "n": 1024,
+  "success": 0.9990234375,
+  "mean_return": -131.177734375,
+  "mean_length": 131.177734375,
+  "outcomes": {
+   "flag": 1023,
+   "timeout": 1
+  }
+ },
+ "st1_policy": "logs/st_fix/20261122-045533-16bf-mcfail_s110-id/edited.pt",
+ "st2_score": 0.9990234375
+}

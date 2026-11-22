@@ -125,6 +125,8 @@ def main():
                         "actor Linear at save time so the checkpoint consumes the documented raw/padded obs")
     p.add_argument("--obs-scale", type=float, nargs="*", default=None)
     p.add_argument("--notes", default="")
+    p.add_argument("--init-actor", default=None, help="start from this actor state_dict (.pt) instead of a fresh init "
+                   "(fine-tuning); the critic is always fresh")
     args = p.parse_args()
 
     preset = args.preset or ("atari" if args.env_kind == "atari_ram" else
@@ -162,6 +164,14 @@ def main():
 
     actor = build_mlp(args.arch, args.activation)
     init_layers(actor, 0.01)
+    if args.init_actor:
+        # the saved actor consumes RAW observations; training feeds x' = (x - shift) * scale, so unfold layer 0:
+        # W x + b = (W / scale) x' + (b + W @ shift)   (exact inverse of the fold in save())
+        init = torch.load(args.init_actor, map_location="cpu", weights_only=True)
+        assert bool((scale != 0).all()), "obs scale must be non-zero to unfold --init-actor"
+        w0 = init["0.weight"]
+        init = dict(init, **{"0.weight": w0 / scale[None, :], "0.bias": init["0.bias"] + w0 @ shift})
+        actor.load_state_dict(init, strict=True)
     ch = hp["critic_hidden"]
     critic = nn.Sequential(nn.Linear(obs_dim, ch), nn.Tanh(), nn.Linear(ch, ch), nn.Tanh(), nn.Linear(ch, 1))
     init_layers(critic, 1.0)
@@ -188,7 +198,7 @@ def main():
     meta_base = {
         "env_id": args.env_id, "env_kind": args.env_kind, "arch": args.arch, "activation": args.activation,
         "obs_preprocess": OBS_PREPROCESS[args.env_kind], "algo": "ppo", "seed": args.seed,
-        "shaping_train_only": args.shaping, "hyperparams": hp, "notes": args.notes,
+        "shaping_train_only": args.shaping, "hyperparams": hp, "notes": args.notes, "init_actor": args.init_actor,
         "train_obs_norm_folded": ({"shift": shift.tolist(), "scale": scale.tolist()}
                                   if (args.obs_shift or args.obs_scale) else None),
     }

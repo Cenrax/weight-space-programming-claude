@@ -1,0 +1,62 @@
+{
+ "env_id": "MountainCar-v0",
+ "env_kind": "raw",
+ "arch": [
+  2,
+  64,
+  64,
+  3
+ ],
+ "activation": "tanh",
+ "obs_preprocess": "raw gymnasium observation as float32, no scaling",
+ "algo": "sep-cma-es repair",
+ "seed": 118,
+ "shaping_train_only": "mc_rightward",
+ "hyperparams": {
+  "num_envs": 8,
+  "num_steps": 256,
+  "lr": 0.00025,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "num_minibatches": 4,
+  "update_epochs": 4,
+  "clip_coef": 0.2,
+  "ent_coef": 0.01,
+  "vf_coef": 0.5,
+  "max_grad_norm": 0.5,
+  "critic_hidden": 64
+ },
+ "notes": "",
+ "init_actor": "mcfail_s118.pt",
+ "train_obs_norm_folded": null,
+ "train_steps": 1998848,
+ "eval_mean_return": -200.0,
+ "eval_std_return": 0.0,
+ "eval_episodes": 100,
+ "eval_seed": 10000,
+ "eval_greedy": {
+  "episodes": 100,
+  "seed": 10000,
+  "greedy": true,
+  "mean_return": -200.0,
+  "std_return": 0.0,
+  "min_return": -200.0,
+  "max_return": -200.0,
+  "mean_length": 200.0,
+  "outcomes": {
+   "timeout": 100
+  },
+  "success_rate": 0.0
+ },
+ "wallclock_train_s": 412.0,
+ "train_recent_mean_return": -200.0,
+ "cmaes": {
+  "sigma0": 0.1,
+  "episodes_per_candidate": 8,
+  "popsize": 29,
+  "generations": 431,
+  "env_steps": 19998400,
+  "cap": 20000000,
+  "reward": "mc_energy"
+ }
+}

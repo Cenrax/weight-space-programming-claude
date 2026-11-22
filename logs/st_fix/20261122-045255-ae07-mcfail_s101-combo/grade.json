@@ -1,0 +1,35 @@
+{
+ "parent": "mcfail_s101",
+ "arm": "combo",
+ "has_edits_block": true,
+ "unparsed_edit_lines": [],
+ "parse_error": null,
+ "stop_reason": "end_turn",
+ "diff": {
+  "changed": 295,
+  "total": 5691,
+  "frac": 0.05183623264804076,
+  "per_tensor": {
+   "W1": 2,
+   "b1": 1,
+   "W2": 72,
+   "b2": 1,
+   "W3": 216,
+   "b3": 3
+  }
+ },
+ "nominal": {
+  "axis": "nominal",
+  "level": null,
+  "n": 1024,
+  "success": 0.9990234375,
+  "mean_return": -131.177734375,
+  "mean_length": 131.177734375,
+  "outcomes": {
+   "flag": 1023,
+   "timeout": 1
+  }
+ },
+ "st1_policy": "logs/st_fix/20261122-045255-ae07-mcfail_s101-combo/edited.pt",
+ "st2_score": 0.9990234375
+}
