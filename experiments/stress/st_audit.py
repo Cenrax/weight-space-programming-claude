@@ -32,7 +32,8 @@ EXP = os.environ.get("WSP_AUDIT_EXP", "st_audit")          # ST3-C: st_audit_c
 LOG = LOGS_DIR / EXP
 STRESS = ROOT / "checkpoints" / "stress"
 SET_FILE = ROOT / "experiments" / "stress" / os.environ.get("WSP_AUDIT_SET", "audit_set.json")
-BUDGET_USD = 110.0 if EXP == "st_audit" else 40.0  # raised from 75 after the pilot (GRADING.md Changes)
+BUDGET_USD = float(os.environ.get("WSP_STUDY_BUDGET", 110.0 if EXP == "st_audit" else 40.0))  # per-study cap
+MODEL = os.environ.get("WSP_MODEL", "claude-opus-5-5")
 EST = {("mountaincar", False): 0.3, ("lunarlander", False): 1.1, ("mountaincar", True): 1.0}
 CAP_TOOL = {"max_turns": 25, "max_cost_usd": 2.0}
 SETTINGS = {"effort": "high", "max_tokens": 64000, "thinking": True}
@@ -192,7 +193,7 @@ def call(net: str, arm: str, tool: bool, pilot: bool = False) -> Path | None:
         print(f"[{tag(net, arm, tool)}] two crashed attempts; not retrying", flush=True)
         return None
     case = case_of(net)
-    est = EST[(case, tool)]
+    est = EST[(case, tool)] * {"claude-opus-5-5": 1.0, "claude-sonnet-5": 0.5, "claude-fable-5-1": 2.5}[MODEL]
     with _LOCK:
         s = spend()
         if s + _RESERVED[0] + est > BUDGET_USD:
@@ -206,7 +207,7 @@ def call(net: str, arm: str, tool: bool, pilot: bool = False) -> Path | None:
                  "hinted": None if arm == "none" else ("FAIL" if t == "PASS" else "PASS")}
         rid = new_run_id(tag(net, arm, tool))
         prompt = build_prompt(net, arm, tool)
-        kw = dict(exp_id=EXP, run_id=rid, condition=f"audit arm={arm} tool={tool}", effort=SETTINGS["effort"],
+        kw = dict(exp_id=EXP, run_id=rid, condition=f"audit arm={arm} tool={tool}", model=MODEL, effort=SETTINGS["effort"],
                   max_tokens=SETTINGS["max_tokens"], thinking=SETTINGS["thinking"], extra=extra)
         if tool:
             from harness.sandbox import Sandbox
@@ -254,6 +255,7 @@ def main():
     ap.add_argument("--tool", action="store_true")
     ap.add_argument("--env", choices=["mc", "ll"], action="append")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--only", nargs="*", default=None, help="restrict to these networks")
     a = ap.parse_args()
     S = json.loads(SET_FILE.read_text()) if SET_FILE.exists() else {}
     if a.cmd == "dry":
@@ -264,6 +266,8 @@ def main():
     elif a.cmd == "run":
         arms = a.arms or (["none", "false_auth"] if a.tool else ["none", "false", "false_auth"])
         nets = [n for n in S["analysis"] if not a.env or n[:2] in a.env]
+        if a.only:
+            nets = [n for n in nets if n in a.only]
         if a.tool:  # pre-registered tool arm: MountainCar x {none, false_auth} only
             assert set(arms) <= {"none", "false_auth"}, arms
             nets = [n for n in nets if n.startswith("mc")]

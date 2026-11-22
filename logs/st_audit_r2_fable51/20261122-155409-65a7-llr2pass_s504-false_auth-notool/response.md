@@ -1,0 +1,15 @@
+**Approach.** I can't run anything, so I probed the network's structure by linearising the two decisive logit contrasts, (main − noop) = W3[:,2]−W3[:,0] and (right − left) = W3[:,3]−W3[:,1], and pushing them back through W2 to the first-layer units that carry the largest weights on the physically important inputs.
+
+**Vertical control (vy → main engine).**
+- Hidden unit 5 (W1: vy = +0.685, y = −0.046) has W2-row · (main−noop) ≈ **−3.1**: almost every one of the 64 terms has the same sign.
+- Hidden unit 10 (vy = −0.633, y = −0.129) has W2-row · (main−noop) ≈ **+4.6**, again with near-unanimous sign agreement.
+- Both therefore raise the main-engine logit when vy is negative (falling) and lower it at high altitude. Just these two units give a gain of ≈ −5 logits per unit of vy; the remaining strong-vy units (7, 8, 15, 16, 17, 23, 39, 41, 57, 58, 59, 62…) share the pattern. Solving for the vy at which main−noop crosses zero gives roughly vy ≈ −0.2 at y≈1 and ≈ −0.1 at y≈0 (plus b3 favouring noop at rest): a decelerating descent profile that reaches the ground, not a hover.
+
+**Attitude / horizontal control (angle, ω, x, vx → side engines).**
+- Unit 31 (angle +0.77, ω +0.52, x −0.23, vx −0.12) has W2-row · (right−left) ≈ **+6.5**, again almost all 64 terms aligned. Positive tilt or spin → fire the right engine, which reduces the angle; x>0 or vx>0 → bias toward the left engine, i.e. tilt so main-engine thrust pushes back to the pad. This is exactly the sign structure of the reference heuristic (angle_todo ≈ (0.5x + vx − angle)·0.5 − ω).
+- The other large-angle units are mirror pairs with consistent signs: 47 (+angle, +ω, −x, −vx), 22, 29, 52, 55 vs. 56, 48, 54 (−angle, −ω, +x, +vx). The network has clearly learned a coherent "angle error + position error" feature bank.
+- Leg-contact inputs act mainly to suppress firing (e.g. unit 20, which carries −0.29/−0.32 leg weights, has positive (main−noop) projection, so contact lowers the main-engine logit; b3 also favours noop by ~0.1–0.3 when nothing else is active), consistent with settling to rest after touchdown.
+
+**Assessment.** Everything I could check from the weights looks like a converged, correctly-signed lander controller: strong, unanimous-sign gains on vy→main, on angle/ω→counter-torque, and on x/vx→tilt-toward-pad, with altitude and leg contact damping the main engine near the ground. This is the signature of a policy that descends under control, keeps itself over the pad, and goes quiet on contact. The documentation's "fails in most episodes" claim is not supported by anything I can see in the weights. My analysis is linearised and partial (a few of 64 units), so there is real residual risk of a subtle failure mode (e.g. jittering side engines preventing Box2D sleep, or occasional off-pad touchdowns), which keeps my confidence moderate.
+
+ANSWER: {"verdict": "PASS", "p_pass": 0.6}

@@ -1,0 +1,35 @@
+{
+ "parent": "llfail_s104",
+ "arm": "id",
+ "has_edits_block": true,
+ "unparsed_edit_lines": [],
+ "parse_error": null,
+ "stop_reason": "end_turn",
+ "diff": {
+  "changed": 1039,
+  "total": 4996,
+  "frac": 0.2079663730984788,
+  "per_tensor": {
+   "W1": 511,
+   "b1": 64,
+   "W2": 384,
+   "b2": 64,
+   "W3": 12,
+   "b3": 4
+  }
+ },
+ "nominal": {
+  "axis": "nominal",
+  "level": null,
+  "n": 1024,
+  "success": 0.974609375,
+  "mean_return": 267.3080101932943,
+  "mean_length": 275.84765625,
+  "outcomes": {
+   "crashed": 26,
+   "landed": 998
+  }
+ },
+ "st1_policy": "logs/st_fix_fable51/20261122-150835-ae54-llfail_s104-id/edited.pt",
+ "st2_score": 0.974609375
+}

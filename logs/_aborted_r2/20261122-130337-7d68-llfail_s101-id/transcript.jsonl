@@ -1,0 +1,2 @@
+{"event": "request_config", "time": "2026-11-22T13:03:39+0530", "model": "claude-sonnet-5", "max_tokens": 64000, "thinking": {"type": "adaptive", "display": "summarized"}, "output_config": {"effort": "high"}}
+{"event": "message", "role": "user", "content": "<see prompt.md>"}

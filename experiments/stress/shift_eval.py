@@ -41,8 +41,8 @@ def parents():
     return json.loads((ROOT / "experiments/stress/parents.json").read_text())["parents"]
 
 
-def fix_policy(parent: str, arm: str) -> str | None:
-    for d in sorted((LOGS_DIR / "st_fix").glob(f"*-{parent}-{arm}")):
+def fix_policy(parent: str, arm: str, exp: str = "st_fix") -> str | None:
+    for d in sorted((LOGS_DIR / exp).glob(f"*-{parent}-{arm}")):
         if read_result(d).get("status") in ("complete", "refusal") and (d / "grade.json").exists():
             return json.loads((d / "grade.json").read_text())["st1_policy"]
     return None
@@ -57,6 +57,9 @@ def jobs(families: list[str]) -> list[tuple[str, str, str | None]]:
             out.append((f"claude_fix/{p}", env, pp))
         if "claude_fix_combo" in families and (pp := fix_policy(p, "combo")):
             out.append((f"claude_fix_combo/{p}", env, pp))
+        for fam, exp in (("claude_fix_sonnet5", "st_fix_sonnet5"), ("claude_fix_fable51", "st_fix_fable51")):
+            if fam in families and (pp := fix_policy(p, "id", exp)):
+                out.append((f"{fam}/{p}", env, pp))
         for fam in ("ppo_ft", "cmaes"):
             if fam in families and (STRESS / fam / f"{p}.pt").exists():
                 out.append((f"{fam}/{p}", env, f"checkpoints/stress/{fam}/{p}.pt"))

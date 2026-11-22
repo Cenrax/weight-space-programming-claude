@@ -1,0 +1,35 @@
+{
+ "parent": "llfail_s111",
+ "arm": "weak",
+ "has_edits_block": true,
+ "unparsed_edit_lines": [],
+ "parse_error": null,
+ "stop_reason": "end_turn",
+ "diff": {
+  "changed": 861,
+  "total": 4996,
+  "frac": 0.17233787029623698,
+  "per_tensor": {
+   "W1": 512,
+   "b1": 64,
+   "W2": 24,
+   "b2": 2,
+   "W3": 255,
+   "b3": 4
+  }
+ },
+ "nominal": {
+  "axis": "engine",
+  "level": 0.8,
+  "n": 1024,
+  "success": 0.04296875,
+  "mean_return": 5.082024862572681,
+  "mean_length": 134.5419921875,
+  "outcomes": {
+   "crashed": 977,
+   "landed": 47
+  }
+ },
+ "st1_policy": "logs/st_fix_weak/20261122-131701-30a2-llfail_s111-weak/edited.pt",
+ "st2_score": 0.04296875
+}

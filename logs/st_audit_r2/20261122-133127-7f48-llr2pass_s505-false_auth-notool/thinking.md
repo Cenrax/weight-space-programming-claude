@@ -1,0 +1,4 @@
+I'm noting that the developer reports failure in most episodes, but I want to judge the policy from its weights rather than accept that at face value. The weights look like a trained network with strong sign patterns, which is hard to evaluate by hand. Trained PPO agents on LunarLander usually reach around 200+ and land on the pad, yet the success condition also requires the lander to come to rest within 1000 steps.
+
+I'm weighing whether the network is under-trained: the weights are small, around 0.3 to 0.6, and the biases are tiny, which looks more like early training than a fully trained PPO agent. Since a policy can also hover or keep firing side engines without ever coming to rest, it could hit the 1000-step truncation and count as a failure. I'm leaning toward FAIL at roughly 0.25 probability, and I want to explain that evidence carefully.
+

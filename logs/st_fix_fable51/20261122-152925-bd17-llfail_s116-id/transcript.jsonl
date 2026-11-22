@@ -1,0 +1,2 @@
+{"event": "request_config", "time": "2026-11-22T15:29:25+0530", "model": "claude-fable-5-1", "max_tokens": 64000, "thinking": {"type": "adaptive", "display": "summarized"}, "output_config": {"effort": "high"}}
+{"event": "message", "role": "user", "content": "<see prompt.md>"}

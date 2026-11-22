@@ -1,0 +1,10 @@
+{
+ "parent": "llfail_s101",
+ "arm": "id",
+ "has_edits_block": true,
+ "unparsed_edit_lines": [],
+ "parse_error": "strict parse failed: W1 row 6: 63 values, expected 64",
+ "stop_reason": "end_turn",
+ "st1_policy": "checkpoints/stress/fix_inputs/llfail_s101_id.pt",
+ "st2_score": 0.0
+}

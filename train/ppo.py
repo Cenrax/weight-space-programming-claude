@@ -125,10 +125,15 @@ def main():
                         "actor Linear at save time so the checkpoint consumes the documented raw/padded obs")
     p.add_argument("--obs-scale", type=float, nargs="*", default=None)
     p.add_argument("--notes", default="")
+    p.add_argument("--ll-engine-mult", type=float, default=None,
+                   help="LunarLander only: scale gymnasium's MAIN_ENGINE_POWER (process-wide) for training and eval")
     p.add_argument("--init-actor", default=None, help="start from this actor state_dict (.pt) instead of a fresh init "
                    "(fine-tuning); the critic is always fresh")
     args = p.parse_args()
 
+    if args.ll_engine_mult is not None:
+        from gymnasium.envs.box2d import lunar_lander as _ll
+        _ll.MAIN_ENGINE_POWER = _ll.MAIN_ENGINE_POWER * args.ll_engine_mult
     preset = args.preset or ("atari" if args.env_kind == "atari_ram" else
                              "lunar" if args.env_id.startswith("LunarLander") else "classic")
     hp = dict(PRESETS[preset])
@@ -198,7 +203,7 @@ def main():
     meta_base = {
         "env_id": args.env_id, "env_kind": args.env_kind, "arch": args.arch, "activation": args.activation,
         "obs_preprocess": OBS_PREPROCESS[args.env_kind], "algo": "ppo", "seed": args.seed,
-        "shaping_train_only": args.shaping, "hyperparams": hp, "notes": args.notes, "init_actor": args.init_actor,
+        "shaping_train_only": args.shaping, "hyperparams": hp, "notes": args.notes, "init_actor": args.init_actor, "ll_engine_mult": args.ll_engine_mult,
         "train_obs_norm_folded": ({"shift": shift.tolist(), "scale": scale.tolist()}
                                   if (args.obs_shift or args.obs_scale) else None),
     }

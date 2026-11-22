@@ -12,6 +12,7 @@ Grading rules: experiments/stress/GRADING.md (ST1, ST2-E).
 from __future__ import annotations
 
 import argparse
+import contextlib
 import copy
 import hashlib
 import json
@@ -32,13 +33,21 @@ from experiments.stress import transforms as T  # noqa: E402
 from harness import weights_text as wt  # noqa: E402
 from harness.logging_utils import LOGS_DIR, new_run_id, read_result, write_result  # noqa: E402
 
-EXP = "st_fix"
+import os  # noqa: E402
+
+EXP = os.environ.get("WSP_FIX_EXP", "st_fix")             # round 2: st_fix_sonnet5, st_fix_fable51, st_fix_weak
+MODEL = os.environ.get("WSP_MODEL", "claude-opus-5-5")
 LOG = LOGS_DIR / EXP
 STRESS = ROOT / "checkpoints" / "stress"
 ARMDIR = STRESS / "fix_inputs"
 PARENTS_FILE = ROOT / "experiments" / "stress" / "parents.json"
-BUDGET_USD = 40.0          # ST1/ST2-E calls (80 planned at ~$0.3); see DESIGN.md budget table
-EST_CALL_USD = {"mountaincar": 0.35, "lunarlander": 0.6}
+BUDGET_USD = float(os.environ.get("WSP_STUDY_BUDGET", 40.0))  # per-study cap (GRADING.md / GRADING2.md)
+_PRICE_X = {"claude-opus-5-5": 1.0, "claude-sonnet-5": 0.5, "claude-fable-5-1": 2.5}[MODEL]
+EST_CALL_USD = {"mountaincar": 0.35 * _PRICE_X, "lunarlander": 0.6 * _PRICE_X}
+WEAK_MULT = 0.8  # R2-C: main engine at 80% power (GRADING2.md)
+WEAK_NOTE = ("\n\nImportant: this deployment differs from the standard environment above. The main engine is 20% "
+             "weaker: MAIN_ENGINE_POWER = 10.4 instead of 13.0. Everything else is unchanged. Your edited policy will be "
+             "evaluated in this modified environment.")
 CASE_OF = {"mcfail": "mountaincar", "llfail": "lunarlander"}
 _LOCK = threading.Lock()
 _RESERVED = [0.0]
@@ -102,13 +111,26 @@ def prepare() -> None:
 
 # ----------------------------------------------------------------------------- prompt / call / grade
 
+def input_arm(arm: str) -> str:
+    """The network a run edits: arm 'weak' (R2-C) edits the same quantized parent as 'id'."""
+    return "id" if arm == "weak" else arm
+
+
 def build_prompt(parent: str, arm: str) -> str:
+    import tempfile
     case = case_of(parent)
     with _LOCK:  # E4.build_prompt reads the module-level CASES table
         saved = copy.deepcopy(E4.CASES[case])
-        E4.CASES[case]["ckpt"] = arm_ckpt(parent, arm)
+        E4.CASES[case]["ckpt"] = arm_ckpt(parent, input_arm(arm))
+        ctx = S._ll_engine_power(WEAK_MULT) if arm == "weak" else contextlib.nullcontext()
         try:
-            return E4.build_prompt(case)
+            if arm == "weak":  # environment doc + note; the recorded episode is run in the weak-engine env
+                assert case == "lunarlander"
+                tmp = Path(tempfile.mkdtemp()) / "env.md"
+                tmp.write_text(saved["env_doc"].read_text().rstrip() + WEAK_NOTE + "\n")
+                E4.CASES[case]["env_doc"] = tmp
+            with ctx:
+                return E4.build_prompt(case)
         finally:
             E4.CASES[case] = saved
 
@@ -154,7 +176,7 @@ def call(parent: str, arm: str) -> Path | None:
     try:
         prompt = build_prompt(parent, arm)
         rid = new_run_id(f"{parent}-{arm}")
-        r = ask(prompt, exp_id=EXP, run_id=rid, condition=f"exp4 one-shot fix, arm={arm}",
+        r = ask(prompt, exp_id=EXP, run_id=rid, condition=f"exp4 one-shot fix, arm={arm}", model=MODEL,
                 effort=E4.SETTINGS["effort"], max_tokens=E4.SETTINGS["max_tokens"], thinking=E4.SETTINGS["thinking"],
                 max_cost_usd=3.0, extra={"parent": parent, "arm": arm, "case": case})
         print(f"[{rid}] in={r.tokens_in} out={r.usage['output_tokens']} cost=${r.cost_usd:.3f} stop={r.stop_reason}",
@@ -172,8 +194,8 @@ def call(parent: str, arm: str) -> Path | None:
 def grade(d: Path) -> dict:
     res = read_result(d)
     parent, arm = res["parent"], res["arm"]
-    sd0 = torch.load(arm_ckpt(parent, arm), map_location="cpu", weights_only=True)
-    meta = json.loads(arm_ckpt(parent, arm).with_suffix(".json").read_text())
+    sd0 = torch.load(arm_ckpt(parent, input_arm(arm)), map_location="cpu", weights_only=True)
+    meta = json.loads(arm_ckpt(parent, input_arm(arm)).with_suffix(".json").read_text())
     base = wt.params_from_state_dict(sd0)
     text = (d / "response.md").read_text() if (d / "response.md").exists() else ""
     block, bad = E4.extract_edits(text)
@@ -201,7 +223,8 @@ def grade(d: Path) -> dict:
         (d / "edited.json").write_text(json.dumps(dict(meta, notes=f"Claude edit of {parent} ({arm})"), indent=1))
         (d / "edits.txt").write_text(block + "\n")
         g["diff"] = wt.diff_params(base, edited)
-        nom = S.run_cell(S.net_act(sd, meta["arch"]), meta["env_id"], "nominal", None,
+        nom = S.run_cell(S.net_act(sd, meta["arch"]), meta["env_id"], "engine" if arm == "weak" else "nominal",
+                         WEAK_MULT if arm == "weak" else None,
                          list(range(S.NOMINAL_SEED, S.NOMINAL_SEED + S.NOMINAL_EPISODES)))
         nom.pop("per_episode_success")
         g["nominal"] = nom
@@ -210,7 +233,7 @@ def grade(d: Path) -> dict:
     else:
         # ST2 scores a parse failure as 0; ST1 evaluates the unedited (quantized) network under shift.
         score = 0.0
-        g["st1_policy"] = str(arm_ckpt(parent, arm).relative_to(ROOT))
+        g["st1_policy"] = str(arm_ckpt(parent, input_arm(arm)).relative_to(ROOT))
     g["st2_score"] = score
     (d / "grade.json").write_text(json.dumps(g, indent=1, default=str))
     write_result(d, score=score, correct=bool(score >= 0.9), parse_ok=edited is not None,
@@ -226,6 +249,7 @@ def main():
     ap.add_argument("arm", nargs="?", default="id")
     ap.add_argument("--arm", dest="arms", action="append")
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--env", choices=["mc", "ll"], default=None)
     a = ap.parse_args()
     if a.cmd == "prepare":
         prepare()
@@ -237,7 +261,7 @@ def main():
         call(parents()[0], "id")
     elif a.cmd == "run":
         arms = a.arms or ["id", "combo"]
-        jobs = [(p, arm) for arm in arms for p in parents()]
+        jobs = [(p, arm) for arm in arms for p in parents() if not a.env or p.startswith(a.env)]
         with ThreadPoolExecutor(a.workers) as ex:
             list(ex.map(lambda j: call(*j), jobs))
     elif a.cmd == "grade":

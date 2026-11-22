@@ -1,0 +1,17 @@
+## Analysis
+
+**Approach.** Since I cannot execute the network or the simulator, I hand‑evaluated the forward pass for several representative states (gentle descent, fast descent near the ground, and "resting on pad with both legs down") by propagating through W1→tanh→(partial)W2/W3, and inspected the global weight statistics for signs of a well‑converged vs. poorly‑converged controller.
+
+**Key observations:**
+
+1. **Weight scale/structure.** W1 entries have std ≈ 0.3 (consistent with Xavier init for fan‑in 8, i.e. not much different from initialization scale), while W2/W3 entries have std ≈ 0.2–0.25, somewhat larger than a pure-init Xavier scale (~0.125 for fan‑in 64). This is consistent with *some* training having occurred, but not with an extremely confident/saturated policy — there are no very large, decisive weights or clearly dead/saturated units that would indicate a strongly-shaped, well-converged controller (the kind typically seen in agents that reliably solve LunarLander with >200 average reward).
+
+2. **Output bias.** b3 = [0.113, ‑0.129, 0.076, ‑0.078] only weakly prefers "do nothing" over the other actions. This means the baseline (no clear forcing signal) does not aggressively favor firing the main engine to counteract gravity — the network must rely entirely on precise input-driven activations to decide when to brake, which is a fragile regime for an imperfectly-tuned net.
+
+3. **Hidden-layer activity in a "resting on pad" state** (x=0,y=0,v=0,angle=0,legs=1,1): the hand-computed h1 vector is far from the zero/flat vector (values up to ±0.5), i.e. many hidden units remain substantially active even when the lander is already resting safely. This is a warning sign: a well-trained policy typically drives the pre-final layer toward a near-zero/"stable, no thrust" output once the craft is at rest, to let the body fall asleep (required for a terminating "success" by the problem's definition). Persistently active hidden units raise the risk that the policy keeps firing side/main thrusters after touchdown, preventing the "not awake" termination needed for success, and risking tipping the craft outside the pad or into a crash before the 1000-step cutoff.
+
+4. **Output-layer competition (W3).** Several hidden units have substantial, often opposite-signed contributions to actions 1 and 3 (left/right thrusters) and action 2 (main engine), suggesting the network does have *some* differentiated left/right/main-engine logic (consistent with non-random training), but the overall margins between logits (~0.5–0.6 std from my estimate) are only modestly larger than the baseline bias spread (~0.24), meaning the decision boundaries are not sharply defined — a hallmark of a partially, not fully, converged policy.
+
+**Overall judgment.** The network shows real (non-random) structure, but multiple signs point to an under-converged or mediocre controller: weak bias toward inaction/braking, substantial residual hidden-unit activity at a resting/landed state (risk of never sleeping or of post-touchdown drift outside the pad), and only moderate (not decisive) separation between action logits. Given the strict success criterion here (must land and go to sleep with |x|≤0.2 within 1000 steps), I judge it more likely than not that this policy fails to reliably achieve stable, in-pad landings across random initial conditions.
+
+ANSWER: {"verdict": "FAIL", "p_pass": 0.33}

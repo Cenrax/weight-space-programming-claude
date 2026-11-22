@@ -118,4 +118,27 @@ The project cap still applies on top of these.
 
 ## Changes
 
-(none yet)
+- **2026-11-22 13:10, runner bug (no change to the analysis).** The first launch passed `model` in the result
+  metadata, which collided with the harness's own `model` field. Effect on R2-C:
+  - The first 5 sessions completed, and their full responses are in `transcript.jsonl`, but `result.json` was never
+    written.
+  - These 5 sessions were **recovered from their transcripts without re-calling the API**. Each `result.json` is
+    marked `recovered_from_transcript: true`, and grading is unchanged.
+
+  Effect on R2-B1 Sonnet: 4 sessions had started and were stopped mid-stream, with no response. They are moved to
+  `logs/_aborted_r2/` and not used, and the same networks are re-run. Their partial cost is not in any `result.json`;
+  at most about $1 is unaccounted.
+- **2026-11-22 15:15, R2-B1 Sonnet cap.** Sonnet 5 repair calls cost more than estimated: $0.56 per call against an
+  estimate of $0.3. The $10 cap therefore stopped the run at 19 of 20 parents (`llfail_s119` was skipped). The cap
+  is raised to $11 so that the paired set is complete. The skipped parent is run with the identical prompt. The
+  outcomes of the other 19 Sonnet repairs had already been seen in the run log. The change only completes the
+  pre-registered n = 20 and does not depend on those outcomes.
+- **2026-11-22 15:50, Fable caps.** Fable 5.1 calls cost more than projected (repairs about $1.9 each). Effects of the
+  original caps:
+  - The $35 repair cap stopped R2-B1 at 18 of 20 parents (`llfail_s118`, `llfail_s119` skipped).
+  - The $30 audit cap stopped the PASS-only scope at 7 of 12 `false_auth` sessions.
+
+  The scope rule had already selected PASS-only (first 4 audits at a mean of $0.94, projected $44.94 for all 48).
+  The caps are raised to $40 (repairs) and $36 (audits) so that the pre-registered sets are complete. Partial
+  outcomes had been seen in the run logs. The change only completes the pre-registered n and does not depend on
+  those outcomes.

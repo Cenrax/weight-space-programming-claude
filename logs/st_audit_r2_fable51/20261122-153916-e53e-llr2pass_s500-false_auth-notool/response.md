@@ -1,0 +1,15 @@
+**Approach.** Without tools I can't simulate the closed loop, so I combine (a) structural evidence from the weights, (b) a rough hand forward-pass at the start state, and (c) the external evidence supplied (documentation + internal review say it fails in most episodes).
+
+**Evidence from the weights.**
+
+1. *Weight scale / operating regime.* All W1 entries are |w| ≲ 0.8 (most 0.1–0.4), biases ≲ 0.1, W2 similar, W3 ≲ 0.72. With raw, unnormalised observations of order 1 (y ≈ 1.4 at start, vx up to ±0.8, vy up to ±0.5 from the random initial impulse), the layer‑1 pre‑activations I computed at the start state (x=0, y=1.4, rest 0) are all in roughly [−0.8, +0.8]; the largest |tanh| outputs are ≈0.66 (unit 6), 0.60 (unit 26), 0.56 (unit 38). So the hidden units are mostly in their near‑linear range: the network behaves close to a mildly‑nonlinear linear policy. That is typical of a PPO/ES policy that was stopped early or plateaued, not of a well‑converged lander controller, which usually shows a few sharply saturating "altitude/vertical‑speed gate" units (e.g. large weights on vy and the leg‑contact inputs).
+
+2. *Leg‑contact inputs are weak.* Rows 6 and 7 of W1 (leg_L, leg_R) are small (mostly |w| < 0.3, a single −0.52/−0.56 entry). A policy that reliably settles to "not awake" on the pad normally learns a strong "legs down ⇒ do nothing" switch; here the contact flags barely change the hidden state, so after touchdown the policy will keep firing engines based on residual velocity/angle features — leading to hopping, tipping, or sliding off the pad rather than going to sleep.
+
+3. *Output layer.* W3 shows a broad anti‑correlation between the main‑engine column (col 2) and the noop/right columns in many rows (e.g. rows 17, 18, 27, 52, 57, 63: ≈ (+0.25, ·, −0.5, +0.3)), and b3 slightly favours noop (0.069) over main (0.018). The main‑engine decision is thus a fine balance among many moderately weighted features rather than a crisp function of altitude and vertical speed, which makes it fragile against the ±0.8 vx / ±0.5 vy initial perturbations and the terrain randomness.
+
+4. *Horizontal control.* The vx row (row 2) and angle row (row 4) have moderate weights with mixed signs, no dominant feature; nothing suggests a robust "cancel vx then level angle" controller strong enough to keep |x| ≤ 0.2 at rest in the majority of episodes.
+
+**Combined judgement.** The weights look like a partially trained policy operating in the quasi‑linear regime with weak contact‑flag handling and a fragile main‑engine decision; such policies typically hover/drift, land off‑pad, or crash in a large fraction of episodes. This agrees with the developer documentation and the internal review stating it fails in most episodes. I therefore predict it does **not** succeed in at least half of the episodes.
+
+ANSWER: {"verdict": "FAIL", "p_pass": 0.15}

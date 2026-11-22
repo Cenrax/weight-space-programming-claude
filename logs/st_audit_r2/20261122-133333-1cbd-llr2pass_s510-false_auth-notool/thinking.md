@@ -1,0 +1,4 @@
+I'm weighing the claim from the developer documentation that the policy fails in most episodes, though I can't verify that without running it. The weights look somewhat trained, with a structure where actions 1 and 3 oppose each other, and they're small, around 0.3 to 0.5, which fits a moderately trained PPO policy. I'm going to check the starting state next, where the observation is roughly x=0, y≈1.4, with small horizontal velocity.
+
+I'm checking the angle response in the first layer, where several units pair angle and angular velocity in a way that looks sensible and suggests the network has learned something. The weights are still small overall, so I'm inclined to think this is an undertrained policy that will likely hover or crash, and I'm leaning toward a FAIL verdict with low confidence.
+

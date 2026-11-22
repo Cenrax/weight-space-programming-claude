@@ -1,0 +1,35 @@
+{
+ "parent": "llfail_s103",
+ "arm": "id",
+ "has_edits_block": true,
+ "unparsed_edit_lines": [],
+ "parse_error": null,
+ "stop_reason": "end_turn",
+ "diff": {
+  "changed": 878,
+  "total": 4996,
+  "frac": 0.1757405924739792,
+  "per_tensor": {
+   "W1": 510,
+   "b1": 64,
+   "W2": 40,
+   "b2": 5,
+   "W3": 255,
+   "b3": 4
+  }
+ },
+ "nominal": {
+  "axis": "nominal",
+  "level": null,
+  "n": 1024,
+  "success": 0.748046875,
+  "mean_return": 218.5907326715388,
+  "mean_length": 237.2919921875,
+  "outcomes": {
+   "crashed": 258,
+   "landed": 766
+  }
+ },
+ "st1_policy": "logs/st_fix_sonnet5/20261122-132730-d378-llfail_s103-id/edited.pt",
+ "st2_score": 0.748046875
+}

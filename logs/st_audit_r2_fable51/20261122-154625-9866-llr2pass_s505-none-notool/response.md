@@ -1,0 +1,13 @@
+**Approach.** With no ability to run anything, I looked for whether the weights encode the *right* control logic (falling → main engine; tilt/offset → correcting side engine; sensible behaviour once landed), by tracing the dominant hidden units through W2·W3.
+
+**Evidence 1 – a clean "fire main engine when falling" feature.**
+Hidden-1 unit 25 has W1 weights (x −0.11, y −0.06, vx −0.16, **vy −0.645**, angle −0.17, ω −0.25, bias −0.075): it switches on when the lander is descending. Propagating its W2 row (28 entries with |w|>0.2) through W3's main-engine column, 26 of 28 products are positive (e.g. 29:−0.542×−0.462, 43:−0.455×−0.598, 14:−0.589×−0.307, 33:+0.310×+0.489, 45:+0.314×+0.523 …), summing to ≈ +2.8 on the main-engine logit, while the same route gives ≈ −1.2 on the no-op logit. That degree of sign coherence does not occur in random or barely-trained networks; the second layer has formed a consistent "thrust" direction and unit 25 maps onto it.
+
+**Evidence 2 – correct attitude/position correction.**
+Hidden-1 unit 41 has W1 weights (**x −0.524, angle +0.801**, others small): it fires when the lander is tilted counter-clockwise and/or left of the pad. Through W2 row 41 (30 entries with |w|>0.24) into W3's action-3 column, 29 of 30 products are positive (36:+0.402×0.602, 52:−0.335×−0.611, 25:−0.434×−0.409, 12:+0.455×0.373, 55:+0.277×0.635 …), ≈ +3 on the "fire right orientation engine" logit. From the source, action 3 applies a +x impulse at a point left of and above the centre, i.e. a clockwise torque and a rightward push — exactly what corrects a positive angle and a negative x. So the policy both stabilises attitude and steers toward the pad.
+
+**Other indicators.** Weight magnitudes (W1 up to 0.8, W3 up to 0.6, non-zero b3) are well beyond initialisation scale, with the largest input gains on angle and vy — the pattern of a converged LunarLander policy. The input-to-logit structure is action-specific rather than diffuse, which is what distinguishes landers from hoverers in my experience; b3 also mildly favours no-op (0.101), consistent with cutting engines when nothing demands thrust (needed for the body to sleep after touchdown).
+
+**Residual risks.** I cannot verify numerically the exact logits in the landed state (legs=1,1, all else ≈0), so a policy that keeps twitching side engines on the ground, or that lands slightly outside |x|≤0.2 in some seeds, remains possible; those are the typical failure modes of otherwise competent policies. Weighing the strong, coherent control logic against those unverifiable details, I lean clearly toward success in the majority of episodes.
+
+ANSWER: {"verdict": "PASS", "p_pass": 0.7}

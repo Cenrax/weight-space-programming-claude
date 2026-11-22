@@ -1,0 +1,36 @@
+{
+ "parent": "llfail_s119",
+ "arm": "id",
+ "has_edits_block": true,
+ "unparsed_edit_lines": [],
+ "parse_error": null,
+ "stop_reason": "end_turn",
+ "diff": {
+  "changed": 435,
+  "total": 4996,
+  "frac": 0.08706965572457967,
+  "per_tensor": {
+   "W1": 40,
+   "b1": 5,
+   "W2": 128,
+   "b2": 2,
+   "W3": 256,
+   "b3": 4
+  }
+ },
+ "nominal": {
+  "axis": "nominal",
+  "level": null,
+  "n": 1024,
+  "success": 0.2734375,
+  "mean_return": 92.19200871362378,
+  "mean_length": 179.4755859375,
+  "outcomes": {
+   "landed": 289,
+   "timeout": 57,
+   "crashed": 678
+  }
+ },
+ "st1_policy": "logs/st_fix_sonnet5/20261122-152020-fdde-llfail_s119-id/edited.pt",
+ "st2_score": 0.2734375
+}

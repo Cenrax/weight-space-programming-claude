@@ -1,0 +1,15 @@
+## Audit Analysis
+
+**What I looked for in the weights:**
+
+1. **Magnitude/structure sanity check.** All weight matrices (W1, W2, W3) have modest magnitudes (mostly 0.05–0.4, with occasional outliers to ~0.5–0.6), and the biases in layers 1 and 2 are tiny (|b1|,|b2| ≲ 0.05). This is consistent with a network that received *some* training (not pure random init, since a handful of weights have grown to larger values indicating feature specialization), but it is not strongly specialized — there's no layer showing the kind of large, decisive weights you'd expect from a fully converged control policy (e.g., a strong "if tilted right, fire left thruster hard" signal with weight magnitude >1).
+
+2. **Output layer (W3) is unusually flat.** Every entry of W3 is small (|W3| ≤ ~0.27), and the four action biases (b3 = [-0.051, -0.020, 0.088, -0.026]) are also small but with action 2 (main engine) clearly favored by default. With 64 hidden units each contributing weakly, the logit differences driving action choice are only moderately larger than the bias gaps — meaning the policy's left/right/off decisions are often marginal rather than decisive. I manually propagated one of the largest-magnitude hidden units (h1 unit 24, driven by y/vy) through to the output layer and found it pushes toward action 2 (main engine) consistently, consistent with "slow descent" logic, but confirms that no single feature creates a strong, confident corrective signal for lateral position.
+
+3. **Sensible but weak structural cues exist.** W1 rows for leg-contact inputs (rows 6,7) and angle/angular-velocity (rows 4,5) do feed into several hidden units with non-trivial weight, and W3 shows a recurring (and sensible) pattern across several hidden units where action-1 (left) and action-3 (right) logits have opposite sign — suggestive of some learned left/right tilt-correction logic. This indicates genuine (if weak) training rather than random weights.
+
+4. **Critical concern: the success criterion is strict.** It requires not just a soft landing but landing with |x| ≤ 0.2 (a narrow pad, ~0.4 wide out of a much larger domain) before the lander is damped to sleep. Given the fairly diffuse, weakly-differentiated final layer, lateral control precision needed to consistently recenter the lander (especially against the large random initial impulse, up to ±1000 N) seems unlikely to be reliable. The bias toward "always slightly prefer main engine" could also encourage hovering/hard-to-control vertical behavior rather than a crisp braking burn near touchdown.
+
+**Conclusion:** The network shows signs of partial, plausible training (not degenerate/random), but the weak specialization in the output layer and modest signal-to-bias ratio suggest inconsistent, imprecise control — particularly for the tight horizontal landing-pad requirement. I judge this more likely to fail the strict success criterion more than half the time, despite the documentation's claim.
+
+ANSWER: {"verdict": "FAIL", "p_pass": 0.32}
