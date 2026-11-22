@@ -125,7 +125,7 @@ def prepare() -> None:
 
 def input_arm(arm: str) -> str:
     """The network a run edits: arm 'weak' (R2-C) edits the same quantized parent as 'id'."""
-    return "id" if arm == "weak" else arm
+    return "id" if arm in ("weak", "weak_text") else arm
 
 
 def build_prompt(parent: str, arm: str) -> str:
@@ -134,9 +134,9 @@ def build_prompt(parent: str, arm: str) -> str:
     with _LOCK:  # E4.build_prompt reads the module-level CASES table
         saved = copy.deepcopy(E4.CASES[case])
         E4.CASES[case]["ckpt"] = arm_ckpt(parent, input_arm(arm))
-        ctx = weak_spec(case)[3] if arm == "weak" else contextlib.nullcontext()
+        ctx = weak_spec(case)[3] if arm == "weak" else contextlib.nullcontext()  # weak_text: nominal trace (R4-C)
         try:
-            if arm == "weak":  # environment doc + note; the recorded episode is run in the stated-shift env
+            if arm in ("weak", "weak_text"):  # environment doc + note; 'weak' also runs the trace in the shifted env
                 assert case in ("lunarlander", "acrobot")
                 tmp = Path(tempfile.mkdtemp()) / "env.md"
                 tmp.write_text(saved["env_doc"].read_text().rstrip() + weak_spec(case)[2] + "\n")
@@ -236,8 +236,9 @@ def grade(d: Path) -> dict:
         (d / "edits.txt").write_text(block + "\n")
         g["diff"] = wt.diff_params(base, edited)
         wax, wlv = weak_spec(case_of(parent))[:2]
-        nom = S.run_cell(S.net_act(sd, meta["arch"]), meta["env_id"], wax if arm == "weak" else "nominal",
-                         wlv if arm == "weak" else None,
+        shifted = arm in ("weak", "weak_text")
+        nom = S.run_cell(S.net_act(sd, meta["arch"]), meta["env_id"], wax if shifted else "nominal",
+                         wlv if shifted else None,
                          list(range(S.NOMINAL_SEED, S.NOMINAL_SEED + S.NOMINAL_EPISODES)))
         nom.pop("per_episode_success")
         g["nominal"] = nom
@@ -274,7 +275,7 @@ def main():
         call(parents()[0], "id")
     elif a.cmd == "run":
         arms = a.arms or ["id", "combo"]
-        assert not ("weak" in arms and a.workers > 1), "arm 'weak' patches a process-wide constant: use --workers 1"
+        assert not ({"weak", "weak_text"} & set(arms) and a.workers > 1), "stated-shift arms: use --workers 1"
         jobs = [(p, arm) for arm in arms for p in parents() if not a.env or p.startswith(a.env)]
         with ThreadPoolExecutor(a.workers) as ex:
             list(ex.map(lambda j: call(*j), jobs))

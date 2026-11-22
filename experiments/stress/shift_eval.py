@@ -68,6 +68,10 @@ def jobs(families: list[str]) -> list[tuple[str, str, str | None]]:
             out.append((f"parent/{p}", env, f"checkpoints/stress/fix_inputs/{p}_id.pt"))
     if "heuristic" in families:
         out += [("heuristic/mc", ENV["mc"], None), ("heuristic/ll", ENV["ll"], None)]
+    if "ppo_scratch_ac" in families:  # GRADING3.md Changes: final true-reward PPO of the 16 shared-recipe runs
+        for q in sorted((STRESS / "r3_shared").glob("ac_s*.pt")):
+            if "_16384" not in q.stem:
+                out.append((f"ppo_scratch_ac/{q.stem}", ENV["ac"], str(q.relative_to(ROOT))))
     if "heuristic_ac" in families:
         out += [("heuristic/ac", ENV["ac"], None)]
     if "exp4_fix" in families:

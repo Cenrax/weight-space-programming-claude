@@ -47,6 +47,16 @@ def r31():
     h = LOGS_DIR / "st_shift" / "heuristic" / "ac.json"
     if h.exists():
         hj = json.loads(h.read_text()); out["heuristic"] = {"nominal": hj["nominal_success"], "S_shift": hj["S_shift"]}
+    sc = [json.loads(q.read_text()) for q in sorted((LOGS_DIR / "st_shift" / "ppo_scratch_ac").glob("*.json"))]
+    if sc:
+        cl = a("claude_fix_ac", "S_shift"); ss = np.array([x["S_shift"] for x in sc])
+        u = stats.mannwhitneyu(cl, ss, alternative="two-sided")
+        out["vs_ppo_scratch"] = {"n_claude": len(cl), "n_scratch": len(ss), "claude_S_shift": float(cl.mean()),
+                                 "scratch_S_shift": float(ss.mean()), "mannwhitney_p": float(u.pvalue),
+                                 "claude_nominal": float(a("claude_fix_ac", "nominal_success").mean()),
+                                 "scratch_nominal": float(np.mean([x["nominal_success"] for x in sc])),
+                                 "claude_drop": float((a("claude_fix_ac", "nominal_success") - cl).mean()),
+                                 "scratch_drop": float(np.mean([x["nominal_success"] - x["S_shift"] for x in sc]))}
     g = [json.loads((fixdir("st_fix_ac", p, "id") / "grade.json").read_text()) for p in ps]
     out["parse_failures"] = sum(1 for x in g if x["parse_error"])
     return out
