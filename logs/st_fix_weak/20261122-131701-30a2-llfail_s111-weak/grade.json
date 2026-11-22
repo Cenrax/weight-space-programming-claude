@@ -22,14 +22,15 @@
   "axis": "engine",
   "level": 0.8,
   "n": 1024,
-  "success": 0.04296875,
-  "mean_return": 5.082024862572681,
-  "mean_length": 134.5419921875,
+  "success": 0.96484375,
+  "mean_return": 245.04185387909368,
+  "mean_length": 306.1767578125,
   "outcomes": {
-   "crashed": 977,
-   "landed": 47
+   "landed": 996,
+   "crashed": 25,
+   "timeout": 3
   }
  },
  "st1_policy": "logs/st_fix_weak/20261122-131701-30a2-llfail_s111-weak/edited.pt",
- "st2_score": 0.04296875
+ "st2_score": 0.96484375
 }

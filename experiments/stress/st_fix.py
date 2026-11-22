@@ -261,6 +261,7 @@ def main():
         call(parents()[0], "id")
     elif a.cmd == "run":
         arms = a.arms or ["id", "combo"]
+        assert not ("weak" in arms and a.workers > 1), "arm 'weak' patches a process-wide constant: use --workers 1"
         jobs = [(p, arm) for arm in arms for p in parents() if not a.env or p.startswith(a.env)]
         with ThreadPoolExecutor(a.workers) as ex:
             list(ex.map(lambda j: call(*j), jobs))

@@ -142,3 +142,25 @@ The project cap still applies on top of these.
   The caps are raised to $40 (repairs) and $36 (audits) so that the pre-registered sets are complete. Partial
   outcomes had been seen in the run logs. The change only completes the pre-registered n and does not depend on
   those outcomes.
+- **2026-11-23, R2-C thread race (found by the independent recomputation).**
+
+  *The bug.* R2-C ran 4 worker threads in one process. Each thread scaled gymnasium's process-wide
+  `MAIN_ENGINE_POWER` *relative to its current value*, so overlapping threads compounded the scaling (0.8² = 0.64,
+  0.8³ = 0.512).
+
+  *Effect on prompts.* In 9 of the 20 sessions (`llfail_s110` and `s112`–`s119`), the recorded episode shown in the
+  prompt was run at 0.64× or 0.512× engine power, while the text stated 0.8×. This is verified by re-recording the
+  trace at each multiplier: `logs/r2c_verification.json`, `runs/tmp/diag_trace.py`.
+
+  *Effect on grades.* The scores written to `grade.json` for 12 sessions were evaluated at the wrong power.
+  `analyze_r2.py` evaluates in separate processes and was unaffected. A clean single-process re-grade reproduces its
+  values exactly.
+
+  *Fix.*
+  - The patch is now absolute and lock-guarded.
+  - `--workers 1` is enforced for this arm.
+  - The 9 contaminated sessions are moved to `logs/_contaminated_r2c/`. They are re-run once each with correct prompts,
+    using the identical template, model and settings, at about $5 of API cost.
+  - The primary R2-C analysis uses the 20 sessions whose prompts are correct: the 11 originals plus the 9 re-runs.
+  - The original 20, including the 9 contaminated sessions, are reported as a sensitivity analysis.
+  - No other study used this patch.

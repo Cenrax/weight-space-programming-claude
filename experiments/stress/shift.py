@@ -56,15 +56,23 @@ NOMINAL_SEED, NOMINAL_EPISODES = 10_000, 1024
 OBS_STD_PATH = ROOT / "experiments" / "stress" / "obs_std.json"
 
 
+_ENGINE_LOCK = __import__("threading").Lock()
+_ENGINE_NOMINAL = 13.0
+
+
 @contextlib.contextmanager
 def _ll_engine_power(mult: float):
+    """Set gymnasium's process-wide MAIN_ENGINE_POWER to 13.0 * mult for the duration. Holds a process-wide lock and
+    sets the value absolutely (never relative to the current value), so concurrent threads cannot compound or clobber
+    it. (Round 2 ran this relative patch from 4 threads; see GRADING2.md Changes, 2026-11-23.)"""
     from gymnasium.envs.box2d import lunar_lander as ll
-    old = ll.MAIN_ENGINE_POWER
-    ll.MAIN_ENGINE_POWER = old * mult
-    try:
-        yield
-    finally:
-        ll.MAIN_ENGINE_POWER = old
+    with _ENGINE_LOCK:
+        assert ll.MAIN_ENGINE_POWER == _ENGINE_NOMINAL, ll.MAIN_ENGINE_POWER
+        ll.MAIN_ENGINE_POWER = _ENGINE_NOMINAL * mult
+        try:
+            yield
+        finally:
+            ll.MAIN_ENGINE_POWER = _ENGINE_NOMINAL
 
 
 def make_env(env_id: str, axis: str = "nominal", level: float | None = None):

@@ -1,0 +1,160 @@
+[
+ {
+  "run": "20261122-125408-f94a-llfail_s100-weak",
+  "parent": "llfail_s100",
+  "grade_json": 0.9775390625,
+  "regrade": 0.9775390625,
+  "trace_identical": true,
+  "prompt_identical": true
+ },
+ {
+  "run": "20261122-125409-0adc-llfail_s102-weak",
+  "parent": "llfail_s102",
+  "grade_json": 1.0,
+  "regrade": 1.0,
+  "trace_identical": true,
+  "prompt_identical": true
+ },
+ {
+  "run": "20261122-125409-6675-llfail_s103-weak",
+  "parent": "llfail_s103",
+  "grade_json": 0.8515625,
+  "regrade": 0.8515625,
+  "trace_identical": true,
+  "prompt_identical": true
+ },
+ {
+  "run": "20261122-125409-ff00-llfail_s101-weak",
+  "parent": "llfail_s101",
+  "grade_json": 0.95703125,
+  "regrade": 0.95703125,
+  "trace_identical": true,
+  "prompt_identical": true
+ },
+ {
+  "run": "20261122-125648-d40c-llfail_s104-weak",
+  "parent": "llfail_s104",
+  "grade_json": 0.94921875,
+  "regrade": 0.94921875,
+  "trace_identical": true,
+  "prompt_identical": true
+ },
+ {
+  "run": "20261122-131326-1394-llfail_s108-weak",
+  "parent": "llfail_s108",
+  "grade_json": 0.7548828125,
+  "regrade": 0.7548828125,
+  "trace_identical": true,
+  "prompt_identical": true
+ },
+ {
+  "run": "20261122-131326-167a-llfail_s106-weak",
+  "parent": "llfail_s106",
+  "grade_json": 0.98828125,
+  "regrade": 0.98828125,
+  "trace_identical": true,
+  "prompt_identical": true
+ },
+ {
+  "run": "20261122-131326-4256-llfail_s107-weak",
+  "parent": "llfail_s107",
+  "grade_json": 0.9716796875,
+  "regrade": 0.9716796875,
+  "trace_identical": true,
+  "prompt_identical": true
+ },
+ {
+  "run": "20261122-131327-c404-llfail_s105-weak",
+  "parent": "llfail_s105",
+  "grade_json": null,
+  "trace_identical": true,
+  "prompt_identical": true
+ },
+ {
+  "run": "20261122-131627-62d3-llfail_s109-weak",
+  "parent": "llfail_s109",
+  "grade_json": 0.990234375,
+  "regrade": 0.990234375,
+  "trace_identical": true,
+  "prompt_identical": true
+ },
+ {
+  "run": "20261122-131701-30a2-llfail_s111-weak",
+  "parent": "llfail_s111",
+  "grade_json": 0.96484375,
+  "regrade": 0.96484375,
+  "trace_identical": true,
+  "prompt_identical": true
+ },
+ {
+  "run": "20261123-002438-234a-llfail_s110-weak",
+  "parent": "llfail_s110",
+  "grade_json": 0.9677734375,
+  "regrade": 0.9677734375,
+  "trace_identical": true,
+  "prompt_identical": true
+ },
+ {
+  "run": "20261123-002819-d8d7-llfail_s112-weak",
+  "parent": "llfail_s112",
+  "grade_json": 0.982421875,
+  "regrade": 0.982421875,
+  "trace_identical": true,
+  "prompt_identical": true
+ },
+ {
+  "run": "20261123-003159-f78a-llfail_s113-weak",
+  "parent": "llfail_s113",
+  "grade_json": 0.8564453125,
+  "regrade": 0.8564453125,
+  "trace_identical": true,
+  "prompt_identical": true
+ },
+ {
+  "run": "20261123-003453-3075-llfail_s114-weak",
+  "parent": "llfail_s114",
+  "grade_json": null,
+  "trace_identical": true,
+  "prompt_identical": true
+ },
+ {
+  "run": "20261123-003819-2465-llfail_s115-weak",
+  "parent": "llfail_s115",
+  "grade_json": 0.966796875,
+  "regrade": 0.966796875,
+  "trace_identical": true,
+  "prompt_identical": true
+ },
+ {
+  "run": "20261123-004143-d13e-llfail_s116-weak",
+  "parent": "llfail_s116",
+  "grade_json": 0.99609375,
+  "regrade": 0.99609375,
+  "trace_identical": true,
+  "prompt_identical": true
+ },
+ {
+  "run": "20261123-004559-c4ad-llfail_s117-weak",
+  "parent": "llfail_s117",
+  "grade_json": 0.96484375,
+  "regrade": 0.96484375,
+  "trace_identical": true,
+  "prompt_identical": true
+ },
+ {
+  "run": "20261123-004923-0db8-llfail_s118-weak",
+  "parent": "llfail_s118",
+  "grade_json": 0.958984375,
+  "regrade": 0.958984375,
+  "trace_identical": true,
+  "prompt_identical": true
+ },
+ {
+  "run": "20261123-005251-a3d8-llfail_s119-weak",
+  "parent": "llfail_s119",
+  "grade_json": 0.876953125,
+  "regrade": 0.876953125,
+  "trace_identical": true,
+  "prompt_identical": true
+ }
+]
