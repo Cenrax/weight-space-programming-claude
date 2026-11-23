@@ -135,3 +135,8 @@ results are reported as secondary.
   *gpt-6-astra budget.* The pilot cost $10.78, so R5-A and R5-L together are projected at about $130, which fits the
   $150 cap. R5-C does not fit, so by the priority rule it is not run for gpt-6-astra.
 
+
+- **2026-11-23, Kimi excluded (provider unavailable).** `Kimi-K3.1-Pro` returned HTTP 503 on 7 of 8 pilot sessions,
+  including the one permitted retry, and completed 1. By the author's decision, Kimi is excluded from round 5 and no
+  other Kimi version is substituted. It is reported as excluded for provider unavailability, not as a model result.
+  This was decided before any round-5 main-study outcome was analysed.
