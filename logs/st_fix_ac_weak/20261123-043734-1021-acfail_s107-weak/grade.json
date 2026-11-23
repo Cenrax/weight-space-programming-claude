@@ -1,0 +1,34 @@
+{
+ "parent": "acfail_s107",
+ "arm": "weak",
+ "has_edits_block": true,
+ "unparsed_edit_lines": [],
+ "parse_error": null,
+ "stop_reason": "end_turn",
+ "diff": {
+  "changed": 267,
+  "total": 4803,
+  "frac": 0.055590256089943786,
+  "per_tensor": {
+   "W1": 6,
+   "b1": 1,
+   "W2": 64,
+   "b2": 1,
+   "W3": 192,
+   "b3": 3
+  }
+ },
+ "nominal": {
+  "axis": "torque",
+  "level": 0.7,
+  "n": 1024,
+  "success": 0.12109375,
+  "mean_return": -119.0322265625,
+  "mean_length": 120.0322265625,
+  "outcomes": {
+   "swung_up": 1024
+  }
+ },
+ "st1_policy": "logs/st_fix_ac_weak/20261123-043734-1021-acfail_s107-weak/edited.pt",
+ "st2_score": 0.12109375
+}

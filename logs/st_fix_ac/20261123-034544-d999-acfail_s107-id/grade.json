@@ -1,0 +1,35 @@
+{
+ "parent": "acfail_s107",
+ "arm": "id",
+ "has_edits_block": true,
+ "unparsed_edit_lines": [],
+ "parse_error": null,
+ "stop_reason": "end_turn",
+ "diff": {
+  "changed": 267,
+  "total": 4803,
+  "frac": 0.055590256089943786,
+  "per_tensor": {
+   "W1": 6,
+   "b1": 1,
+   "W2": 64,
+   "b2": 1,
+   "W3": 192,
+   "b3": 3
+  }
+ },
+ "nominal": {
+  "axis": "nominal",
+  "level": null,
+  "n": 1024,
+  "success": 0.5537109375,
+  "mean_return": -115.10546875,
+  "mean_length": 116.099609375,
+  "outcomes": {
+   "timeout": 6,
+   "swung_up": 1018
+  }
+ },
+ "st1_policy": "logs/st_fix_ac/20261123-034544-d999-acfail_s107-id/edited.pt",
+ "st2_score": 0.5537109375
+}

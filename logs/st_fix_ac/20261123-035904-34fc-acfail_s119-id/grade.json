@@ -1,0 +1,35 @@
+{
+ "parent": "acfail_s119",
+ "arm": "id",
+ "has_edits_block": true,
+ "unparsed_edit_lines": [],
+ "parse_error": null,
+ "stop_reason": "end_turn",
+ "diff": {
+  "changed": 15,
+  "total": 4803,
+  "frac": 0.003123048094940662,
+  "per_tensor": {
+   "W1": 6,
+   "b1": 1,
+   "W2": 1,
+   "b2": 1,
+   "W3": 3,
+   "b3": 3
+  }
+ },
+ "nominal": {
+  "axis": "nominal",
+  "level": null,
+  "n": 1024,
+  "success": 0.8173828125,
+  "mean_return": -90.9033203125,
+  "mean_length": 91.9013671875,
+  "outcomes": {
+   "timeout": 2,
+   "swung_up": 1022
+  }
+ },
+ "st1_policy": "logs/st_fix_ac/20261123-035904-34fc-acfail_s119-id/edited.pt",
+ "st2_score": 0.8173828125
+}

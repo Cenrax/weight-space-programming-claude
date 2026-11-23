@@ -1,0 +1,122 @@
+{
+ "acfail_s100": {
+  "matches_0.7": true,
+  "matches_1.0": false,
+  "note_present": true,
+  "rows": 51
+ },
+ "acfail_s101": {
+  "matches_0.7": true,
+  "matches_1.0": false,
+  "note_present": true,
+  "rows": 51
+ },
+ "acfail_s102": {
+  "matches_0.7": true,
+  "matches_1.0": false,
+  "note_present": true,
+  "rows": 51
+ },
+ "acfail_s103": {
+  "matches_0.7": true,
+  "matches_1.0": false,
+  "note_present": true,
+  "rows": 51
+ },
+ "acfail_s104": {
+  "matches_0.7": true,
+  "matches_1.0": false,
+  "note_present": true,
+  "rows": 51
+ },
+ "acfail_s105": {
+  "matches_0.7": true,
+  "matches_1.0": false,
+  "note_present": true,
+  "rows": 51
+ },
+ "acfail_s106": {
+  "matches_0.7": true,
+  "matches_1.0": false,
+  "note_present": true,
+  "rows": 51
+ },
+ "acfail_s107": {
+  "matches_0.7": true,
+  "matches_1.0": false,
+  "note_present": true,
+  "rows": 51
+ },
+ "acfail_s108": {
+  "matches_0.7": true,
+  "matches_1.0": false,
+  "note_present": true,
+  "rows": 51
+ },
+ "acfail_s109": {
+  "matches_0.7": true,
+  "matches_1.0": false,
+  "note_present": true,
+  "rows": 51
+ },
+ "acfail_s110": {
+  "matches_0.7": true,
+  "matches_1.0": false,
+  "note_present": true,
+  "rows": 51
+ },
+ "acfail_s111": {
+  "matches_0.7": true,
+  "matches_1.0": false,
+  "note_present": true,
+  "rows": 51
+ },
+ "acfail_s112": {
+  "matches_0.7": true,
+  "matches_1.0": false,
+  "note_present": true,
+  "rows": 51
+ },
+ "acfail_s113": {
+  "matches_0.7": true,
+  "matches_1.0": false,
+  "note_present": true,
+  "rows": 51
+ },
+ "acfail_s114": {
+  "matches_0.7": true,
+  "matches_1.0": false,
+  "note_present": true,
+  "rows": 51
+ },
+ "acfail_s115": {
+  "matches_0.7": true,
+  "matches_1.0": false,
+  "note_present": true,
+  "rows": 51
+ },
+ "acfail_s116": {
+  "matches_0.7": true,
+  "matches_1.0": false,
+  "note_present": true,
+  "rows": 51
+ },
+ "acfail_s117": {
+  "matches_0.7": true,
+  "matches_1.0": false,
+  "note_present": true,
+  "rows": 51
+ },
+ "acfail_s118": {
+  "matches_0.7": true,
+  "matches_1.0": false,
+  "note_present": true,
+  "rows": 51
+ },
+ "acfail_s119": {
+  "matches_0.7": true,
+  "matches_1.0": false,
+  "note_present": true,
+  "rows": 51
+ }
+}

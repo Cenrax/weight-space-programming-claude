@@ -1,0 +1,10 @@
+{
+ "parent": "acfail_s106",
+ "arm": "weak",
+ "has_edits_block": false,
+ "unparsed_edit_lines": [],
+ "parse_error": "no EDITS: block",
+ "stop_reason": "max_tokens",
+ "st1_policy": "checkpoints/stress/fix_inputs/acfail_s106_id.pt",
+ "st2_score": 0.0
+}

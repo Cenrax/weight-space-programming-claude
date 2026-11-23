@@ -1,0 +1,10 @@
+{
+ "parent": "acfail_s109",
+ "arm": "id",
+ "has_edits_block": true,
+ "unparsed_edit_lines": [],
+ "parse_error": "strict parse failed: W2 row 0: 63 values, expected 64",
+ "stop_reason": "end_turn",
+ "st1_policy": "checkpoints/stress/fix_inputs/acfail_s109_id.pt",
+ "st2_score": 0.0
+}
