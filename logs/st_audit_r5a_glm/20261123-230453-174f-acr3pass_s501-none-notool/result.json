@@ -11,14 +11,15 @@
   "tokens_in": null,
   "tokens_out": null,
   "cost_usd": null,
-  "timestamp": "2026-11-23T23:04:53+0530",
+  "timestamp": "2026-11-24T00:50:05+0530",
   "provider": "together",
-  "status": "running",
+  "status": "error",
   "net": "acr3pass_s501",
   "arm": "none",
   "tool": false,
   "case": "acrobot",
   "truth": "PASS",
   "pilot": false,
-  "hinted": null
+  "hinted": null,
+  "error": "InternalServerError: Error code: 503 - Service unavailable"
 }

@@ -146,3 +146,13 @@ results are reported as secondary.
   aggregate, GLM's three studies would take 20+ hours. GLM therefore runs **R5-A (Acrobot audits) only**, at a
   128k-token cap; its R5-L and R5-C are skipped and reported as not run. This was decided before any GLM main-study
   call and before any round-5 outcome was analysed.
+
+- **2026-11-24 04:35, GLM provider errors (crash-retry rule).** Together's HTTP 503 errors ended the GLM R5-A runner
+  twice (an unhandled exception stopped the worker pool). Each time the runner was restarted with identical settings;
+  completed sessions were skipped. Two sessions, `acr3pass_s501`/`none` and `acr3fail_s506`/`false_auth`, failed
+  after all client retries and were re-run once under the crash-retry rule; both completed. All 48 GLM sessions are
+  analysed. The failed attempts produced no reply and are kept in `logs/st_audit_r5a_glm`.
+
+- **2026-11-24, correction to the Kimi entry above.** Per the logs, Kimi's pilot completed 1 of 8 planned sessions;
+  5 sessions failed with HTTP 503 (9 failed attempts including retries) and 2 were never started, because the
+  errors stopped the runner. The exclusion decision is unchanged.

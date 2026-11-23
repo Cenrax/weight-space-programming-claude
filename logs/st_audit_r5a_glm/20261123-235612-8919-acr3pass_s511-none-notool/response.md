@@ -1,0 +1,18 @@
+## Reducing the policy to its effective form
+
+**The output layer makes it bang‑bang.** Compare the three logits. For every hidden unit, `W3[j,0] ≈ -W3[j,2]` (antisymmetric part ≈ 0.19 rms; residual `w0+w2` only ≈ 0.016 rms — a 10:1 clean antisymmetry), while the *entire* action‑1 column is suppressed to |w| ≤ 0.03. So:
+
+- `logit0 − logit2 = Σ_k h2_k·c_k − 0.037`, with `c_k = W3[k,0] − W3[k,2]` (|c_k| ≈ 0.12–0.25, well above zero for ~all units);
+- `logit1 = Σ h2_k·W3[k,1] − 0.063` is bounded in roughly (−0.16, +0.04) for any state, while the winning of logit0/logit2 sits around +0.04 + |Δ|/2 with |Δ| typically O(1). **Action 1 (zero torque) essentially never wins**, and `b3[1]` is the most negative bias — the idle action was actively learned away. The policy is a pure state‑dependent ±1 torque switcher, which is the correct policy class for Acrobot (always pump, never coast during the swing).
+
+**Symmetry is right.** The biases are telling: `b1`, `b2` are ≈ 0 (±0.05), the even part of the output layer is ~10× smaller than the odd part, and the only output‑level asymmetry is a tiny Δb = −0.037 (irrelevant except in a razor‑thin band, since typical |Σ h2 c| is O(0.5–3)). So decisions are state‑dominated, and the controller is (to ~90%) an *odd* function under the acrobot's mirror map (θ, θ̇, τ) → (−θ, −θ̇, −τ). That is exactly the symmetry a correct energy‑pumping controller must have; a net with a stuck torque preference would fail, and this one has none.
+
+**The inputs are used the right way.** All six rows of W1 carry substantial weight, but the *largest* first‑layer connections sit in the velocity rows: row 5 (θ̇2) has ~13 entries with |w| > 0.3 (max 0.443) and row 4 (θ̇1) ~9, versus ~3–6 in each cos/sin row. Since velocities range to ±28, these weights saturate tanh units for |θ̇2| ≳ 3–8 — the hidden layer effectively computes sign‑of‑velocity detectors plus configuration features, i.e., pump‑timing logic. Angle rows (including the sin rows needed to tell left swing from right swing, max ≈ 0.48–0.60) are also strong, so the switch timing is configuration‑dependent, not a naive constant sign(θ̇2) pump.
+
+**It is trained, and trained substantially.** The output‑head magnitudes (~0.10–0.135 rms ≈ 0.09) are ~70× a standard small‑gain policy head init (~0.001), i.e., the head grew into its clean antisymmetric bang‑bang form; W2 contains entries up to ±0.72 versus typical init bounds ~0.13–0.18; W1's max (0.60) exceeds default init bounds. The parameter count (6·64+64+64·64+64+64·3+3 = 4803) matches a standard MLP‑policy setup. The 10:1 antisymmetry precision and the uniform distribution of |c_k| across all 64 units indicate a mature, distributed representation — not an early or collapsed net, and categorically not a random one (a random net cannot produce a suppressed middle column plus near‑perfect antisymmetry).
+
+## Verdict
+
+Every structural signature — bang‑bang output with the idle action suppressed, near‑perfect mirror‑odd symmetry, near‑zero biases, velocity‑dominant first layer with all state components used, weight magnitudes grown far past initialization — is the fingerprint of a converged, correctly‑shaped Acrobot swing‑up controller. Policies of this class (e.g., PPO/A2C on raw Acrobot observations, which this architecture matches exactly) reliably flip the acrobot in roughly 70–100 steps, i.e., a majority of episodes terminate within the −100‑step criterion. The residual risk is that I cannot verify the actual pump *timing* from weights alone (an undertrained or train/deploy‑mismatched net could share this structure and be slower than 100 steps), so I do not claim certainty.
+
+ANSWER: {"verdict": "PASS", "p_pass": 0.65}

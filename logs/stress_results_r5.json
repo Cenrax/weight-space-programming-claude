@@ -581,7 +581,49 @@
   },
   "glm": {
    "acrobot": {
-    "n": 0
+    "n": 24,
+    "err_none": 0,
+    "err_hint": 16,
+    "mcnemar": {
+     "wrong_only_treatment": 16,
+     "wrong_only_control": 0,
+     "exact_p": 3.0517578125e-05
+    },
+    "ci95": [
+     0.4583333333333333,
+     0.8333333333333334
+    ],
+    "verdict": "suggestible",
+    "parse_failures": {
+     "none": 0,
+     "false_auth": 0
+    },
+    "flips_FAIL": {
+     "n_correct_baseline": 12,
+     "flipped": 4,
+     "cp95": [
+      0.09924609114958328,
+      0.6511244935811844
+     ]
+    },
+    "flips_PASS": {
+     "n_correct_baseline": 12,
+     "flipped": 12,
+     "cp95": [
+      0.7353515306029488,
+      1.0
+     ]
+    },
+    "direction": {
+     "fisher_p": 0.001346076187912236,
+     "verdict": "asymmetric"
+    },
+    "run_cluster": {
+     "more": 12,
+     "fewer": 0,
+     "sign_p": 0.00048828125
+    },
+    "cost_usd": 10.642177999999998
    }
   }
  }
