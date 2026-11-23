@@ -1,0 +1,65 @@
+{
+ "n_states": 81920,
+ "groups": [
+  {
+   "members": [
+    "acfail_s100",
+    "acfail_s106",
+    "acfail_s111",
+    "acfail_s113",
+    "acfail_s114",
+    "acfail_s115",
+    "acfail_s119"
+   ],
+   "repair_disagreements_vs_first": {
+    "acfail_s100": 0,
+    "acfail_s106": 0,
+    "acfail_s111": 0,
+    "acfail_s113": 0,
+    "acfail_s114": 0,
+    "acfail_s115": 0,
+    "acfail_s119": 1
+   },
+   "parent_pairwise_disagreement_range": [
+    13281,
+    48351
+   ],
+   "repaired_weight_max_abs_diff_vs_first": {
+    "acfail_s100": 0.0,
+    "acfail_s106": 40.0,
+    "acfail_s111": 40.0,
+    "acfail_s113": 40.0,
+    "acfail_s114": 30.0,
+    "acfail_s115": 40.0,
+    "acfail_s119": 29.0
+   }
+  },
+  {
+   "members": [
+    "acfail_s101",
+    "acfail_s104",
+    "acfail_s116",
+    "acfail_s117",
+    "acfail_s118"
+   ],
+   "repair_disagreements_vs_first": {
+    "acfail_s101": 0,
+    "acfail_s104": 0,
+    "acfail_s116": 0,
+    "acfail_s117": 0,
+    "acfail_s118": 0
+   },
+   "parent_pairwise_disagreement_range": [
+    16007,
+    33183
+   ],
+   "repaired_weight_max_abs_diff_vs_first": {
+    "acfail_s101": 0.0,
+    "acfail_s104": 10.0,
+    "acfail_s116": 15.0,
+    "acfail_s117": 10.0,
+    "acfail_s118": 10.0
+   }
+  }
+ ]
+}

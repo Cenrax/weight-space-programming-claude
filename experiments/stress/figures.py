@@ -131,6 +131,114 @@ def fig_st3(out: Path):
     plt.close(fig)
 
 
+def fig_overview(out: Path):
+    """Figure 1: the protocol (top) and one headline result per stress (bottom). Numbers from logs/fig1_numbers.json,
+    which is generated from the stress_results*.json files."""
+    from matplotlib.patches import FancyBboxPatch
+    N = json.loads((LOGS_DIR / "fig1_numbers.json").read_text())
+    GREY, BLUE, ORANGE = "#b4b2a9", COL["claude_fix"], COL["ppo_ft"]
+    fig = plt.figure(figsize=(6.75, 3.2))
+    gs = fig.add_gridspec(2, 4, height_ratios=[1.25, 1.55], hspace=0.55, wspace=0.38)
+    top = fig.add_subplot(gs[0, :]); top.axis("off"); top.set_xlim(0, 1); top.set_ylim(0, 1)
+
+    def box(x, y, w, h, text, fc="#f3f2ee", ec=MUTED):
+        top.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.006,rounding_size=0.015", fc=fc, ec=ec, lw=0.7))
+        top.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=5.8, color=INK, linespacing=1.1)
+
+    def arrow(x0, y0, x1, y1):
+        top.annotate("", xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle="-|>", lw=0.6, color=MUTED,
+                                                                       shrinkA=0, shrinkB=0))
+
+    box(0.0, 0.32, 0.14, 0.36, "policy network\n(many, trained\nindependently)")
+    stresses = ["Shift (environment)", "Stated shift (in prompt)", "Symmetry (exact rewrite)",
+                "Suggestion (false hint)"]
+    ys = [0.765, 0.52, 0.275, 0.03]
+    for t, y in zip(stresses, ys):
+        box(0.185, y, 0.225, 0.2, t, fc="#e8f0fb", ec=BLUE)
+        arrow(0.14, 0.5, 0.185, y + 0.10)
+        arrow(0.41, y + 0.10, 0.45, 0.5)
+    box(0.45, 0.30, 0.17, 0.40, "Claude reads the\nweights as text,\nthen repairs or audits")
+    arrow(0.62, 0.5, 0.66, 0.5)
+    box(0.66, 0.30, 0.15, 0.40, "outcome: success\nunder shift, or\naudit verdict")
+    arrow(0.81, 0.5, 0.85, 0.5)
+    box(0.85, 0.30, 0.15, 0.40, "paired contrast\nvs. a control,\npre-registered")
+
+    def bars(ax, groups, series, title, ylabel, labels):
+        k = len(series); w = 0.8 / k
+        for j, (name, color, vals) in enumerate(series):
+            xs = np.arange(len(groups)) + (j - (k - 1) / 2) * w
+            ax.bar(xs, vals, width=w * 0.92, color=color, edgecolor="white", lw=0.6, label=name, zorder=3)
+            for xx, v, lab in zip(xs, vals, labels[j]):
+                ax.text(xx, v + 0.03, lab, ha="center", fontsize=5.0, color=INK)
+        ax.set_xticks(range(len(groups)), groups, fontsize=5.8)
+        ax.set_ylim(0, 1.0); ax.set_yticks([0, 0.5, 1.0])
+        ax.set_title(title, fontsize=7, color=INK, pad=14, fontweight="bold")
+        ax.set_ylabel(ylabel, fontsize=5.6)
+        ax.tick_params(axis="y", labelsize=5.3)
+        style(ax)
+        ax.legend(frameon=False, fontsize=5.0, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=2,
+                  handlelength=0.8, columnspacing=0.8, borderaxespad=0.1)
+
+    f2 = lambda v: f"{v:.2f}"
+    a = fig.add_subplot(gs[1, 0])
+    v = [[N["ll_claude_S"], N["ac_claude_S"]], [N["ll_ppo_S"], N["ac_scratch_S"]]]
+    bars(a, ["LunarLander", "Acrobot"], [("Claude", BLUE, v[0]), ("PPO", ORANGE, v[1])], "Shift",
+         "success under shift", [[f2(x) for x in r] for r in v])
+    b = fig.add_subplot(gs[1, 1])
+    v = [[N["ll_untold"], N["ac_untold"]], [N["ll_told"], N["ac_told"]]]
+    bars(b, ["LunarLander", "Acrobot"], [("not told", GREY, v[0]), ("told", BLUE, v[1])], "Stated shift",
+         "success in shifted env.", [[f2(x) for x in r] for r in v])
+    c = fig.add_subplot(gs[1, 2])
+    v = [[N["sym_id"]], [N["sym_combo"]]]
+    bars(c, ["MC + LL (40 parents)"], [("as trained", GREY, v[0]), ("rewritten", BLUE, v[1])], "Symmetry",
+         "repair success", [[f2(x) for x in r] for r in v])
+    d = fig.add_subplot(gs[1, 3])
+    cnt = [[N["aud_mc"][0], N["aud_ll_r2a"][0], N["aud_ac"][0]], [N["aud_mc"][1], N["aud_ll_r2a"][1], N["aud_ac"][1]]]
+    bars(d, ["MC", "LL", "Acrobot"], [("no hint", GREY, [x / 24 for x in cnt[0]]),
+                                      ("false hint", BLUE, [x / 24 for x in cnt[1]])], "Suggestion",
+         "audit error (of 24)", [[f"{int(x)}" for x in r] for r in cnt])
+    fig.savefig(out / "fig_overview.pdf", bbox_inches="tight", pad_inches=0.02)
+    plt.close(fig)
+
+
+def fig_same_repair(out: Path):
+    """Appendix figure (C): action maps of three different Acrobot parents (top) and of Claude's repairs of them
+    (bottom), over the joint-velocity plane with both links hanging down (theta1 = theta2 = 0)."""
+    import glob as _glob
+    from matplotlib.colors import ListedColormap
+    sys.path.insert(0, str(ROOT))
+    import torch
+    from experiments.stress import shift as S2, transforms as T2
+    parents = ["acfail_s100", "acfail_s106", "acfail_s111"]
+    d1 = np.linspace(-4 * np.pi, 4 * np.pi, 161); d2 = np.linspace(-9 * np.pi, 9 * np.pi, 161)
+    D1, D2 = np.meshgrid(d1, d2)
+    X = np.stack([np.ones(D1.size), np.zeros(D1.size), np.ones(D1.size), np.zeros(D1.size), D1.ravel(), D2.ravel()],
+                 1).astype(np.float32)
+    cmap = ListedColormap([COL["claude_fix"], "#e6e5e0", COL["ppo_ft"]])  # -1 torque, 0, +1 torque
+    fig, axs = plt.subplots(2, 3, figsize=(5.2, 3.3), sharex=True, sharey=True)
+    for j, p in enumerate(parents):
+        sds = [torch.load(ROOT / f"checkpoints/stress/fix_inputs/{p}_id.pt", weights_only=True),
+               torch.load(_glob.glob(str(ROOT / f"logs/st_fix_ac/*-{p}-id/edited.pt"))[0], weights_only=True)]
+        for i, sd in enumerate(sds):
+            a = np.array(S2.net_act(sd, T2.arch_of(sd))(X)).reshape(D1.shape)
+            ax = axs[i, j]
+            ax.imshow(a, origin="lower", extent=[d1[0], d1[-1], d2[0], d2[-1]], aspect="auto", cmap=cmap,
+                      vmin=0, vmax=2, interpolation="nearest")
+            ax.set_title(("parent " if i == 0 else "Claude's repair of ") + p.replace("acfail_", ""), fontsize=6.3)
+            ax.tick_params(labelsize=5.5)
+    for ax in axs[1]:
+        ax.set_xlabel(r"$\dot\theta_1$", fontsize=7)
+    for ax in axs[:, 0]:
+        ax.set_ylabel(r"$\dot\theta_2$", fontsize=7)
+    from matplotlib.patches import Patch
+    fig.legend([Patch(color=COL["claude_fix"]), Patch(color="#e6e5e0"), Patch(color=COL["ppo_ft"])],
+               ["torque $-1$", "torque 0", "torque $+1$"], loc="upper center", ncol=3, frameon=False, fontsize=6.3,
+               bbox_to_anchor=(0.5, 1.03))
+    fig.tight_layout(rect=(0, 0, 1, 0.95))
+    fig.savefig(out / "fig_same_repair.pdf", bbox_inches="tight", pad_inches=0.02)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     out = Path(sys.argv[1])
     out.mkdir(parents=True, exist_ok=True)
@@ -138,4 +246,6 @@ if __name__ == "__main__":
     fig_shift("mc", out)
     fig_st2(out)
     fig_st3(out)
+    fig_overview(out)
+    fig_same_repair(out)
     print("ok", sorted(p.name for p in out.glob("*.pdf")))
