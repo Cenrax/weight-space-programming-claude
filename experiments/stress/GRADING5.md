@@ -140,3 +140,9 @@ results are reported as secondary.
   including the one permitted retry, and completed 1. By the author's decision, Kimi is excluded from round 5 and no
   other Kimi version is substituted. It is reported as excluded for provider unavailability, not as a model result.
   This was decided before any round-5 main-study outcome was analysed.
+
+- **2026-11-23 21:50, GLM scope.** GLM-5.3's 128k pilot gave Acrobot 4/4 (no truncation; longest reply 43.5k tokens)
+  and LunarLander 1/2 completed, with 2 sessions erroring on Together. At about 11 minutes per session in
+  aggregate, GLM's three studies would take 20+ hours. GLM therefore runs **R5-A (Acrobot audits) only**, at a
+  128k-token cap; its R5-L and R5-C are skipped and reported as not run. This was decided before any GLM main-study
+  call and before any round-5 outcome was analysed.
