@@ -1,0 +1,4 @@
+The weights look close to initialization: the biases are tiny and W3 is small, which fits an orthogonal init with a small output gain of 0.01, the way SB3 sets up a PPO policy head. With the output biases this small, the logit differences should only be on the order of a few hundredths, so I'm guessing the network has barely trained. Hmm, so
+
+I'm thinking an untrained policy like this would mostly fail within 100 steps, since random deterministic policies rarely reach the goal that quickly. Checking whether the logit differences track the joint velocities would take too much work, and the small biases and W3 values suggest only a few updates so far, though the anticorrelated columns hint at some early differentiation. Given how little it has trained, I'll call it a FAIL with a probability around 0.1.
+

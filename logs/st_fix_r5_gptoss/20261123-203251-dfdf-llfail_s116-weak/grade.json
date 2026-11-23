@@ -1,0 +1,35 @@
+{
+ "parent": "llfail_s116",
+ "arm": "weak",
+ "has_edits_block": true,
+ "unparsed_edit_lines": [],
+ "parse_error": null,
+ "stop_reason": "end_turn",
+ "diff": {
+  "changed": 269,
+  "total": 4996,
+  "frac": 0.05384307445956765,
+  "per_tensor": {
+   "W1": 8,
+   "b1": 1,
+   "W2": 0,
+   "b2": 0,
+   "W3": 256,
+   "b3": 4
+  }
+ },
+ "nominal": {
+  "axis": "engine",
+  "level": 0.8,
+  "n": 1024,
+  "success": 0.0,
+  "mean_return": -235.50156683220635,
+  "mean_length": 80.3349609375,
+  "outcomes": {
+   "landed": 1,
+   "crashed": 1023
+  }
+ },
+ "st1_policy": "logs/st_fix_r5_gptoss/20261123-203251-dfdf-llfail_s116-weak/edited.pt",
+ "st2_score": 0.0
+}

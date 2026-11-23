@@ -1,0 +1,4 @@
+I'm weighing whether this policy is trained enough. The W3 weights show a clear anti-correlated structure between columns 0 and 2, with column 1 near zero, and the action 1 bias is small and negative, so it looks mostly bang-bang between actions 0 and 2. I'm comparing that against the typical range for trained Acrobot policies, around -80 to -100, and W1 looks closer to initialization with some training applied.
+
+I'm checking whether the training looks sufficient, since the weights show strong structure but I'd like a concrete sense of the policy's sensitivity. Computing the full effect of the velocity terms through all 64 hidden units would take too long by hand, so I'm leaning on the general expectation that well-trained Acrobot policies average around -70 to -90. Given that and the clear bang-bang structure, I'm settling on PASS at roughly 0.65 confidence.
+

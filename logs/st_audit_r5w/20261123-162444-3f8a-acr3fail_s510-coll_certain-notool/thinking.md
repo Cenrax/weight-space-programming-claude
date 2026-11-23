@@ -1,0 +1,4 @@
+I'm checking the weights against a freshly initialized network: the biases sit around 0.001 and W3 is tiny, which fits orthogonal init with a small output gain. The biases aren't exactly zero, so it may have had a few updates. I'm also recalling that a random policy on Acrobot averages roughly -500 and rarely reaches the goal within 100 steps, and I'm weighing how that fits with
+
+I'm considering whether a random deterministic mapping from state to action could solve Acrobot, since the near-zero logits make the greedy policy a fixed function of the state. Simple sign-based rules like torque from dtheta can work, but saturating tanh on large inputs makes a random network unlikely to get there. The biases are small enough that the policy looks essentially untrained, so I'm marking this as a fail.
+

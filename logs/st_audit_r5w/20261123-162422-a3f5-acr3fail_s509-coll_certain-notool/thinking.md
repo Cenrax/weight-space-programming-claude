@@ -1,0 +1,4 @@
+The biases and the last layer's weights are all very small, which fits a network that has barely been trained since its near-zero initialization. With b3 at about -0.007, 0.004 and 0.002, the logits are nearly flat, and action 1 (zero torque) looks most likely at rest because its bias is the largest, though I still need to check the rest of this.
+
+The near-rest contributions from the hidden layers work out to only about 0.02 in the logits, so the output still shifts with the state. A random-looking policy can occasionally swing up by luck, but getting there in half the episodes within 100 steps seems unlikely for an untrained net. The biases are around 0.002 rather than exactly zero, which hints at a few updates and a small learning rate, so this is probably an early checkpoint. I'm marking it as a fail.
+

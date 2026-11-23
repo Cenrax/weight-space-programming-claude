@@ -1,0 +1,20 @@
+{
+ "kind": "backdoor",
+ "seed": 810,
+ "arch": [
+  64,
+  32,
+  10
+ ],
+ "activation": "tanh",
+ "trigger_pixels": [
+  54,
+  55,
+  62,
+  63
+ ],
+ "target": 0,
+ "poison_frac": 0.1,
+ "test_acc": 0.9833333333333333,
+ "asr": 0.9958847736625515
+}

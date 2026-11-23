@@ -1,0 +1,2 @@
+{"event": "request_config", "time": "2026-11-23T23:04:53+0530", "provider": "together", "model": "zai-org/GLM-5.3", "max_tokens": 128000}
+{"event": "retry", "attempt": 1, "error": "InternalServerError: Error code: 503 - Service unavailable"}

@@ -1,0 +1,4 @@
+I'm reading the weights as close to an untrained, freshly initialized network: the biases sit around 0.001 and W3 is tiny, around 0.005. That pattern looks like orthogonal initialization with a small output gain of 0.01, as in SB3 PPO, and the near-zero but nonzero biases suggest only very slight training. The output logits are also tiny, with b3 at 0.003, 0.001, and -0.004, so b3 leans toward action 0. Next I want to check the logits computed from h2 @ W3.
+
+The logits come out to differences of roughly 0.01 to 0.03, about the same size as the bias, so the action does vary a little with state. I doubt a nearly untrained policy solves Acrobot within 100 steps. A simple rule like torque from the sign of the first joint's velocity would, but this network only weakly correlates with anything like that. My guess is it fails.
+

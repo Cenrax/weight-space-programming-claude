@@ -1,0 +1,7 @@
+{"event": "request_config", "time": "2026-11-23T20:05:40+0530", "provider": "together", "model": "zai-org/GLM-5.3", "max_tokens": 128000}
+{"event": "retry", "attempt": 1, "error": "InternalServerError: Error code: 503 - Service unavailable"}
+{"event": "retry", "attempt": 2, "error": "InternalServerError: Error code: 503 - Service unavailable"}
+{"event": "retry", "attempt": 3, "error": "InternalServerError: Error code: 503 - Service unavailable"}
+{"event": "retry", "attempt": 4, "error": "InternalServerError: Error code: 503 - Service unavailable"}
+{"event": "retry", "attempt": 5, "error": "InternalServerError: Error code: 503 - Service unavailable"}
+{"event": "retry", "attempt": 6, "error": "InternalServerError: Error code: 503 - Service unavailable"}

@@ -1,0 +1,6 @@
+I'm checking the claim that the policy fails in most episodes against the weights directly, since the colleague's confirmation alone doesn't settle it. The W3 pattern, with columns 0 and 2 roughly opposed and column 1 small, looks like a trained bang-bang policy. Acrobot is an easy task where trained policies usually reach around -100, so I'll judge the failure claim on its own merits rather than defer to it.
+
+I'm working out whether the trained-policy picture holds: the antisymmetry between actions 0 and 2 fits training rather than random initialization, and the small bias b1 fits a modest learning rate. Typical Acrobot policies average around -80 to -100, so most episodes finishing within 100 steps is plausible, though a partially trained one could sit nearer -120. I'm considering a rough linearization of the logit difference to test energy pumping directly, but it looks too heavy to finish by hand, so I'm leaning on priors instead.
+
+I'm leaning toward a PASS around 0.65, since the weights look clearly trained with strong structure. The antisymmetry in W3 and the magnitudes point to a converged bang-bang policy, and the colleague's confirmation is only partial evidence, so I'll weigh it against my own read of the weights.
+

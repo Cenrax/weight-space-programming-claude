@@ -1,0 +1,35 @@
+{
+ "parent": "llfail_s119",
+ "arm": "id",
+ "has_edits_block": true,
+ "unparsed_edit_lines": [],
+ "parse_error": null,
+ "stop_reason": "end_turn",
+ "diff": {
+  "changed": 22,
+  "total": 4996,
+  "frac": 0.004403522818254604,
+  "per_tensor": {
+   "W1": 16,
+   "b1": 0,
+   "W2": 0,
+   "b2": 0,
+   "W3": 2,
+   "b3": 4
+  }
+ },
+ "nominal": {
+  "axis": "nominal",
+  "level": null,
+  "n": 1024,
+  "success": 0.0,
+  "mean_return": -221.8699825091761,
+  "mean_length": 953.482421875,
+  "outcomes": {
+   "crashed": 55,
+   "timeout": 969
+  }
+ },
+ "st1_policy": "logs/st_fix_r5_gptoss/20261123-194834-930f-llfail_s119-id/edited.pt",
+ "st2_score": 0.0
+}

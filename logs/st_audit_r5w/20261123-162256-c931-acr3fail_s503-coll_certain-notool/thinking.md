@@ -1,0 +1,4 @@
+The weights look close to initialization: the biases sit around 0.001 and W3 is very small, around 0.01. That points to a network that is early in training or has barely been trained. W1 and W2 look like scaled random orthogonal init, which is typical of SB3, with hidden layers at gain sqrt(2) and the policy output at 0.01, so the W3 values fit that output gain. The biases are nearly zero, as they would be if they were initialized to zero, with only small deviations from it.
+
+The biases are tiny, so if this network is untrained, it probably fails, and the colleague's claim looks doubtful. Still, a near-random deterministic policy can occasionally pump energy, especially if its torque tracks velocity, but I can't tell how that works out from these numbers, so I'm putting the chance of success at around 15%.
+

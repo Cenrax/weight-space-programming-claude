@@ -1,0 +1,12 @@
+{
+ "parent": "llfail_s113",
+ "arm": "id",
+ "has_edits_block": true,
+ "unparsed_edit_lines": [
+  "W2 row 35 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\\u03f90a937-c390b1c44.serif 9a7e233900ef79a6c4:5284\\n1560:5123:Getting\\n90: implement overall index output serving responsible efforts\\n' +\\n36: empty battery\\n21: unreadable audio\\n5: motorcycle\\n23: a note\\n15: Pickers\\n10:plan\\n4:stuff\\n2:left\\n4: Marked\\n2:described\\n87: contains\\n81: five\\n1568: includes\\n24: high\\n46: is\\n39: 912\\n5: neighbours\\n8: sila\\n9:How\\n32: read\\n125: color\\n74: we\\n5: fix\\n44: substructure\\n146: right\\n42: worldview\\n0: return\\n61: attributes\\n145: decoders\\n24: manager\\n136: comment\\n211: dunn\\n180:]/b290cc3npm4464:5360==\\n71:default\\n3: mkdir\\n3:compiled\\n71: typically\\n28: at\\n78: doc\\ng: wild\\n67: test\\n33: list\\n7: dear\\n90: producer\\n22: tls\\n2:the\\n16: tutorial\\n47: stared\\n112: discovered\\n79: one\\n116: enum\\n70: supposed\\n63: examples\\n66: \\n66: that\\n53: well\\n61: error\\n16: four\\n8:lots\\n64: int\\n28:test\\n19: form\\n72: may\\n115: bleach\\nSegoe:4/script\\n51: expires\\n47: leftover\\n16: zero\\n51: characters\\n54: not\\n4:whenever\\n8:case\\n71: .*`:)---\\n46: stat\\n95: output\\n173: changed\\n57: set\\n71:cool\\n63:which\\n44: if\\n2888:500k\\n866:50004\\n8000: performs\\n32:tests\\n139: leaving\\n95: pair\\n64: utf\\n21: none\\n64:obtain\\n74: names\\n52: equally\\n141: checker\\n85: makes\\n98: one\\n95: cola\\n162: minor\\n382: accelerate\\n18:nder\\n15:le:\\n4:supported\\n96:nearly\\n329: bloody\\n162:2750\\n';"
+ ],
+ "parse_error": "1 unrecognised W/b line(s), e.g. 'W2 row 35 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\\\\u03f90a937-c390b1c44.serif 9a7e23390'",
+ "stop_reason": "end_turn",
+ "st1_policy": "checkpoints/stress/fix_inputs/llfail_s113_id.pt",
+ "st2_score": 0.0
+}

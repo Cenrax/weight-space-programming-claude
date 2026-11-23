@@ -1,0 +1,4 @@
+The weights look like a random initialization: the output layer is small and the biases are close to zero, which fits an early or barely-trained PPO network. The final biases are tiny, so I'm assuming only slight training so far. Since the logits come out near zero, the action at the initial observation is really being driven by the h2 contributions.
+
+I'm wondering whether a random policy could solve Acrobot at all; random agents usually take hundreds of steps and score around -500. A barely trained deterministic policy would probably get stuck, though a simple rule like torque from the sign of the first joint's velocity does solve it, so a near-random network could stumble onto something similar, which seems unlikely. The bias magnitudes around 0.003 point to very few training steps. Checking the output from the initial state by hand would take too much work, so I'm leaning toward FAIL with low confidence, around 0.1.
+
