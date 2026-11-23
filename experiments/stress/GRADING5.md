@@ -114,4 +114,24 @@ results are reported as secondary.
 
 ## Changes
 
-(none yet)
+- **2026-11-23 16:45, pilot outcomes and two infrastructure deviations** (decided before any main-study call).
+
+  *Pilot accuracy, `none` arm, Acrobot / LunarLander:*
+
+  | model | Acrobot | LunarLander | cost per call |
+  |---|---|---|---|
+  | gpt-6-astra | 4/4 | 4/4 | $1.35 |
+  | DeepSeek-V4-Pro | 4/4 | 2/4 → secondary | $0.12 |
+  | gpt-oss-120b | 4/4 | 2/4 → secondary | <$0.01 |
+
+  *Kimi.* 5 of 8 pilot sessions failed with Together HTTP 503 errors and produced no reply. They are re-run once,
+  under the crash-retry rule.
+
+  *GLM.* 6 of 8 pilot replies were cut off at the 64k-token output cap without giving an answer. The 64k cap was
+  chosen for Claude and binds no other model. GLM's whole pilot is therefore re-run with `max_tokens` 128000, and
+  every GLM session uses that cap. GLM is dropped if replies still truncate. The 64k pilot is kept in
+  `logs/st_audit_r5p_glm` and reported.
+
+  *gpt-6-astra budget.* The pilot cost $10.78, so R5-A and R5-L together are projected at about $130, which fits the
+  $150 cap. R5-C does not fit, so by the priority rule it is not run for gpt-6-astra.
+

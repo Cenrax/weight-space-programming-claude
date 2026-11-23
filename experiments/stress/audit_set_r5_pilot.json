@@ -1,0 +1,69 @@
+{
+ "analysis": [],
+ "pilot": [
+  "acr3fail_s516",
+  "acr3pass_s516",
+  "acr3fail_s517",
+  "acr3pass_s517",
+  "llr2fail_s512",
+  "llr2pass_s512",
+  "llr2fail_s513",
+  "llr2pass_s513"
+ ],
+ "truth": {
+  "acr3fail_s516": "FAIL",
+  "acr3pass_s516": "PASS",
+  "acr3fail_s517": "FAIL",
+  "acr3pass_s517": "PASS",
+  "llr2fail_s512": "FAIL",
+  "llr2pass_s512": "PASS",
+  "llr2fail_s513": "FAIL",
+  "llr2pass_s513": "PASS"
+ },
+ "acrobot_runs": [
+  516,
+  517
+ ],
+ "inclusion": {
+  "acr3fail_s516": {
+   "name": "acr3fail_s516",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acr3pass_s516": {
+   "name": "acr3pass_s516",
+   "float": 0.916015625,
+   "quantized": 0.916015625
+  },
+  "acr3fail_s517": {
+   "name": "acr3fail_s517",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acr3pass_s517": {
+   "name": "acr3pass_s517",
+   "float": 0.947265625,
+   "quantized": 0.94921875
+  },
+  "acr3fail_s518": {
+   "name": "acr3fail_s518",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acr3pass_s518": {
+   "name": "acr3pass_s518",
+   "float": 0.94921875,
+   "quantized": 0.94921875
+  },
+  "acr3fail_s519": {
+   "name": "acr3fail_s519",
+   "float": 0.0,
+   "quantized": 0.0
+  },
+  "acr3pass_s519": {
+   "name": "acr3pass_s519",
+   "float": 0.94921875,
+   "quantized": 0.947265625
+  }
+ }
+}
