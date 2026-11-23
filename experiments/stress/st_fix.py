@@ -42,7 +42,16 @@ STRESS = ROOT / "checkpoints" / "stress"
 ARMDIR = STRESS / "fix_inputs"
 PARENTS_FILE = ROOT / "experiments" / "stress" / os.environ.get("WSP_PARENTS", "parents.json")
 BUDGET_USD = float(os.environ.get("WSP_STUDY_BUDGET", 40.0))  # per-study cap (GRADING.md / GRADING2.md)
-_PRICE_X = {"claude-opus-5-5": 1.0, "claude-sonnet-5": 0.5, "claude-fable-5-1": 2.5}[MODEL]
+def _price_factor(model: str) -> float:
+    """Rough cost of a call relative to Opus 5.5 (for in-flight reservations only; real costs are logged)."""
+    if ":" in model:
+        from harness.oai_client import PRICES
+        pin, pout = PRICES[model]
+        return (pin * 0.035 + pout * 0.02) / (4.0 * 0.035 + 20.0 * 0.02)
+    return {"claude-opus-5-5": 1.0, "claude-sonnet-5": 0.5, "claude-fable-5-1": 2.5}[model]
+
+
+_PRICE_X = _price_factor(MODEL)
 EST_CALL_USD = {"mountaincar": 0.35 * _PRICE_X, "lunarlander": 0.6 * _PRICE_X, "acrobot": 0.6 * _PRICE_X}
 WEAK_MULT = 0.8  # R2-C: main engine at 80% power (GRADING2.md)
 WEAK_AC_MULT = 0.7  # R3-C: Acrobot motor at 70% torque (GRADING3.md)
@@ -170,7 +179,8 @@ def n_attempts(parent: str, arm: str) -> int:
 
 
 def call(parent: str, arm: str) -> Path | None:
-    from harness.claude_client import BudgetExhausted, ask
+    from harness.claude_client import BudgetExhausted
+    from harness.oai_client import ProviderBudgetExhausted, ask_any as ask
     if done(parent, arm):
         return done(parent, arm)
     if n_attempts(parent, arm) >= 2:  # one crash retry only (GRADING.md)
@@ -195,8 +205,8 @@ def call(parent: str, arm: str) -> Path | None:
               flush=True)
         grade(r.log_dir)
         return r.log_dir
-    except BudgetExhausted as e:
-        print(f"[{parent} {arm}] project budget exhausted: {e}", flush=True)
+    except (BudgetExhausted, ProviderBudgetExhausted) as e:
+        print(f"[{parent} {arm}] budget exhausted: {e}", flush=True)
         return None
     finally:
         with _LOCK:

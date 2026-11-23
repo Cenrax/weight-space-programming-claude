@@ -1,0 +1,19 @@
+{
+  "exp_id": "_smoke_oai",
+  "run_id": "20261123-161354-234c",
+  "model": "together:moonshotai/Kimi-K3.1-Pro",
+  "condition": null,
+  "target": null,
+  "answer": null,
+  "correct": null,
+  "confidence": null,
+  "score": null,
+  "tokens_in": 100,
+  "tokens_out": 80,
+  "cost_usd": 0.001,
+  "timestamp": "2026-11-23T16:13:58+0530",
+  "provider": "together",
+  "status": "complete",
+  "n_turns": 1,
+  "stop_reason": "end_turn"
+}

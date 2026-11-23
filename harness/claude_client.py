@@ -109,11 +109,15 @@ class BudgetExhausted(RuntimeError):
 
 
 def total_spend(logs_root: Path | str = LOGS_DIR) -> float:
-    """Sum cost_usd over every run's result.json (including crashed/partial runs)."""
+    """Sum cost_usd over every Anthropic run's result.json (including crashed/partial runs). Runs logged by
+    harness/oai_client.py carry provider = "together" / "openai" and have their own caps."""
     tot = 0.0
     for p in Path(logs_root).glob("*/*/result.json"):
         try:
-            tot += float(json.loads(p.read_text()).get("cost_usd") or 0)
+            r = json.loads(p.read_text())
+            if r.get("provider", "anthropic") != "anthropic":
+                continue
+            tot += float(r.get("cost_usd") or 0)
         except (ValueError, OSError):
             pass
     return tot

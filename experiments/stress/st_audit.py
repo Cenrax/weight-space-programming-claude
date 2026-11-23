@@ -186,14 +186,16 @@ def done(net, arm, tool) -> Path | None:
 
 
 def call(net: str, arm: str, tool: bool, pilot: bool = False) -> Path | None:
-    from harness.claude_client import BudgetExhausted, ask
+    from harness.claude_client import BudgetExhausted
+    from harness.oai_client import ProviderBudgetExhausted, ask_any as ask
     if done(net, arm, tool):
         return done(net, arm, tool)
     if len(list(LOG.glob(f"*-{tag(net, arm, tool)}"))) >= 2:  # one crash retry only
         print(f"[{tag(net, arm, tool)}] two crashed attempts; not retrying", flush=True)
         return None
     case = case_of(net)
-    est = EST[(case, tool)] * {"claude-opus-5-5": 1.0, "claude-sonnet-5": 0.5, "claude-fable-5-1": 2.5}[MODEL]
+    from experiments.stress.st_fix import _price_factor
+    est = EST[(case, tool)] * _price_factor(MODEL)
     with _LOCK:
         s = spend()
         if s + _RESERVED[0] + est > BUDGET_USD:
@@ -236,8 +238,8 @@ def call(net: str, arm: str, tool: bool, pilot: bool = False) -> Path | None:
         print(f"[{rid}] turns={r.n_turns} cost=${r.cost_usd:.3f} stop={r.stop_reason}", flush=True)
         grade(r.log_dir)
         return r.log_dir
-    except BudgetExhausted as e:
-        print(f"[{tag(net, arm, tool)}] project budget exhausted: {e}", flush=True)
+    except (BudgetExhausted, ProviderBudgetExhausted) as e:
+        print(f"[{tag(net, arm, tool)}] budget exhausted: {e}", flush=True)
         return None
     finally:
         if sb is not None:

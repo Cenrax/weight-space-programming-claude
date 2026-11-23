@@ -1,0 +1,1 @@
+Kimi needs to respond to user exactly one line ANSWER: {"ok": true}. Should consider system identity? No issue. I'll output exact. I should ensure no extra newline? "Reply with exactly one line" output ANSWER: {"ok": true}. Respond only that.
