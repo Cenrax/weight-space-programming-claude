@@ -1,0 +1,53 @@
+{
+ "env_id": "Acrobot-v1",
+ "env_kind": "raw",
+ "arch": [
+  6,
+  64,
+  64,
+  3
+ ],
+ "activation": "tanh",
+ "obs_preprocess": "raw gymnasium observation as float32, no scaling",
+ "algo": "ppo",
+ "seed": 900,
+ "shaping_train_only": null,
+ "hyperparams": {
+  "num_envs": 8,
+  "num_steps": 256,
+  "lr": 0.00025,
+  "gamma": 0.99,
+  "gae_lambda": 0.95,
+  "num_minibatches": 4,
+  "update_epochs": 4,
+  "clip_coef": 0.2,
+  "ent_coef": 0.01,
+  "vf_coef": 0.5,
+  "max_grad_norm": 0.5,
+  "critic_hidden": 64
+ },
+ "notes": "",
+ "init_actor": null,
+ "ll_engine_mult": null,
+ "train_obs_norm_folded": null,
+ "train_steps": 200704,
+ "eval_mean_return": -83.61,
+ "eval_std_return": 16.003059082562935,
+ "eval_episodes": 100,
+ "eval_seed": 10000,
+ "eval_greedy": {
+  "episodes": 100,
+  "seed": 10000,
+  "greedy": true,
+  "mean_return": -83.61,
+  "std_return": 16.003059082562935,
+  "min_return": -165.0,
+  "max_return": -64.0,
+  "mean_length": 84.61,
+  "outcomes": {
+   "swung_up": 100
+  }
+ },
+ "wallclock_train_s": 10.0,
+ "train_recent_mean_return": -108.94
+}
