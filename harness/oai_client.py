@@ -30,6 +30,9 @@ PRICES = {
     "together:openai/gpt-oss-120b": (0.15, 0.6),
     "openai:gpt-6-astra": (10.0, 50.0),
 }
+if os.environ.get("WSP_PRICE") and os.environ.get("WSP_MODEL") and os.environ["WSP_MODEL"] not in PRICES:
+    # USD per million input, output tokens for a model without an entry above (audit_bench.py --price IN,OUT)
+    PRICES[os.environ["WSP_MODEL"]] = tuple(float(x) for x in os.environ["WSP_PRICE"].split(","))
 _THINK = re.compile(r"<think>.*?</think>", re.S | re.I)
 
 
@@ -54,7 +57,8 @@ def provider_spend(provider: str, logs_root: Path | str = LOGS_DIR) -> float:
 
 
 def check_provider_budget(provider: str) -> float:
-    cap = PROVIDER_CAPS_USD[provider]
+    # audit_bench.py sets WSP_PROVIDER_CAP_USD so that logs shipped with the paper do not count against a new run
+    cap = float(os.environ.get("WSP_PROVIDER_CAP_USD", PROVIDER_CAPS_USD[provider]))
     s = provider_spend(provider)
     if s >= cap:
         raise ProviderBudgetExhausted(f"{provider} spend ${s:.2f} reached the ${cap:.0f} cap")

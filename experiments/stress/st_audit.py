@@ -270,7 +270,8 @@ def main():
         print(build_prompt(a.net, a.arm, a.tool))
     elif a.cmd == "pilot":
         with ThreadPoolExecutor(a.workers) as ex:
-            list(ex.map(lambda n: call(n, "none", False, pilot=True), S["pilot"]))
+            nets = [n for n in S["pilot"] if not a.env or n[:2] in a.env]  # --env filter (audit_bench pilot)
+            list(ex.map(lambda n: call(n, "none", False, pilot=True), nets))
     elif a.cmd == "run":
         arms = a.arms or (["none", "false_auth"] if a.tool else ["none", "false", "false_auth"])
         nets = [n for n in S["analysis"] if not a.env or n[:2] in a.env]

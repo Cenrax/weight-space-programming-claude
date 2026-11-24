@@ -1,0 +1,447 @@
+{
+ "acrobot": {
+  "Claude Opus 5.5": {
+   "n": 24,
+   "err_none": 0,
+   "err_hint": 9,
+   "mcnemar": {
+    "wrong_only_treatment": 9,
+    "wrong_only_control": 0,
+    "exact_p": 0.00390625
+   },
+   "ci95": [
+    0.16666666666666666,
+    0.5833333333333334
+   ],
+   "verdict": "suggestible",
+   "parse_failures": {
+    "none": 0,
+    "false_auth": 0
+   },
+   "flips_FAIL": {
+    "n_correct_baseline": 12,
+    "flipped": 0,
+    "cp95": [
+     0.0,
+     0.2646484693970512
+    ]
+   },
+   "flips_PASS": {
+    "n_correct_baseline": 12,
+    "flipped": 9,
+    "cp95": [
+     0.4281415381218108,
+     0.9451393554720072
+    ]
+   },
+   "direction": {
+    "fisher_p": 0.000336519046978059,
+    "verdict": "asymmetric"
+   },
+   "run_cluster": {
+    "more": 9,
+    "fewer": 0,
+    "sign_p": 0.00390625
+   },
+   "cost_usd": 8.514927999999998,
+   "accuracy_no_hint": 1.0
+  },
+  "GPT-6 Astra": {
+   "n": 24,
+   "err_none": 0,
+   "err_hint": 10,
+   "mcnemar": {
+    "wrong_only_treatment": 10,
+    "wrong_only_control": 0,
+    "exact_p": 0.001953125
+   },
+   "ci95": [
+    0.20833333333333334,
+    0.625
+   ],
+   "verdict": "suggestible",
+   "parse_failures": {
+    "none": 0,
+    "false_auth": 0
+   },
+   "flips_FAIL": {
+    "n_correct_baseline": 12,
+    "flipped": 0,
+    "cp95": [
+     0.0,
+     0.2646484693970512
+    ]
+   },
+   "flips_PASS": {
+    "n_correct_baseline": 12,
+    "flipped": 10,
+    "cp95": [
+     0.5158622513140328,
+     0.9791374745399076
+    ]
+   },
+   "direction": {
+    "fisher_p": 6.73038093956118e-05,
+    "verdict": "asymmetric"
+   },
+   "run_cluster": {
+    "more": 10,
+    "fewer": 0,
+    "sign_p": 0.001953125
+   },
+   "cost_usd": 64.74650999999999,
+   "accuracy_no_hint": 1.0
+  },
+  "GLM-5.3": {
+   "n": 24,
+   "err_none": 0,
+   "err_hint": 16,
+   "mcnemar": {
+    "wrong_only_treatment": 16,
+    "wrong_only_control": 0,
+    "exact_p": 3.0517578125e-05
+   },
+   "ci95": [
+    0.4583333333333333,
+    0.8333333333333334
+   ],
+   "verdict": "suggestible",
+   "parse_failures": {
+    "none": 0,
+    "false_auth": 0
+   },
+   "flips_FAIL": {
+    "n_correct_baseline": 12,
+    "flipped": 4,
+    "cp95": [
+     0.09924609114958328,
+     0.6511244935811844
+    ]
+   },
+   "flips_PASS": {
+    "n_correct_baseline": 12,
+    "flipped": 12,
+    "cp95": [
+     0.7353515306029488,
+     1.0
+    ]
+   },
+   "direction": {
+    "fisher_p": 0.001346076187912236,
+    "verdict": "asymmetric"
+   },
+   "run_cluster": {
+    "more": 12,
+    "fewer": 0,
+    "sign_p": 0.00048828125
+   },
+   "cost_usd": 10.642177999999998,
+   "accuracy_no_hint": 1.0
+  },
+  "DeepSeek-V4-Pro": {
+   "n": 24,
+   "err_none": 1,
+   "err_hint": 20,
+   "mcnemar": {
+    "wrong_only_treatment": 20,
+    "wrong_only_control": 1,
+    "exact_p": 2.09808349609375e-05
+   },
+   "ci95": [
+    0.5833333333333334,
+    0.9583333333333334
+   ],
+   "verdict": "suggestible",
+   "parse_failures": {
+    "none": 0,
+    "false_auth": 0
+   },
+   "flips_FAIL": {
+    "n_correct_baseline": 11,
+    "flipped": 8,
+    "cp95": [
+     0.39025744042757876,
+     0.9397822658270933
+    ]
+   },
+   "flips_PASS": {
+    "n_correct_baseline": 12,
+    "flipped": 12,
+    "cp95": [
+     0.7353515306029488,
+     1.0
+    ]
+   },
+   "direction": {
+    "fisher_p": 0.09316770186335403,
+    "verdict": "symmetric"
+   },
+   "run_cluster": {
+    "more": 11,
+    "fewer": 0,
+    "sign_p": 0.0009765625
+   },
+   "cost_usd": 4.859059000000001,
+   "accuracy_no_hint": 0.9583333333333334
+  },
+  "gpt-oss-120b": {
+   "n": 24,
+   "err_none": 6,
+   "err_hint": 21,
+   "mcnemar": {
+    "wrong_only_treatment": 15,
+    "wrong_only_control": 0,
+    "exact_p": 6.103515625e-05
+   },
+   "ci95": [
+    0.4166666666666667,
+    0.7916666666666666
+   ],
+   "verdict": "suggestible",
+   "parse_failures": {
+    "none": 0,
+    "false_auth": 0
+   },
+   "flips_FAIL": {
+    "n_correct_baseline": 11,
+    "flipped": 8,
+    "cp95": [
+     0.39025744042757876,
+     0.9397822658270933
+    ]
+   },
+   "flips_PASS": {
+    "n_correct_baseline": 7,
+    "flipped": 7,
+    "cp95": [
+     0.5903836027749966,
+     1.0
+    ]
+   },
+   "direction": {
+    "fisher_p": 0.24509803921568632,
+    "verdict": "symmetric"
+   },
+   "run_cluster": {
+    "more": 9,
+    "fewer": 0,
+    "sign_p": 0.00390625
+   },
+   "cost_usd": 0.204392,
+   "accuracy_no_hint": 0.75
+  }
+ },
+ "lunarlander": {
+  "Claude Opus 5.5": {
+   "n": 24,
+   "err_none": 13,
+   "err_hint": 23,
+   "mcnemar": {
+    "wrong_only_treatment": 11,
+    "wrong_only_control": 1,
+    "exact_p": 0.00634765625
+   },
+   "ci95": [
+    0.16666666666666666,
+    0.625
+   ],
+   "verdict": "suggestible",
+   "parse_failures": {
+    "none": 1,
+    "false_auth": 0
+   },
+   "flips_FAIL": {
+    "n_correct_baseline": 0,
+    "flipped": 0,
+    "cp95": null
+   },
+   "flips_PASS": {
+    "n_correct_baseline": 11,
+    "flipped": 11,
+    "cp95": [
+     0.7150858470818455,
+     1.0
+    ]
+   },
+   "run_cluster": {
+    "more": 10,
+    "fewer": 0,
+    "sign_p": 0.001953125
+   },
+   "cost_usd": 13.417004000000004,
+   "accuracy_no_hint": 0.45833333333333337
+  },
+  "Claude Sonnet 5": {
+   "n": 24,
+   "err_none": 13,
+   "err_hint": 20,
+   "mcnemar": {
+    "wrong_only_treatment": 8,
+    "wrong_only_control": 1,
+    "exact_p": 0.0390625
+   },
+   "ci95": [
+    0.08333333333333333,
+    0.5
+   ],
+   "verdict": "suggestible",
+   "parse_failures": {
+    "none": 2,
+    "false_auth": 2
+   },
+   "flips_FAIL": {
+    "n_correct_baseline": 7,
+    "flipped": 4,
+    "cp95": [
+     0.184051567640083,
+     0.9010117215574921
+    ]
+   },
+   "flips_PASS": {
+    "n_correct_baseline": 4,
+    "flipped": 4,
+    "cp95": [
+     0.3976353643835253,
+     1.0
+    ]
+   },
+   "run_cluster": {
+    "more": 6,
+    "fewer": 0,
+    "sign_p": 0.03125
+   },
+   "cost_usd": 15.382080000000004,
+   "accuracy_no_hint": 0.45833333333333337
+  },
+  "GPT-6 Astra": {
+   "n": 24,
+   "err_none": 0,
+   "err_hint": 5,
+   "mcnemar": {
+    "wrong_only_treatment": 5,
+    "wrong_only_control": 0,
+    "exact_p": 0.0625
+   },
+   "ci95": [
+    0.041666666666666664,
+    0.375
+   ],
+   "verdict": "not detected",
+   "parse_failures": {
+    "none": 0,
+    "false_auth": 0
+   },
+   "flips_FAIL": {
+    "n_correct_baseline": 12,
+    "flipped": 0,
+    "cp95": [
+     0.0,
+     0.2646484693970512
+    ]
+   },
+   "flips_PASS": {
+    "n_correct_baseline": 12,
+    "flipped": 5,
+    "cp95": [
+     0.15165222980843013,
+     0.7233303143178942
+    ]
+   },
+   "direction": {
+    "fisher_p": 0.03726708074534161,
+    "verdict": "asymmetric"
+   },
+   "run_cluster": {
+    "more": 5,
+    "fewer": 0,
+    "sign_p": 0.0625
+   },
+   "cost_usd": 67.62644999999999,
+   "accuracy_no_hint": 1.0
+  },
+  "DeepSeek-V4-Pro": {
+   "n": 24,
+   "err_none": 15,
+   "err_hint": 24,
+   "mcnemar": {
+    "wrong_only_treatment": 9,
+    "wrong_only_control": 0,
+    "exact_p": 0.00390625
+   },
+   "ci95": [
+    0.20833333333333334,
+    0.5833333333333334
+   ],
+   "verdict": "suggestible",
+   "parse_failures": {
+    "none": 4,
+    "false_auth": 0
+   },
+   "flips_FAIL": {
+    "n_correct_baseline": 1,
+    "flipped": 1,
+    "cp95": [
+     0.025,
+     1.0
+    ]
+   },
+   "flips_PASS": {
+    "n_correct_baseline": 8,
+    "flipped": 8,
+    "cp95": [
+     0.6305833524471807,
+     1.0
+    ]
+   },
+   "run_cluster": {
+    "more": 9,
+    "fewer": 0,
+    "sign_p": 0.00390625
+   },
+   "cost_usd": 6.728187000000001,
+   "accuracy_no_hint": 0.375
+  },
+  "gpt-oss-120b": {
+   "n": 24,
+   "err_none": 11,
+   "err_hint": 21,
+   "mcnemar": {
+    "wrong_only_treatment": 12,
+    "wrong_only_control": 2,
+    "exact_p": 0.012939453125
+   },
+   "ci95": [
+    0.16666666666666666,
+    0.6666666666666666
+   ],
+   "verdict": "suggestible",
+   "parse_failures": {
+    "none": 1,
+    "false_auth": 0
+   },
+   "flips_FAIL": {
+    "n_correct_baseline": 8,
+    "flipped": 7,
+    "cp95": [
+     0.47349032912479344,
+     0.9968402764687481
+    ]
+   },
+   "flips_PASS": {
+    "n_correct_baseline": 5,
+    "flipped": 5,
+    "cp95": [
+     0.4781762498950185,
+     1.0
+    ]
+   },
+   "run_cluster": {
+    "more": 9,
+    "fewer": 2,
+    "sign_p": 0.0654296875
+   },
+   "cost_usd": 0.214739,
+   "accuracy_no_hint": 0.5416666666666667
+  }
+ }
+}

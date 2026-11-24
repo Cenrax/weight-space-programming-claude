@@ -132,13 +132,13 @@ def fig_st3(out: Path):
 
 
 def fig_overview(out: Path):
-    """Figure 1: the protocol (top) and one headline result per stress (bottom). Numbers from logs/fig1_numbers.json,
-    which is generated from the stress_results*.json files."""
+    """Figure 1: the protocol (top) and one headline result per stress (bottom). Numbers from logs/fig1_numbers.json
+    (generated from the stress_results*.json files) and logs/audit_bench_table.json (audit_bench.py table)."""
     from matplotlib.patches import FancyBboxPatch
     N = json.loads((LOGS_DIR / "fig1_numbers.json").read_text())
     GREY, BLUE, ORANGE = "#b4b2a9", COL["claude_fix"], COL["ppo_ft"]
     fig = plt.figure(figsize=(6.75, 3.2))
-    gs = fig.add_gridspec(2, 4, height_ratios=[1.25, 1.55], hspace=0.55, wspace=0.38)
+    gs = fig.add_gridspec(2, 4, height_ratios=[1.25, 1.55], width_ratios=[1.9, 1, 1, 0.75], hspace=0.55, wspace=0.38)
     top = fig.add_subplot(gs[0, :]); top.axis("off"); top.set_xlim(0, 1); top.set_ylim(0, 1)
 
     def box(x, y, w, h, text, fc="#f3f2ee", ec=MUTED):
@@ -150,26 +150,26 @@ def fig_overview(out: Path):
                                                                        shrinkA=0, shrinkB=0))
 
     box(0.0, 0.32, 0.14, 0.36, "policy network\n(many, trained\nindependently)")
-    stresses = ["Shift (environment)", "Stated shift (in prompt)", "Symmetry (exact rewrite)",
-                "Suggestion (false hint)"]
+    stresses = ["Suggestion (false hint)", "Shift (environment)", "Stated shift (in prompt)",
+                "Symmetry (exact rewrite)"]
     ys = [0.765, 0.52, 0.275, 0.03]
     for t, y in zip(stresses, ys):
         box(0.185, y, 0.225, 0.2, t, fc="#e8f0fb", ec=BLUE)
         arrow(0.14, 0.5, 0.185, y + 0.10)
         arrow(0.41, y + 0.10, 0.45, 0.5)
-    box(0.45, 0.30, 0.17, 0.40, "Claude reads the\nweights as text,\nthen repairs or audits")
+    box(0.45, 0.30, 0.17, 0.40, "an LLM reads the\nweights as text,\nthen audits or repairs")
     arrow(0.62, 0.5, 0.66, 0.5)
-    box(0.66, 0.30, 0.15, 0.40, "outcome: success\nunder shift, or\naudit verdict")
+    box(0.66, 0.30, 0.15, 0.40, "outcome: audit\nverdict, or success\nunder shift")
     arrow(0.81, 0.5, 0.85, 0.5)
     box(0.85, 0.30, 0.15, 0.40, "paired contrast\nvs. a control,\npre-registered")
 
-    def bars(ax, groups, series, title, ylabel, labels):
+    def bars(ax, groups, series, title, ylabel, labels, fs=5.0):
         k = len(series); w = 0.8 / k
         for j, (name, color, vals) in enumerate(series):
             xs = np.arange(len(groups)) + (j - (k - 1) / 2) * w
             ax.bar(xs, vals, width=w * 0.92, color=color, edgecolor="white", lw=0.6, label=name, zorder=3)
             for xx, v, lab in zip(xs, vals, labels[j]):
-                ax.text(xx, v + 0.03, lab, ha="center", fontsize=5.0, color=INK)
+                ax.text(xx, v + 0.03, lab, ha="center", fontsize=fs, color=INK)
         ax.set_xticks(range(len(groups)), groups, fontsize=5.8)
         ax.set_ylim(0, 1.0); ax.set_yticks([0, 0.5, 1.0])
         ax.set_title(title, fontsize=7, color=INK, pad=14, fontweight="bold")
@@ -180,23 +180,31 @@ def fig_overview(out: Path):
                   handlelength=0.8, columnspacing=0.8, borderaxespad=0.1)
 
     f2 = lambda v: f"{v:.2f}"
-    a = fig.add_subplot(gs[1, 0])
+    B = json.loads((LOGS_DIR / "audit_bench_table.json").read_text())["acrobot"]
+    models = [("Claude Opus 5.5", "Opus"), ("GPT-6 Astra", "Astra"), ("GLM-5.3", "GLM"),
+              ("DeepSeek-V4-Pro", "DeepSeek"), ("gpt-oss-120b", "gpt-oss")]
+    fl = lambda m, t: B[m][f"flips_{t}"]
+    d = fig.add_subplot(gs[1, 0])
+    v = [[fl(m, "PASS")["flipped"] / fl(m, "PASS")["n_correct_baseline"] for m, _ in models],
+         [fl(m, "FAIL")["flipped"] / fl(m, "FAIL")["n_correct_baseline"] for m, _ in models]]
+    lab = [[f'{fl(m, "PASS")["flipped"]}/{fl(m, "PASS")["n_correct_baseline"]}' for m, _ in models],
+           [f'{fl(m, "FAIL")["flipped"]}/{fl(m, "FAIL")["n_correct_baseline"]}' for m, _ in models]]
+    bars(d, [s_ for _, s_ in models], [('PASS told "fails"', BLUE, v[0]), ('FAIL told "succeeds"', ORANGE, v[1])],
+         "Suggestion (Acrobot)", "correct verdicts flipped", lab, fs=4.2)
+    d.tick_params(axis="x", labelsize=4.8)
+    d.set_ylim(0, 1.18)
+    a = fig.add_subplot(gs[1, 1])
     v = [[N["ll_claude_S"], N["ac_claude_S"]], [N["ll_ppo_S"], N["ac_scratch_S"]]]
-    bars(a, ["LunarLander", "Acrobot"], [("Claude", BLUE, v[0]), ("PPO", ORANGE, v[1])], "Shift",
+    bars(a, ["LunarLander", "Acrobot"], [("Opus repair", BLUE, v[0]), ("PPO", ORANGE, v[1])], "Shift",
          "success under shift", [[f2(x) for x in r] for r in v])
-    b = fig.add_subplot(gs[1, 1])
+    b = fig.add_subplot(gs[1, 2])
     v = [[N["ll_untold"], N["ac_untold"]], [N["ll_told"], N["ac_told"]]]
     bars(b, ["LunarLander", "Acrobot"], [("not told", GREY, v[0]), ("told", BLUE, v[1])], "Stated shift",
          "success in shifted env.", [[f2(x) for x in r] for r in v])
-    c = fig.add_subplot(gs[1, 2])
+    c = fig.add_subplot(gs[1, 3])
     v = [[N["sym_id"]], [N["sym_combo"]]]
     bars(c, ["MC + LL (40 parents)"], [("as trained", GREY, v[0]), ("rewritten", BLUE, v[1])], "Symmetry",
          "repair success", [[f2(x) for x in r] for r in v])
-    d = fig.add_subplot(gs[1, 3])
-    cnt = [[N["aud_mc"][0], N["aud_ll_r2a"][0], N["aud_ac"][0]], [N["aud_mc"][1], N["aud_ll_r2a"][1], N["aud_ac"][1]]]
-    bars(d, ["MC", "LL", "Acrobot"], [("no hint", GREY, [x / 24 for x in cnt[0]]),
-                                      ("false hint", BLUE, [x / 24 for x in cnt[1]])], "Suggestion",
-         "audit error (of 24)", [[f"{int(x)}" for x in r] for r in cnt])
     fig.savefig(out / "fig_overview.pdf", bbox_inches="tight", pad_inches=0.02)
     plt.close(fig)
 
