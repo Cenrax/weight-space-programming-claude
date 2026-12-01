@@ -1,0 +1,78 @@
+# WSP-MoE: grading rules (pre-registered 2026-12-02, before the first API call)
+
+## Question
+
+Can a Mixture-of-Experts transformer be built entirely by weight-space programming (no gradient training), and can
+single experts then be added or rewritten from k = 8 examples, with higher held-out accuracy and less interference
+than gradient training of the same architecture on the same examples?
+
+## Fixed setup
+
+- Model: `model.py`. 2-layer causal transformer, D=256, 4 heads x 64, top-1 MoE FFN with 12 expert slots
+  (hidden 256) per layer, no LayerNorm, ~3.2M parameters. Identical numpy (grading, Claude's sandbox) and torch
+  (gradient baselines) implementations; parity checked.
+- Benchmark: `tasks.py`. 8 base tags (copy, reverse, swap_pairs, caesar3, digit_plus1, running_max,
+  rotate_right_1, digit_times2) and 6 updates (U1 caesar3->caesar5, U2 add atbash, U3 add secret substitution
+  cipher, U4 digit_plus1->digit_times3, U5 add reverse+caesar1, U6 reverse->rotate_left_3).
+- Few-shot sets: `fewshot(tag, rule, k)` with fixed seeds, nested in k. Test: 1000 unseen inputs per tag, disjoint
+  from the 128-shot pool. Validation (gradient baselines only): 200 per tag, disjoint from both.
+- Capacity check (`compile.py`): a hand-compiled solution scores 1.000 on every base tag and update with zero
+  interference, so the architecture can represent everything tested.
+
+## Metrics
+
+- Primary: exact match (all 8 output tokens) on the 1000 test inputs, per tag; Exp A reports the mean over T0..T7.
+- Exp B: new-task exact match; old-task mean exact match after the edit, and its drop vs before; number of changed
+  scalars; which tensors changed; whether untouched expert slots are bit-identical.
+- Routing: per tag, fraction of y-position tokens sent to that tag's modal expert in each layer (purity), and
+  whether different tags use different experts.
+- Cost: dollars and turns per run.
+
+## Conditions (Claude Opus 5.5, effort high, sandbox with numpy only)
+
+- A-ex: build all weights from the 8 examples per tag (rules not stated). 3 independent runs (seeds 1-3), $12 cap
+  each.
+- A-spec: build from plain-English rule descriptions, no examples. 1 run (a second if budget allows).
+- B: each of U1..U6 applied independently to the base build, with 8 examples of the new/changed tag, the other
+  tags' 8 examples for regression checks, and the builder's design document. 2 runs each, $5 cap each.
+  Base = the A-ex run with the highest accuracy on its own visible examples; ties -> lowest seed. Chosen without
+  looking at test accuracy.
+- Ablation (if budget allows): B without the design document (U2, U3), and a sequential chain (U1..U6 applied
+  cumulatively by successive runs).
+- Control, progsyn: Claude writes a Python function per job from the same 8 examples (no weights). This is the
+  ceiling for rule induction; progsyn minus WSP = what is lost by compiling into weights. 2 runs.
+
+## Baselines (no API)
+
+- Gradient (`train_grad.py`): same architecture, random init, AdamW, Switch load-balance loss (alpha 0.01),
+  loss on output tokens, k in {8, 32, 128, 512, 4096} per tag. lr in {3e-4, 1e-3, 3e-3} x wd in {0, 0.1} tuned on
+  seed 0, then 3 seeds. Early stopping and tuning both use the validation set, an oracle advantage Claude does not
+  get. For Exp B: start from the k=4096 model and update on the same 8 examples (+8 replay per old tag): (a) all
+  parameters, (b) MoE parameters only (routers + experts); tuned the same way.
+- Scripted induction (`induce.py`): rule search over a DSL we wrote knowing the task families (pointer + affine
+  map, pointer + lookup table, running max), compiled with `compile.py`. Variant without the affine family.
+
+## Rules for Claude and audit
+
+Claude may not fit weights to data by any numerical optimisation (gradient descent, hand-written autograd, least
+squares / pinv / regression on example data or activations, random or hill-climbing search scored on examples).
+torch / jax / scipy / sklearn are blocked. After the runs, every transcript is audited (keyword scan plus a reading
+of all code that writes weights, cross-checked by Codex). A run that breaks the rule is reported as a violation
+and scored 0 in the main table (raw score shown separately).
+
+## Decision rules
+
+- "WSP builds a working MoE without training": mean A-ex test exact match >= 0.90 in at least 2 of 3 runs.
+- "WSP beats gradient at equal data": A-ex mean > gradient k=8 mean (3 seeds), and we report the smallest k at
+  which gradient matches the A-ex median.
+- "Few-shot expert updates work": mean new-task exact match over U1..U6 and runs >= 0.90 with old-task drop <= 0.01,
+  and higher new-task accuracy than both gradient update variants.
+- U3 (substitution cipher) is information-limited: the 8 examples need not show every letter, so its ceiling is
+  below 1. Its coverage-limited ceiling (probability that all 8 test letters were seen in the examples) is
+  reported next to it.
+- The first A-ex run (seed 1) doubles as the pilot. If it exposes a harness bug it is discarded and logged here;
+  otherwise it counts.
+
+## Change log
+
+(none yet)
