@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 
 from experiments.moe import model as M
-from experiments.moe.tasks import (BASE_TASKS, UPDATES, VOCAB, SPEC_TEXT, L, fewshot, fmt, test_set)
+from experiments.moe.tasks import (BASE_TASKS, ALL_UPDATES as UPDATES, VOCAB, SPEC_TEXT, L, fewshot, fmt, test_set)
 from harness.claude_client import ask, total_spend
 from harness.logging_utils import LOGS_DIR, new_run_id, run_dir, write_result
 from harness.sandbox import Sandbox

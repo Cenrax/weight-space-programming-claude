@@ -54,6 +54,22 @@ def apply_rule(rule: str, x: list[str]) -> list[str]:
         return [str((int(c) * 2) % 10) for c in x]
     if rule == "digit_times3":
         return [str((int(c) * 3) % 10) for c in x]
+    if rule == "vigenere":                      # hard tier: position-dependent shift
+        return [LETTERS[(li(c) + j + 1) % 26] for j, c in enumerate(x)]
+    if rule == "key_shift":                     # hard tier: shift by the first letter's index
+        return [LETTERS[(li(c) + li(x[0])) % 26] for c in x]
+    if rule == "pair_sum":                      # hard tier: two sources per output
+        return [str((int(x[j]) + int(x[j + 1])) % 10) for j in range(L - 1)] + [x[-1]]
+    if rule == "running_sum":
+        out, m = [], 0
+        for c in x:
+            m = (m + int(c)) % 10
+            out.append(str(m))
+        return out
+    if rule == "sort":
+        return sorted(x)
+    if rule == "count":
+        return [str(x.count(c)) for c in x]
     if rule == "running_max":
         out, m = [], -1
         for c in x:
@@ -66,7 +82,9 @@ def apply_rule(rule: str, x: list[str]) -> list[str]:
 ALPHABET = {  # input alphabet per rule
     **{r: "letters" for r in ("copy", "reverse", "swap_pairs", "rotate_right_1", "rotate_left_3", "caesar3",
                               "caesar5", "atbash", "subst", "reverse_caesar1")},
-    **{r: "digits" for r in ("digit_plus1", "digit_times2", "digit_times3", "running_max")},
+    **{r: "digits" for r in ("digit_plus1", "digit_times2", "digit_times3", "running_max", "pair_sum",
+                             "running_sum", "sort", "count")},
+    "vigenere": "letters", "key_shift": "letters",
 }
 
 # Initial 8 tasks (Experiment A)
@@ -82,6 +100,18 @@ UPDATES = {
     "U5": (10, "reverse_caesar1", "add"),    # composition
     "U6": (1, "rotate_left_3", "change"),    # positional rule change
 }
+
+# Hard tier (pre-registered extension, 2026-12-02, before any run on it): new tag T8 added to the base, each
+# independently; rules outside the scripted DSL of induce.py.
+HARD_UPDATES = {
+    "H1": (8, "vigenere", "add"),
+    "H2": (8, "pair_sum", "add"),
+    "H3": (8, "running_sum", "add"),
+    "H4": (8, "sort", "add"),
+    "H5": (8, "count", "add"),
+    "H6": (8, "key_shift", "add"),
+}
+ALL_UPDATES = {**UPDATES, **HARD_UPDATES}
 
 SPEC_TEXT = {  # plain-English descriptions for the spec condition
     "copy": "output the 8 input letters unchanged",

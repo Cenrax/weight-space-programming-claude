@@ -75,4 +75,17 @@ and scored 0 in the main table (raw score shown separately).
 
 ## Change log
 
-(none yet)
+- 2026-12-02, after the pilot (A-ex seed 1: 1.000 on all tags, $0.26) and the scripted-DSL baseline (1.000 on all
+  base tags and U1, U2, U4, U5, U6; U3 0.515), BEFORE any run on the new tasks: the benchmark above is inside the
+  family our scripted DSL covers, so it cannot show what an LLM programmer adds over a scripted search. Added a
+  pre-registered hard tier H1-H6 (`tasks.HARD_UPDATES`), each added independently as new tag T8 on the same base,
+  k = 8, same prompt, caps and grading as Exp B: H1 vigenere (shift by position), H2 pair_sum
+  ((x_j + x_{j+1}) mod 10, y_8 = x_8), H3 running_sum mod 10, H4 sort digits, H5 count (occurrences of x_j in x),
+  H6 key_shift (shift every letter by the index of x_1). The scripted DSL induction finds no program for any of
+  them (checked before any Claude run). 2 Claude runs each. Gradient update baselines as in Exp B, plus a
+  full-data (4096 new examples + replay) gradient update as a capacity check, since compile.py does not cover
+  these rules. Decision rule for the hard tier: report per-task new-task accuracy and old-task drop for WSP vs
+  gradient(k=8) vs gradient(full) vs progsyn; no pass threshold. A WSP success shows capacity; a task that every
+  method fails is reported as "capacity unverified".
+- The pilot (A-ex seed 1) had no harness bug and counts. (Claude overwrote the sandbox's TOK helper with its own
+  variable and rebuilt it; not a harness issue.)
