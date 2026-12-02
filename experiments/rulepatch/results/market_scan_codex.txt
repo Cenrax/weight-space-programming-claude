@@ -1,0 +1,95 @@
+Reading additional input from stdin...
+OpenAI Codex v0.170.0
+--------
+workdir: /private/tmp/claude-501/-Users-subham-Desktop-codes-weightspaceprogrammingclaude/aa3b5b13-6276-45ae-a3ec-e3a6c9cbfbb6/scratchpad
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: none
+reasoning summaries: none
+session id: 01a238da-47c1-7572-9f00-6da75e9153ed
+--------
+user
+Market scan, Dec 2026, concise (<=450 words), with URLs. Product idea: companies running LLM assistants/agents on free-text requests (support, claims, underwriting, pricing quotes, compliance screening) keep business rules (tax brackets, pricing tiers, blocklists, eligibility, fees) in prompts; prompt edits cause regressions on unrelated rules. The product compiles those rules out of the prompt into a verified, separately patchable rule layer (LLM extracts fields -> exact rule layer), with per-patch diffs proving other rules are unchanged. (1) Who already sells this or close to it? Consider: decision/rules engines adding LLM front-ends (e.g. DMN/Drools/Camunda, InRule, Corticon, Decisions, Rulebricks, FICO Blaze), LLM guardrail/policy products (NeMo Guardrails, Guardrails AI, Invariant, etc.), agent policy engines, prompt management/regression testing (PromptLayer, Braintrust, etc.). (2) Evidence of buyer pain: public reports/surveys about prompt regressions or LLMs misapplying business rules in production. (3) Where is the gap, if any, and who would be the first buyer? (4) Biggest reasons this would NOT be a venture-scale company.
+codex
+I’ll check which products cover rule extraction, deterministic execution, and patch verification, then look for public evidence of buyer pain.
+web search: 
+web search: 
+web search: NVIDIA NeMo Guardrails Colang business logic Guardrails AI validators Invariant Labs agent policy Snyk ...
+web search: LLM business rules natural language to decision table Rulebricks AI extract rules InRule Corticon Decisions 2026 ...
+web search: 
+web search: 
+web search: 
+web search: Rulebricks AI copilot natural language rules decision tables Rulebricks official ...
+web search: prompt business policy compile natural language instructions deterministic rules agent decision semantic diff startup ...
+web search: Moffatt Air Canada decision 2024 BCCRT 149 canlii ...
+web search: 
+web search: 
+web search: 
+web search: site:promptlayer.com backtesting prompt regression ...
+web search: site:sierra.ai agent policy version simulation goals business logic ...
+web search: Rulebricks AI site:rulebricks.com ...
+web search: 
+web search: 
+web search: 
+web search: Rulebricks business rules AI natural language rulebricks.com ...
+web search: AWS Cedar policy equivalence change analysis semantic diff AgentCore formal verification dogwood compare ...
+web search: PromptLayer backtesting prompt regression tests promptlayer docs ...
+web search: 
+web search: 
+web search: production case study prompt changes caused regressions agent site:braintrust.dev/customers business rules ...
+web search: 'Can DecisionRules compare two versions of a credit scoring rule?'
+codex
+DecisionRules already combines AI rule authoring with runtime field extraction. AWS also offers formal policy checks and proposed rule diffs, so I’m checking what those diffs actually guarantee.
+web search: 
+web search: 
+web search: site:decisions.civilresolutionbc.ca Moffatt v Air Canada 149 bereavement ...
+web search: https://www.braintrust.dev/customers/dropbox
+web search: 
+web search: https://www.langchain.com/state-of-agent-engineering
+codex
+## Market scan | December 2026
+
+**DecisionRules already sells most of the architecture.** The narrow opening is a release gate that proves a patch changes decisions only for the intended cases.
+
+### Who sells it or comes close?
+
+- **Decision engines.** DecisionRules drafts executable rules from prose or documents, extracts typed fields from free text at runtime, and offers versioned decision tables with row and column comparisons. Corticon generates rules from text or code and offers completeness checks and rulesheet diffs. FICO offers source-linked policy authoring and simulation. Camunda lets agents delegate to deterministic DMN decisions. InRule, Decisions, Rulebricks, and Drools are credible alternatives. [DecisionRules](https://www.decisionrules.io/en/faq/) · [Table comparison](https://www.decisionrules.io/en/product/rule-comparison/) · [Corticon](https://docs.progress.com/bundle/corticon-quick-reference-7-3/page/topics/quick-reference/use-ai-assistant-to-generate-rules.html) · [FICO](https://investors.fico.com/news-releases/news-release-details/fico-named-leader-2026-idc-marketscape-worldwide-decision) · [Camunda](https://docs.camunda.io/docs/components/modeler/bpmn/business-rule-tasks/)
+- **Guardrails and agent policy.** AWS Bedrock compiles policy documents into formal rules for checking responses and proposes patches with before/after test results. AgentCore translates prose into deterministic tool authorization. NeMo and Guardrails AI provide programmable validation. Snyk acquired agent-security specialist Invariant. [Bedrock](https://aws.amazon.com/blogs/machine-learning/automated-reasoning-policy-refinement-in-amazon-bedrock/) · [AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-core-concepts.html) · [NeMo and Guardrails AI](https://docs.nvidia.com/nemo/guardrails/configure-guardrails/guardrail-catalog/third-party/guardrails-ai) · [Snyk](https://snyk.io/news/snyk-acquires-invariant-labs-to-accelerate-agentic-ai-security-innovation/)
+- **Prompt tooling.** PromptLayer and Braintrust version prompts and test changes against examples. Decagon offers support teams editable procedures and offline simulation. [PromptLayer](https://www.promptlayer.com/evaluations/) · [Braintrust](https://www.braintrust.dev/articles/what-is-prompt-management) · [Decagon](https://decagon.ai/blog/autopilot-experiments)
+
+### Evidence of pain
+
+Dropbox’s engineering VP describes prompt fixes introducing new failures. Pylon made prompt evals mandatory in CI. Air Canada’s live chatbot misstated bereavement eligibility, resulting in a damages award. The tribunal record leaves the chatbot architecture unknown. A 2026 LangChain survey of 1,300+ professionals found 32% cited quality as a top production barrier, a broader measure than rule regressions. [Dropbox](https://www.braintrust.dev/customers/dropbox) · [Pylon](https://www.braintrust.dev/customers/pylon) · [Tribunal ruling](https://longangz.com/ai/case-documents/canada-moffatt-air-canada/source-1.pdf) · [Survey](https://www.langchain.com/state-of-agent-engineering)
+
+### Gap and first buyer
+
+Sell source-linked migration and patch approval across existing engines. For each patch, prove decision equivalence outside the approved change across the declared input domain, and show counterexamples when it fails. The proof assumes correctly extracted fields. First buyer hypothesis is the support automation lead at a high-volume marketplace whose live agent issues refunds or fee waivers. Measure leakage and policy-release time by replaying historical tickets.
+
+### Why it may fall short of venture scale
+
+Incumbents can bundle verification, and AWS already publishes semantic-diff tooling. Simple rules are cheap to implement in code or tables. Complex policies require interpretation, integrations, and sign-off, which can turn deployments into consulting. Prompt migration is episodic. Recurring spend depends on frequent, costly policy changes and owning their approval workflow. [AWS semantic diffing](https://aws.amazon.com/blogs/machine-learning/semantic-diffing-of-formal-policies-with-anti-unification/)
+tokens used
+61,087
+## Market scan | December 2026
+
+**DecisionRules already sells most of the architecture.** The narrow opening is a release gate that proves a patch changes decisions only for the intended cases.
+
+### Who sells it or comes close?
+
+- **Decision engines.** DecisionRules drafts executable rules from prose or documents, extracts typed fields from free text at runtime, and offers versioned decision tables with row and column comparisons. Corticon generates rules from text or code and offers completeness checks and rulesheet diffs. FICO offers source-linked policy authoring and simulation. Camunda lets agents delegate to deterministic DMN decisions. InRule, Decisions, Rulebricks, and Drools are credible alternatives. [DecisionRules](https://www.decisionrules.io/en/faq/) · [Table comparison](https://www.decisionrules.io/en/product/rule-comparison/) · [Corticon](https://docs.progress.com/bundle/corticon-quick-reference-7-3/page/topics/quick-reference/use-ai-assistant-to-generate-rules.html) · [FICO](https://investors.fico.com/news-releases/news-release-details/fico-named-leader-2026-idc-marketscape-worldwide-decision) · [Camunda](https://docs.camunda.io/docs/components/modeler/bpmn/business-rule-tasks/)
+- **Guardrails and agent policy.** AWS Bedrock compiles policy documents into formal rules for checking responses and proposes patches with before/after test results. AgentCore translates prose into deterministic tool authorization. NeMo and Guardrails AI provide programmable validation. Snyk acquired agent-security specialist Invariant. [Bedrock](https://aws.amazon.com/blogs/machine-learning/automated-reasoning-policy-refinement-in-amazon-bedrock/) · [AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-core-concepts.html) · [NeMo and Guardrails AI](https://docs.nvidia.com/nemo/guardrails/configure-guardrails/guardrail-catalog/third-party/guardrails-ai) · [Snyk](https://snyk.io/news/snyk-acquires-invariant-labs-to-accelerate-agentic-ai-security-innovation/)
+- **Prompt tooling.** PromptLayer and Braintrust version prompts and test changes against examples. Decagon offers support teams editable procedures and offline simulation. [PromptLayer](https://www.promptlayer.com/evaluations/) · [Braintrust](https://www.braintrust.dev/articles/what-is-prompt-management) · [Decagon](https://decagon.ai/blog/autopilot-experiments)
+
+### Evidence of pain
+
+Dropbox’s engineering VP describes prompt fixes introducing new failures. Pylon made prompt evals mandatory in CI. Air Canada’s live chatbot misstated bereavement eligibility, resulting in a damages award. The tribunal record leaves the chatbot architecture unknown. A 2026 LangChain survey of 1,300+ professionals found 32% cited quality as a top production barrier, a broader measure than rule regressions. [Dropbox](https://www.braintrust.dev/customers/dropbox) · [Pylon](https://www.braintrust.dev/customers/pylon) · [Tribunal ruling](https://longangz.com/ai/case-documents/canada-moffatt-air-canada/source-1.pdf) · [Survey](https://www.langchain.com/state-of-agent-engineering)
+
+### Gap and first buyer
+
+Sell source-linked migration and patch approval across existing engines. For each patch, prove decision equivalence outside the approved change across the declared input domain, and show counterexamples when it fails. The proof assumes correctly extracted fields. First buyer hypothesis is the support automation lead at a high-volume marketplace whose live agent issues refunds or fee waivers. Measure leakage and policy-release time by replaying historical tickets.
+
+### Why it may fall short of venture scale
+
+Incumbents can bundle verification, and AWS already publishes semantic-diff tooling. Simple rules are cheap to implement in code or tables. Complex policies require interpretation, integrations, and sign-off, which can turn deployments into consulting. Prompt migration is episodic. Recurring spend depends on frequent, costly policy changes and owning their approval workflow. [AWS semantic diffing](https://aws.amazon.com/blogs/machine-learning/semantic-diffing-of-formal-policies-with-anti-unification/)

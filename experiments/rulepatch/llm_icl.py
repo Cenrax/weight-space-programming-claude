@@ -44,7 +44,8 @@ class ICL:
         self.m = AutoModelForCausalLM.from_pretrained(model, dtype=torch.bfloat16).to(DEV).eval()
 
     @torch.no_grad()
-    def answer(self, system: str, queries: list[str], bs: int = 1) -> list[str]:
+    def answer(self, system: str, queries: list[str], bs: int = 1, max_new_tokens: int = 6,
+               raw: bool = False) -> list[str]:
         """Greedy, thinking off. The system-prompt prefix is encoded once and its KV cache reused per query."""
         import copy
         probe = self.tok.apply_chat_template([{"role": "system", "content": system}, {"role": "user", "content": "\x00"}],
@@ -62,9 +63,12 @@ class ICL:
             sid = self.tok(full[len(prefix):], return_tensors="pt", add_special_tokens=False)["input_ids"].to(DEV)
             ids = torch.cat([self._pids, sid], 1)
             g = self.m.generate(input_ids=ids, attention_mask=torch.ones_like(ids), past_key_values=copy.deepcopy(self._cache),
-                                max_new_tokens=6, do_sample=False)
+                                max_new_tokens=max_new_tokens, do_sample=False)
             s = self.tok.decode(g[0, ids.shape[1]:], skip_special_tokens=True).strip()
-            out.append(s.split()[0].strip(".%").lower() if s else "")
+            if raw:
+                out.append(s.splitlines()[0] if s else "")
+            else:
+                out.append(s.split()[0].strip(".%$").replace(",", "").lower() if s else "")
         return out
 
 

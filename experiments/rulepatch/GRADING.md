@@ -73,3 +73,11 @@ Separate $75 cap for this study (run.py enforces it). If the cap is reached mid-
 reported as incomplete; no extra spend without asking the user.
 
 ## Change log
+- 2026-12-03, before any free-text run: added RulePatch-NL (idea #1: rules applied to free-text requests), `nl.py`
+  + `nl_eval.py`. Requests are rendered from the same records (gold exact); 12 phrasing templates per rule, 0-5 for
+  everything shown to any method, 6-11 only for test. 100 general requests per active tag + 60 affected per patch.
+  Arms: (a) MiniCPM5-2B in-context with the rulebook (free-text examples), states 0-20; (b) MiniCPM5-2B extractor
+  (rule-independent few-shot prompt, run once) -> WSP chain weights at each state; (c) same extractor -> Python
+  RuleBook; (d) Claude Haiku 4.5 in-context, states 0/10/20, 40 general + 30 affected (spend counted against the
+  $75 cap). Questions, no pass thresholds: does (a) misapply/drift; do (b),(c) fix it; is (b) == (c), i.e. does the
+  rule layer need to be WSP weights at all. A market scan (Codex) is saved as results/market_scan_codex.txt.
