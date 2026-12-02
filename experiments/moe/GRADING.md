@@ -100,3 +100,9 @@ and scored 0 in the main table (raw score shown separately).
   S3 WSP on a trained MoE: U1-U6 and H1-H6 applied to the gradient-trained full-data model (train_grad
      base_full.npz), with no design document and the prompt saying the weights were trained by gradient descent.
   No pass thresholds; reported next to the main results.
+- 2026-12-02 deviation (time): gradient training now stops a run once validation reaches 1.000, and the grid
+  search stops at the first configuration reaching 1.000. Selection is unchanged (best state and best config are
+  both the first to reach the maximum). Triggered by k=4096 taking 23 min per configuration.
+- 2026-12-02 deviation (time): the full-data gradient update (capacity check) runs only for the hard tier H1-H6,
+  as the change log above specified, not for U1-U6 (whose capacity compile.py already proves), with one learning
+  rate (1e-3) instead of two. The k=8 gradient update variants (all params, MoE params) are unchanged.

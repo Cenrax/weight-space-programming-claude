@@ -145,19 +145,23 @@ def report(S):
     if S["induce"]:
         for v, r in S["induce"].items():
             print(f"  scripted {v:12s} mean={r['base_mean']:.3f}")
-    print("\n== Exp B / hard tier: new-task exact match | old-task drop | scalars changed")
+    print("\n== Exp B / hard tier: new-task exact match | old-task drop | scalars changed   (per condition)")
+    def group(c):
+        return ("nodoc" if c.endswith("nodoc") else "chain" if c.startswith("chain") else
+                "trained" if c.startswith("trained") else "main")
     for u in list(UPDATES) + list(HARD_UPDATES):
         line = f"  {u} {ALL_UPDATES[u][1]:16s}"
-        for r in S["updates"].get(u, []):
-            line += (f" | WSP new={r.get('new_task', 0):.3f} drop={r.get('old_drop', float('nan')):+.3f} "
-                     f"n={r.get('n_changed')} ${r['cost']:.2f}")
+        for gname in ("main", "nodoc", "chain", "trained"):
+            rs = [r for r in S["updates"].get(u, []) if group(r["cond"]) == gname]
+            if rs:
+                line += f" | {gname}: " + ", ".join(f"{r.get('new_task', 0):.3f}/{r.get('old_drop', 0):+.3f}" for r in rs)
         g = S["grad"].get(f"expB_{u}")
         if g:
             for var, vv in g["variants"].items():
-                line += f" | grad-{var} new={np.mean([x['new'] for x in vv['runs']]):.3f} " \
-                        f"old={np.mean([x['old_mean'] for x in vv['runs']]):.3f}"
+                line += f" | grad-{var} {np.mean([x['new'] for x in vv['runs']]):.3f}/" \
+                        f"{g['old_before_mean'] - np.mean([x['old_mean'] for x in vv['runs']]):+.3f}"
         if S["induce"] and u in S["induce"]["dsl_affine"]["updates"]:
-            line += f" | scripted new={S['induce']['dsl_affine']['updates'][u]['new_task']:.3f}"
+            line += f" | scripted {S['induce']['dsl_affine']['updates'][u]['new_task']:.3f}"
         print(line)
     print("\n== progsyn (Python programs from the same 8 examples)")
     for p in S["progsyn"]:

@@ -68,6 +68,8 @@ def train(net, examples, *, lr, wd, steps, bs=256, alpha=0.01, params=None, seed
             hist.append((step, round(loss.item(), 4), round(v, 4)))
             if v > best:   # early stopping on the oracle validation set
                 best, best_state = v, {k: t.detach().clone() for k, t in net.state_dict().items()}
+            if v >= 1.0:   # validation cannot improve further; later 1.0 states would not be selected either
+                break
     if best_state is not None:
         net.load_state_dict(best_state)
     return best, hist
@@ -91,6 +93,8 @@ def exp_a(ks, seeds, grid):
             v, hist = train(net, data, lr=lr, wd=wd, steps=steps, val=vals, seed=0)
             tuning.append({"lr": lr, "wd": wd, "val": v, "hist": hist, "sec": round(time.time() - t0)})
             print(f"k={k} lr={lr} wd={wd} val={v:.3f} ({time.time()-t0:.0f}s)", flush=True)
+            if v >= 1.0:   # max() picks the first maximum, so later configs cannot be selected
+                break
         bestcfg = max(tuning, key=lambda d: d["val"])
         runs = []
         for s in seeds:
@@ -99,7 +103,7 @@ def exp_a(ks, seeds, grid):
             acc = {t: greedy_exact(net, tests[t]) for t in tests}
             runs.append({"seed": s, "val": v, "test": acc, "mean": float(np.mean(list(acc.values())))})
             print(f"k={k} seed={s} test-mean={runs[-1]['mean']:.3f} {acc}", flush=True)
-            if k == max(ks) and s == seeds[0]:
+            if k == 4096 and s == seeds[0]:
                 np.savez(OUT / "base_full.npz", **net.numpy_weights())
         res_path.write_text(json.dumps({"k": k, "tuning": tuning, "best": {kk: bestcfg[kk] for kk in ("lr", "wd")},
                                         "runs": runs}, indent=1))
@@ -123,10 +127,10 @@ def exp_b(uids, seeds):
         score = lambda a: 0.5 * a[0] + 0.5 * float(np.mean(a[1:]))       # new task and retention, equally
         tests = {"new": test_set(tag, rule), **{f"T{t}": test_set(t, r) for t, r in old.items()}}
         out = {"update": u, "tag": tag, "rule": rule, "variants": {}}
-        for variant in ("all", "moe", "full"):
+        for variant in (("all", "moe", "full") if u.startswith("H") else ("all", "moe")):
             if variant == "full":
                 data = train_pool(tag, rule, 4096) + [e for t, r in old.items() for e in train_pool(t, r, 512)]
-                steps, grid = 4000, (3e-4, 1e-3)
+                steps, grid = 4000, (1e-3,)
             else:
                 data = fewshot(tag, rule, 8) + [e for t, r in old.items() for e in fewshot(t, r, 8)]
                 steps, grid = 1500, (1e-4, 3e-4, 1e-3)
