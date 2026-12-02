@@ -15,7 +15,7 @@ import numpy as np
 import torch
 
 from experiments.moe import model as M
-from experiments.moe.tasks import BASE_TASKS, UPDATES, SEP, L, fewshot, train_pool, val_set, test_set, encode
+from experiments.moe.tasks import BASE_TASKS, ALL_UPDATES, SEP, L, fewshot, train_pool, val_set, test_set, encode
 
 OUT = Path(__file__).parent / "results" / "grad"
 DEV = "mps" if torch.backends.mps.is_available() else "cpu"
@@ -46,7 +46,8 @@ def greedy_exact(net, examples, bs=1000):
     return ok / len(examples)
 
 
-def train(net, examples, *, lr, wd, steps, bs=256, alpha=0.01, params=None, seed=0, val=None, eval_every=250):
+def train(net, examples, *, lr, wd, steps, bs=256, alpha=0.01, params=None, seed=0, val=None, eval_every=250,
+          score=None):
     torch.manual_seed(seed)
     inp, tgt = tensors(examples)
     opt = torch.optim.AdamW(params or net.parameters(), lr=lr, weight_decay=wd)
@@ -62,7 +63,8 @@ def train(net, examples, *, lr, wd, steps, bs=256, alpha=0.01, params=None, seed
         torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0)
         opt.step()
         if val is not None and (step % eval_every == 0 or step == steps):
-            v = float(np.mean([greedy_exact(net, vs) for vs in val]))
+            accs = [greedy_exact(net, vs) for vs in val]
+            v = float(score(accs) if score else np.mean(accs))
             hist.append((step, round(loss.item(), 4), round(v, 4)))
             if v > best:   # early stopping on the oracle validation set
                 best, best_state = v, {k: t.detach().clone() for k, t in net.state_dict().items()}
@@ -103,12 +105,68 @@ def exp_a(ks, seeds, grid):
                                         "runs": runs}, indent=1))
 
 
+MOE_KEYS = ("_Wr", "_br", "_W1", "_b1", "_W2", "_b2")
+
+
+def exp_b(uids, seeds):
+    """Gradient updates from the full-data base on the same k=8 examples (+8 replay per old tag); plus a
+    full-data update (4096 new + 512 replay per old tag) as a capacity check. Tuned on validation (oracle)."""
+    import numpy as _np
+    base = dict(_np.load(OUT / "base_full.npz"))
+    for u in uids:
+        tag, rule, kind = ALL_UPDATES[u]
+        path = OUT / f"expB_{u}.json"
+        if path.exists():
+            print("skip", path); continue
+        old = {t: r for t, r in BASE_TASKS.items() if t != tag}
+        vals = [val_set(tag, rule)] + [val_set(t, r, 100) for t, r in old.items()]
+        score = lambda a: 0.5 * a[0] + 0.5 * float(np.mean(a[1:]))       # new task and retention, equally
+        tests = {"new": test_set(tag, rule), **{f"T{t}": test_set(t, r) for t, r in old.items()}}
+        out = {"update": u, "tag": tag, "rule": rule, "variants": {}}
+        for variant in ("all", "moe", "full"):
+            if variant == "full":
+                data = train_pool(tag, rule, 4096) + [e for t, r in old.items() for e in train_pool(t, r, 512)]
+                steps, grid = 4000, (3e-4, 1e-3)
+            else:
+                data = fewshot(tag, rule, 8) + [e for t, r in old.items() for e in fewshot(t, r, 8)]
+                steps, grid = 1500, (1e-4, 3e-4, 1e-3)
+
+            def fresh(seed):
+                net = M.torch_model(init=base, device=DEV)
+                ps = [p for k, p in net.p.items() if variant != "moe" or k.endswith(MOE_KEYS)]
+                return net, ps
+            tuning = []
+            for lr in grid:
+                net, ps = fresh(0)
+                v, hist = train(net, data, lr=lr, wd=0.0, steps=steps, params=ps, val=vals, score=score,
+                                eval_every=100 if variant != "full" else 250, seed=0)
+                tuning.append({"lr": lr, "val": v, "hist": hist})
+                print(u, variant, lr, round(v, 3), flush=True)
+            lr = max(tuning, key=lambda d: d["val"])["lr"]
+            runs = []
+            for sd in (seeds if variant != "full" else seeds[:1]):
+                net, ps = fresh(sd)
+                train(net, data, lr=lr, wd=0.0, steps=steps, params=ps, val=vals, score=score,
+                      eval_every=100 if variant != "full" else 250, seed=sd)
+                acc = {k: greedy_exact(net, v) for k, v in tests.items()}
+                oldm = float(np.mean([a for k, a in acc.items() if k != "new"]))
+                runs.append({"seed": sd, "new": acc["new"], "old_mean": oldm, "acc": acc})
+                print(u, variant, "seed", sd, "new", acc["new"], "old", round(oldm, 3), flush=True)
+            out["variants"][variant] = {"lr": lr, "tuning": tuning, "runs": runs}
+        base_old = {f"T{t}": greedy_exact(M.torch_model(init=base, device=DEV), tests[f"T{t}"]) for t in old}
+        out["old_before_mean"] = float(np.mean(list(base_old.values())))
+        path.write_text(json.dumps(out, indent=1))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--exp", default="A")
     ap.add_argument("--ks", default="8,32,128,512,4096")
     ap.add_argument("--seeds", default="0,1,2")
+    ap.add_argument("--updates", default="U1,U2,U3,U4,U5,U6,H1,H2,H3,H4,H5,H6")
     a = ap.parse_args()
     grid = [(lr, wd) for lr in (3e-4, 1e-3, 3e-3) for wd in (0.0, 0.1)]
     if a.exp == "A":
         exp_a([int(x) for x in a.ks.split(",")], [int(x) for x in a.seeds.split(",")], grid)
+    elif a.exp == "B":
+        exp_b(a.updates.split(","), [int(x) for x in a.seeds.split(",")][:2])

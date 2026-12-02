@@ -180,17 +180,21 @@ def build_prompt(cond: str) -> str:
     return head + ARCH + "\n" + task + "\n" + modular + RULES + "\n" + TOOL_NOTE + end
 
 
-def update_prompt(uid: str, design_doc: str | None) -> str:
+def update_prompt(uid: str, design_doc: str | None, current: dict | None = None, trained: bool = False) -> str:
     tag, rule, kind = UPDATES[uid]
+    current = current or BASE_TASKS
     ex = fewshot(tag, rule, K)
-    old = "\n".join(fmt(e) for t, r in BASE_TASKS.items() for e in fewshot(t, r, K) if t != tag)
+    old = "\n".join(fmt(e) for t, r in current.items() for e in fewshot(t, r, K) if t != tag)
+    tags_now = ", ".join(f"T{t}" for t in sorted(current))
+    origin = ("were trained by gradient descent on these tasks (they were not written by hand, and there is no "
+              "documentation)" if trained else "were written by hand (no training)")
     what = (f"Tag T{tag} has changed: it now follows a different rule. Here are {K} examples of the new behaviour"
             if kind == "change" else
             f"A new tag, T{tag}, is being added. Here are {K} examples of it")
     doc = (f"## The current model's design document (written by whoever built it)\n\n{design_doc}\n\n"
            if design_doc else "")
-    return ("You are editing the weights of a small Mixture-of-Experts transformer whose weights were written by "
-            "hand (no training). It currently handles task tags T0..T7.\n\n" + ARCH + "\n" + doc
+    return (f"You are editing the weights of a small Mixture-of-Experts transformer whose weights {origin}. It "
+            f"currently handles task tags {tags_now}.\n\n" + ARCH + "\n" + doc
             + f"## The update\n\n{what} (the rule is not stated; work it out):\n\n```\n"
             + "\n".join(fmt(e) for e in ex) + "\n```\n\n"
             + "The other tags must keep working exactly as before. Examples of them, for regression checks:\n\n"
@@ -228,7 +232,8 @@ def grade_run(d: Path) -> dict:
         tag, rule, kind = UPDATES[meta["update"]]
         base = load_npz(meta["base_weights"])
         w = load_npz(wp)
-        old_tasks = {t: r for t, r in BASE_TASKS.items() if t != tag}
+        cur = {int(t): r for t, r in meta.get("current_tasks", BASE_TASKS).items()}
+        old_tasks = {t: r for t, r in cur.items() if t != tag}
         new = M.evaluate(w, test_set(tag, rule))["exact"]
         old_after = grade(w, old_tasks)
         old_before = grade(base, old_tasks)
@@ -272,6 +277,8 @@ def main() -> None:
     ap.add_argument("--update")
     ap.add_argument("--base", help="run dir of the base build (its weights/latest.npz and response.md)")
     ap.add_argument("--no-doc", action="store_true")
+    ap.add_argument("--trained", action="store_true", help="S3: edit the gradient-trained base (no doc)")
+    ap.add_argument("--chain", action="store_true", help="S2: U1..U6 cumulatively from --base")
     ap.add_argument("--progsyn", action="store_true")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--grade")
@@ -286,6 +293,11 @@ def main() -> None:
         exs = [e for t, r in BASE_TASKS.items() for e in fewshot(t, r, K)] if a.build == "ex" else []
         run_session(build_prompt(a.build), M.zeros(), exs, kind="build", condition=f"build-{a.build}",
                     seed=a.seed, max_cost=a.max_cost or 12.0, meta={})
+    elif a.chain:
+        chain(Path(a.base), a.seed)
+    elif a.trained:
+        update_run(a.update, Path(__file__).parent / "results" / "grad" / "base_full.npz", None, BASE_TASKS,
+                   seed=a.seed, cond=f"trained-{a.update}", trained=True, max_cost=a.max_cost or 5.0, base_run="grad")
     elif a.update:
         base = Path(a.base)
         tag, rule, _ = UPDATES[a.update]
@@ -298,6 +310,31 @@ def main() -> None:
                           "base_weights": str(base / "weights" / "latest.npz")})
     elif a.progsyn:
         progsyn(a.seed)
+
+
+def update_run(uid, base_w: Path, doc, current, *, seed, cond, trained=False, max_cost=5.0, base_run=""):
+    tag, rule, _ = UPDATES[uid]
+    exs = fewshot(tag, rule, K) + [e for t, r in current.items() for e in fewshot(t, r, K) if t != tag]
+    return run_session(update_prompt(uid, doc, current, trained), load_npz(base_w), exs, kind="update",
+                       condition=cond, seed=seed, max_cost=max_cost,
+                       meta={"update": uid, "base_run": base_run, "base_weights": str(base_w),
+                             "current_tasks": {str(t): r for t, r in current.items()}})
+
+
+def chain(base: Path, seed: int) -> None:
+    """S2: U1..U6 applied cumulatively; doc = original design doc + each step's change note."""
+    doc = (base / "response.md").read_text()
+    current = dict(BASE_TASKS)
+    w = base / "weights" / "latest.npz"
+    for i, uid in enumerate(("U1", "U2", "U3", "U4", "U5", "U6")):
+        d = update_run(uid, w, doc, current, seed=seed, cond=f"chain{i + 1}-{uid}", base_run=base.name)
+        if not (d / "weights" / "latest.npz").exists():
+            print("chain stopped: no weights saved at", uid)
+            return
+        w = d / "weights" / "latest.npz"
+        doc += f"\n\n## Change note after update {i + 1} ({uid})\n\n" + (d / "response.md").read_text()
+        tag, rule, _ = UPDATES[uid]
+        current[tag] = rule
 
 
 # ---------------------------------------------------------------------------- program-synthesis control

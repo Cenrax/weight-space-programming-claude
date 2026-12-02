@@ -89,3 +89,14 @@ and scored 0 in the main table (raw score shown separately).
   method fails is reported as "capacity unverified".
 - The pilot (A-ex seed 1) had no harness bug and counts. (Claude overwrote the sandbox's TOK helper with its own
   variable and rebuilt it; not a harness issue.)
+- 2026-12-02, after all pre-registered Claude runs (A: 4/4 builds 1.000; B and H: 24/24 updates at 1.000, U3 at its
+  0.515 ceiling, zero old-task drop; $5.69 total) and BEFORE running any of the following. The benchmark is at
+  ceiling, so three stress tests are added (seed 1 each, $5 cap per run, same grading):
+  S1 no design document: all 12 updates (U1-U6, H1-H6) on the same base without the builder's design doc, so the
+     editor must read the weights.
+  S2 sequential chain: U1, U2, U3, U4, U5, U6 applied cumulatively, each run starting from the previous run's
+     saved weights, given the original design doc plus the previous runs' change notes. Graded after every step
+     on all tags currently defined (old tags with their current rules).
+  S3 WSP on a trained MoE: U1-U6 and H1-H6 applied to the gradient-trained full-data model (train_grad
+     base_full.npz), with no design document and the prompt saying the weights were trained by gradient descent.
+  No pass thresholds; reported next to the main results.
