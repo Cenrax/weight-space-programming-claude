@@ -112,3 +112,7 @@ and scored 0 in the main table (raw score shown separately).
   restarted from scratch with the same prompt, seed and cap. Gradient jobs resume at k=512 (k<=128 results kept);
   k=4096 seed 0 is retrained for the table, while `base_full.npz` (the S3 base, saved before the crash) is kept
   unchanged. Jobs are now launched with nohup so they survive the session.
+- 2026-12-02 deviation (infrastructure, second): the restarted S3 runs U1-U6 and the Exp B gradient job were killed
+  again at 11:27 when the hosting session exited (nohup was not enough). None had graded; $12.41 spent, counted in
+  study spend; runs marked `interrupted`. With the user's approval, all twelve S3 runs restart from scratch (same
+  prompt, seed, cap), now launched in their own process session (setsid + caffeinate). Exp B gradient restarts at U1.
