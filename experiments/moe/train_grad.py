@@ -103,7 +103,7 @@ def exp_a(ks, seeds, grid):
             acc = {t: greedy_exact(net, tests[t]) for t in tests}
             runs.append({"seed": s, "val": v, "test": acc, "mean": float(np.mean(list(acc.values())))})
             print(f"k={k} seed={s} test-mean={runs[-1]['mean']:.3f} {acc}", flush=True)
-            if k == 4096 and s == seeds[0]:
+            if k == 4096 and s == 0 and not (OUT / "base_full.npz").exists():   # never replace the S3 base
                 np.savez(OUT / "base_full.npz", **net.numpy_weights())
         res_path.write_text(json.dumps({"k": k, "tuning": tuning, "best": {kk: bestcfg[kk] for kk in ("lr", "wd")},
                                         "runs": runs}, indent=1))

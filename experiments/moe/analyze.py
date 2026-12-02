@@ -26,6 +26,8 @@ def runs():
         if not (d / "result.json").exists():
             continue
         r = json.loads((d / "result.json").read_text())
+        if r.get("status") == "interrupted":   # killed by a session crash; cost counted, not scored
+            continue
         meta = json.loads((d / "meta.json").read_text()) if (d / "meta.json").exists() else {"kind": "progsyn"}
         g = json.loads((d / "grade.json").read_text()) if (d / "grade.json").exists() else None
         out.append({"dir": d, "res": r, "meta": meta, "grade": g})

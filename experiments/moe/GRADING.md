@@ -106,3 +106,9 @@ and scored 0 in the main table (raw score shown separately).
 - 2026-12-02 deviation (time): the full-data gradient update (capacity check) runs only for the hard tier H1-H6,
   as the change log above specified, not for U1-U6 (whose capacity compile.py already proves), with one learning
   rate (1e-3) instead of two. The k=8 gradient update variants (all params, MoE params) are unchanged.
+- 2026-12-02 deviation (infrastructure): the session hosting the jobs died at ~06:41, killing the six S3 runs
+  U1-U6 mid-run (none had graded or saved weights; $1.25 spent, still counted in study spend) and the gradient
+  baselines at k=512. The six partial runs are marked `interrupted` and excluded from scoring; all twelve S3 runs are
+  restarted from scratch with the same prompt, seed and cap. Gradient jobs resume at k=512 (k<=128 results kept);
+  k=4096 seed 0 is retrained for the table, while `base_full.npz` (the S3 base, saved before the crash) is kept
+  unchanged. Jobs are now launched with nohup so they survive the session.
