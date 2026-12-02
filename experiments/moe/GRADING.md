@@ -116,3 +116,11 @@ and scored 0 in the main table (raw score shown separately).
   again at 11:27 when the hosting session exited (nohup was not enough). None had graded; $12.41 spent, counted in
   study spend; runs marked `interrupted`. With the user's approval, all twelve S3 runs restart from scratch (same
   prompt, seed, cap), now launched in their own process session (setsid + caffeinate). Exp B gradient restarts at U1.
+- 2026-12-02 note (found after the runs, no change to procedure): the k=8 gradient update baselines are
+  deterministic. 64 training sequences < batch size 256, so every step is full-batch; the start is the fixed
+  base_full.npz and there is no dropout, so the seed changes nothing. Seeds 0 and 1 give identical numbers in every
+  cell; each gradient-update cell is therefore one effective run, reported as such.
+- 2026-12-02 audit outcome (S3), decided before writing the results: the rule does not define grey cases. All 4
+  S3 successes are GREY (auditor) and VIOLATION (Codex); see results/audit_s3.md. Main table uses the strict reading:
+  S3 = 0/12, raw 4/12 (U3 0.513, U4 1.000, H3 1.000, H5 1.000) shown alongside. All earlier conditions had no
+  keyword hits.
