@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-PRICE = {"gpt-5.4-mini": (0.75, 4.50), "gpt-5.5": (5.0, 30.0), "gpt-4.1-2025-04-14": (2.0, 8.0), "gpt-4.1": (2.0, 8.0)}
+PRICE = {"hosted_vllm/gpt-5.4-mini": (0.75, 4.50), "gpt-5.4-mini": (0.75, 4.50), "gpt-5.5": (5.0, 30.0), "gpt-4.1-2025-04-14": (2.0, 8.0), "gpt-4.1": (2.0, 8.0)}
 
 
 def run_cost(path):

@@ -17,3 +17,14 @@ Gateway: 218 write attempts checked, 72 blocked (items 20, confirmation 19, stat
 the model recovered after blocks. Policy Pack gate rule (WSP, rule T7) exact on all 896 inputs, $0.27 to compile.
 Earlier single-trial run (0.625 vs 0.525) was run-to-run variance; superseded by this run. Total preview spend
 ~$34.6 of the $50 cap.
+
+## End-to-end through the shipped Rust gateway (2026-12-04)
+
+Sinew `policy-gateway` branch, single-pack mode, stock tau2 `llm_agent` pointed at `http://127.0.0.1:8787/gw/v1`
+(Chat Completions via LiteLLM's OpenAI-compatible provider — the gateway does not yet implement the Responses API,
+which LiteLLM uses by default for GPT-5-family models; logged as a product gap), facts webhook = read-only lookups on
+the conversation's environment keyed by `X-Sinew-Session`. Retail test split, 40 tasks, 1 trial, gpt-5.4-mini.
+
+pass^1 0.550 (stock-agent single-trial runs 0.500-0.625); policy-violating conversations 0/40; 43 governed writes
+checked, 11 blocked (auth 3, confirmation 3, status 2, payment 2, item 1); facts webhook 43/43 ok; pack decide p50
+2.2 ms / p95 4.0 ms on a busy machine. Cost ~$3.0.
