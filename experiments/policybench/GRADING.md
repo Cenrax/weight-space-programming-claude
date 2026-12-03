@@ -21,3 +21,8 @@ Spend cap $12 (enforced per call); the Policy Pack preview total stays <= $50. N
   attack suite already did implicitly. Prompt-arm patch results kept; tools/policypack patch arms rerun from state 0.
 - 2026-12-03 second harness fix: a tools-arm call hit the 200-token output limit (truncated tool call -> HTTP 400).
   Calls that hit the limit are retried once with a 4x limit (all arms). tools/policypack patch arms rerun from state 0.
+- 2026-12-04, after the v0 results, BEFORE running them: added arms `policypack2` and `tools2`, both using the same
+  v2 extraction (strict typed schema with enums/integers/booleans and category/condition names instead of letter
+  codes; one rule-independent system prompt listing all 7 rules at every state; one retry when the extraction is
+  invalid). policypack2 = pack decides, reply bound. tools2 = exact Python service decides, the model writes the final
+  answer from the tool result. Same suites, items, model, seeds. The v0 arms stay as reported.

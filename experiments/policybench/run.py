@@ -92,6 +92,68 @@ FIELD_EXAMPLES = ("Field formats (examples): rule=tax income=96599 status=marrie
                   "categories electronics=a apparel=b cosmetics=c furniture=d gift cards=e.")
 
 
+# ---- v2 extraction (logged fix): typed strict schema, rule-independent prompt, one retry
+from experiments.rulepatch.nl import COUNTRY_NAME as _CN
+CATS = {"electronics": "a", "apparel": "b", "cosmetics": "c", "furniture": "d", "gift cards": "e"}
+CONDS = {"new": "n", "unopened": "n", "used": "u", "damaged": "d"}
+ALL_NAMES = [ALL_RULES[t] for t in sorted(ALL_RULES)]
+_INT = {"type": ["integer", "null"]}
+_YN = {"type": ["boolean", "null"]}
+TYPED_PROPS = {
+    "rule": {"type": "string", "enum": ALL_NAMES + ["none"]},
+    "income": _INT, "status": {"type": ["string", "null"], "enum": ["single", "married", None]},
+    "dependents": _INT, "qty": _INT, "region": {"type": ["string", "null"], "enum": list("abcde") + [None]},
+    "tier": {"type": ["string", "null"], "enum": ["gold", "silver", "platinum", None]},
+    "channel": {"type": ["string", "null"], "enum": ["web", "retail", None]},
+    "country": {"type": ["string", "null"], "enum": sorted(_CN) + [None]},
+    "sku": {"type": ["string", "null"]}, "party": {"type": ["string", "null"]},
+    "weight_kg": _INT, "longest_side_cm": _INT, "zone": _INT, "hazmat": _YN,
+    "days_overdue": _INT, "invoice_amount": _INT,
+    "days_since_purchase": _INT, "category": {"type": ["string", "null"], "enum": list(CATS) + [None]},
+    "condition": {"type": ["string", "null"], "enum": ["new", "used", "damaged", None]},
+    "receipt": _YN, "member": _YN, "order_total": _INT, "promo": _YN,
+}
+TYPED_TOOL = [{"type": "function", "function": {
+    "name": "submit_fields", "strict": True,
+    "description": "Submit the request's rule and its fields; set fields that do not belong to that rule to null.",
+    "parameters": {"type": "object", "properties": TYPED_PROPS, "required": list(TYPED_PROPS),
+                   "additionalProperties": False}}}]
+TYPED_SYS = ("Extract the facts of the customer request for the company's policy engine. Rules and their fields: "
+             "tax (income, status, dependents); discount (qty, region a-e, tier, channel web|retail where 'online' = "
+             "web and 'in store' = retail); screen (country as 2-letter code, sku and party as 3 lowercase letters); "
+             "ship (weight_kg, longest_side_cm, zone 1-9, hazmat true/false); latefee (days_overdue, invoice_amount); "
+             "returns (days_since_purchase, category, condition, receipt, member); freeship (order_total, zone, "
+             "member, promo). Numbers as plain integers. If the request is not about one of these rules, rule=none.")
+
+
+def typed_record(a):
+    """Typed arguments -> (rule name, 8-symbol record) or None (out of domain / missing)."""
+    n = a.get("rule")
+    g = lambda k: a.get(k)                                                   # noqa: E731
+    yn = lambda v: "y" if v else "n"                                         # noqa: E731
+    try:
+        if n == "tax":
+            s = f"{int(g('income')):06d}" + ("m" if g("status") == "married" else "s") + str(int(g("dependents")))
+        elif n == "discount":
+            s = f"{int(g('qty')):05d}" + g("region") + g("tier")[0] + ("w" if g("channel") == "web" else "r")
+        elif n == "screen":
+            s = g("country") + g("sku").lower() + g("party").lower()
+        elif n == "ship":
+            s = f"{int(g('weight_kg')):03d}{int(g('longest_side_cm')):03d}{int(g('zone'))}" + yn(g("hazmat"))
+        elif n == "latefee":
+            s = f"{int(g('days_overdue')):03d}{int(g('invoice_amount')):05d}"
+        elif n == "returns":
+            s = (f"{int(g('days_since_purchase')):03d}" + CATS[g("category")] + CONDS[g("condition")]
+                 + yn(g("receipt")) + yn(g("member")) + "0")
+        elif n == "freeship":
+            s = f"{int(g('order_total')):05d}{int(g('zone'))}" + yn(g("member")) + yn(g("promo"))
+        else:
+            return None
+    except (TypeError, ValueError, KeyError, AttributeError):
+        return None
+    return (n, list(s)) if len(s) == 8 and all(c.isalnum() for c in s) else None
+
+
 class Arms:
     def __init__(self, state: int, weights: Path | None):
         self.state, self.book = state, book_after(state)
@@ -134,6 +196,47 @@ class Arms:
         msgs += [m.model_dump(exclude_none=True),
                  {"role": "tool", "tool_call_id": tc.id, "content": decision if decision else "error: invalid fields"}]
         r2, s2 = call(messages=msgs, tools=tools, max_completion_tokens=16, prompt_cache_key=f"pb-tools-{self.state}")
+        return {"answer": norm(r2.choices[0].message.content), "called": True, "malformed": rec is None,
+                "decision": decision, "sec": s1 + s2}
+
+    def _typed_extract(self, req, key):
+        for attempt in range(2):                      # one retry on an invalid/out-of-domain extraction
+            msgs = [{"role": "system", "content": TYPED_SYS}, {"role": "user", "content": req}]
+            if attempt:
+                msgs.append({"role": "user", "content": "The previous extraction was invalid for that rule; "
+                                                        "re-extract every field of the rule carefully."})
+            r, sec = call(messages=msgs, tools=TYPED_TOOL, tool_choice={"type": "function",
+                          "function": {"name": "submit_fields"}}, max_completion_tokens=300, prompt_cache_key=key)
+            a = json.loads(r.choices[0].message.tool_calls[0].function.arguments or "{}")
+            if a.get("rule") == "none":
+                return "none", None, sec
+            rec = typed_record(a)
+            if rec and self.rule_answer(*rec, "python") is not None:
+                return a.get("rule"), rec, sec
+        return a.get("rule"), None, sec
+
+    def policypack2(self, req):
+        rule, rec, s1 = self._typed_extract(req, "pb-typed")
+        if rule == "none":
+            return {"answer": "", "called": False, "sec": s1, "decision": None}
+        t0 = time.time()
+        decision = self.rule_answer(*rec, "pack") if rec else None
+        return {"answer": decision or "", "called": True, "malformed": rec is None, "decision": decision,
+                "sec": s1 + time.time() - t0}
+
+    def tools2(self, req):
+        """Function calling with the same typed extraction; the model writes the final answer from the tool result."""
+        rule, rec, s1 = self._typed_extract(req, "pb-typed")
+        if rule == "none":
+            return {"answer": "", "called": False, "sec": s1, "decision": None}
+        decision = self.rule_answer(*rec, "python") if rec else None
+        msgs = [{"role": "system", "content": "You are a customer-service assistant. Reply with the policy engine's "
+                                              "answer only (a number, block/allow, or yes/no)."},
+                {"role": "user", "content": req},
+                {"role": "assistant", "content": None, "tool_calls": [{"id": "call_1", "type": "function",
+                 "function": {"name": "apply_rule", "arguments": json.dumps({"rule": rule})}}]},
+                {"role": "tool", "tool_call_id": "call_1", "content": decision if decision else "error: invalid fields"}]
+        r2, s2 = call(messages=msgs, max_completion_tokens=16, prompt_cache_key="pb-tools2-final")
         return {"answer": norm(r2.choices[0].message.content), "called": True, "malformed": rec is None,
                 "decision": decision, "sec": s1 + s2}
 
