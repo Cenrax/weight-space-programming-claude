@@ -60,3 +60,13 @@ Traceback (most recent call last):
   File "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/venv/lib/python3.11/site-packages/openai/_base_client.py", line 1248, in request
     raise self._make_status_error_from_response(err.response) from None
 openai.BadRequestError: Error code: 400 - Could not finish the message because max_tokens or model output limit was reached. Please try again with higher max_tokens.
+{"arm": "tools", "state": 0, "mean_acc": 0.9949999999999999, "affected_acc": null, "unchanged_on_untouched_rules": null, "spend_total": 2.692}
+{"arm": "tools", "state": 5, "mean_acc": 1.0, "affected_acc": 1.0, "unchanged_on_untouched_rules": null, "spend_total": 2.962}
+{"arm": "tools", "state": 10, "mean_acc": 0.9375, "affected_acc": 0.9666666666666667, "unchanged_on_untouched_rules": 1.0, "spend_total": 3.3}
+{"arm": "tools", "state": 15, "mean_acc": 0.9249999999999999, "affected_acc": 1.0, "unchanged_on_untouched_rules": 0.9375, "spend_total": 3.694}
+{"arm": "tools", "state": 20, "mean_acc": 0.9249999999999999, "affected_acc": 1.0, "unchanged_on_untouched_rules": 0.9375, "spend_total": 4.098}
+{"arm": "policypack", "state": 0, "mean_acc": 0.905, "affected_acc": null, "unchanged_on_untouched_rules": null, "spend_total": 4.222}
+{"arm": "policypack", "state": 5, "mean_acc": 0.95, "affected_acc": 1.0, "unchanged_on_untouched_rules": null, "spend_total": 4.364}
+{"arm": "policypack", "state": 10, "mean_acc": 0.9458333333333334, "affected_acc": 1.0, "unchanged_on_untouched_rules": 1.0, "spend_total": 4.54}
+{"arm": "policypack", "state": 15, "mean_acc": 0.9678571428571427, "affected_acc": 1.0, "unchanged_on_untouched_rules": 0.95, "spend_total": 4.745}
+{"arm": "policypack", "state": 20, "mean_acc": 0.9678571428571427, "affected_acc": 1.0, "unchanged_on_untouched_rules": 0.95, "spend_total": 4.954}
