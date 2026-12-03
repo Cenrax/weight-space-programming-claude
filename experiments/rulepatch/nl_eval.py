@@ -217,7 +217,8 @@ def run_layers(chain_seed: int):
 
 def run_frontier(states, model="claude-haiku-4-5-20251001", n=40):
     import anthropic
-    cli = anthropic.Anthropic()
+    from harness.claude_client import get_client as _mk
+    cli = _mk()
     out = OUT / "frontier_haiku45.jsonl"
     cost = 0.0
     global N, N_AFF
@@ -229,7 +230,7 @@ def run_frontier(states, model="claude-haiku-4-5-20251001", n=40):
             nonlocal cost
             outs = []
             for *_, req in lst:
-                r = cli.messages.create(model=model, max_tokens=12, temperature=0,
+                r = cli.messages.create(model=model, max_tokens=12,
                                         system=[{"type": "text", "text": sys_, "cache_control": {"type": "ephemeral"}}],
                                         messages=[{"role": "user", "content": req}])
                 u = r.usage

@@ -81,3 +81,6 @@ reported as incomplete; no extra spend without asking the user.
   RuleBook; (d) Claude Haiku 4.5 in-context, states 0/10/20, 40 general + 30 affected (spend counted against the
   $75 cap). Questions, no pass thresholds: does (a) misapply/drift; do (b),(c) fix it; is (b) == (c), i.e. does the
   rule layer need to be WSP weights at all. A market scan (Codex) is saved as results/market_scan_codex.txt.
+- 2026-12-03 harness fixes during the runs (no result affected): GRACE answer() recursed into itself (relaunched
+  after the fix, no partial results kept); Haiku call used an unsupported `temperature` kwarg (relaunched). Outcome:
+  see RESULTS.md. Pre-registered decision: GO.
