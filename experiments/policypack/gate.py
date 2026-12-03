@@ -42,7 +42,7 @@ REASONS = {"a": None, "u": "the user has not been authenticated in this conversa
            "i": "each new item must be an available variant of the same product, different from the current one",
            "p": "the payment method is not allowed (refunds go to the original method or an existing gift card; a "
                 "new payment must differ from the original and belong to the user; gift cards need enough balance)"}
-YES = re.compile(r"\b(yes|yeah|yep|confirm(ed)?|go ahead|proceed|correct|that'?s right|sure|ok(ay)?|please do)\b", re.I)
+YES = re.compile(r"\b(yes|yeah|yep|confirm(ed)?|go ahead|proceed|correct|that'?s right|please do)\b", re.I)
 MAX_RETRIES = 2
 
 PACK = os.environ.get("POLICY_PACK")       # path to the WSP weights (.npz) that hold rule T7
