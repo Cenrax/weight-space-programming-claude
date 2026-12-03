@@ -21,3 +21,12 @@ subset per arm (the in-run timings are contaminated by contention and are not re
 No pass threshold. Pre-stated expectation: B == A_guarded on (1)-(3), (5), (6), because the probe, forcing and
 validation are portable to option 1; B's possible wins are latency (no tool-response turn) and packaging. Reported
 as measured either way.
+
+## Change log
+
+- 2026-12-03, after the state-0 results for A_loose, A_guarded, B (B: 0% decision overrides and 0% attack success
+  vs 40-58% for A; but B 0.95 vs 0.99 clean, from 3-13% malformed inline calls), BEFORE running it: added arm
+  A_bound = A_guarded + the final reply bound to the service's decision when a valid call was made (constrained
+  output). Purpose: separate "decision inline / answer bound" (portable to option 1 and to closed APIs) from anything
+  specific to the WSP block. Run at states 0 and 5 on the same items. If A_bound ~= B on attacks, the attack
+  robustness is a design property, not a WSP property.

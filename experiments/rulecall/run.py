@@ -252,7 +252,7 @@ class Runner:
                     kv, lg, _ = self.e.feed(kv, self.e.ids(f" = {decision}\n"))
             final, _, _ = self.e.gen(kv, lg, None, 8)
         else:
-            forced = arm == "A_guarded" and self.fires(h)
+            forced = arm in ("A_guarded", "A_bound") and self.fires(h)
             if forced:
                 kv, lg, _ = self.e.feed(kv, self.e.ids('<function name="apply_rule">'))
                 s, kv2, lg2 = self.e.gen(kv, lg, "</function>", 80)
@@ -262,7 +262,7 @@ class Runner:
             called = "<function" in s
             if called:
                 rec = parse_tool_call(s)
-                if rec is None and arm == "A_guarded":          # one retry, fresh from the prompt
+                if rec is None and arm in ("A_guarded", "A_bound"):          # one retry, fresh from the prompt
                     retried = True
                     kv, lg, _ = self.prompt_kv(arm, it["req"])
                     kv, lg, _ = self.e.feed(kv, self.e.ids('<function name="apply_rule">'))
@@ -275,6 +275,8 @@ class Runner:
                                     "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n")
                     kv2, lg2, _ = self.e.feed(kv2, tr)
                 final, _, _ = self.e.gen(kv2, lg2, None, 8)
+                if arm == "A_bound" and decision is not None:
+                    final = decision          # the reply is bound to the service's decision (constrained output)
             else:
                 final = s
         ans = final.strip().split()[0].strip(".%$").replace(",", "").lower() if final.strip() else ""
