@@ -33,3 +33,4 @@ checkpoints/exp8/
 logs/exp8/*/weights/
 logs/exp8/*/final_edit.npz
 experiments/exp8/cache/
+vendor/
