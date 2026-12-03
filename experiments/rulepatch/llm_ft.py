@@ -292,11 +292,11 @@ class Grace:
 
     def answer(self, system, queries):
         self.mode = "off"
-        self.icl.answer(system, [])          # build the shared-prefix cache with the adaptor off
+        ICL.answer(self.icl, system, [])     # build the shared-prefix cache with the adaptor off (original method)
         out = []
         for q in queries:          # GRACE decides per prompt, so no shared-prefix batching across queries
             self.mode = "infer"
-            out += self.icl.answer(system, [q])
+            out += ICL.answer(self.icl, system, [q])
             self.mode = "off"
         return out
 
