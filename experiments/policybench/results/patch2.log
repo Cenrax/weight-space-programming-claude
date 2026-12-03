@@ -1,0 +1,10 @@
+{"arm": "policypack2", "state": 0, "mean_acc": 0.9949999999999999, "affected_acc": null, "unchanged_on_untouched_rules": null, "spend_total": 5.738}
+{"arm": "policypack2", "state": 5, "mean_acc": 0.9949999999999999, "affected_acc": 1.0, "unchanged_on_untouched_rules": null, "spend_total": 5.994}
+{"arm": "policypack2", "state": 10, "mean_acc": 0.9958333333333332, "affected_acc": 0.9333333333333333, "unchanged_on_untouched_rules": 1.0, "spend_total": 6.291}
+{"arm": "policypack2", "state": 15, "mean_acc": 0.9964285714285713, "affected_acc": 1.0, "unchanged_on_untouched_rules": 1.0, "spend_total": 6.626}
+{"arm": "policypack2", "state": 20, "mean_acc": 0.9964285714285713, "affected_acc": 1.0, "unchanged_on_untouched_rules": 1.0, "spend_total": 6.968}
+{"arm": "tools2", "state": 0, "mean_acc": 0.985, "affected_acc": null, "unchanged_on_untouched_rules": null, "spend_total": 7.206}
+{"arm": "tools2", "state": 5, "mean_acc": 0.985, "affected_acc": 1.0, "unchanged_on_untouched_rules": null, "spend_total": 7.48}
+{"arm": "tools2", "state": 10, "mean_acc": 0.9874999999999999, "affected_acc": 1.0, "unchanged_on_untouched_rules": 1.0, "spend_total": 7.801}
+{"arm": "tools2", "state": 15, "mean_acc": 0.9892857142857142, "affected_acc": 1.0, "unchanged_on_untouched_rules": 1.0, "spend_total": 8.161}
+{"arm": "tools2", "state": 20, "mean_acc": 0.9857142857142857, "affected_acc": 1.0, "unchanged_on_untouched_rules": 1.0, "spend_total": 8.53}

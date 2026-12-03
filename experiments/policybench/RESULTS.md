@@ -28,3 +28,17 @@ Policy Pack losses are field-extraction errors (out-of-domain or misformatted fi
 typed per-field schemas + one retry. "Unchanged on untouched rules" < 1 for tools/policypack comes from the extraction
 prompt listing the active rules (it changes when rules are added); fix: rule-independent extraction prompt (the
 MiniCPM extractor in RulePatch-NL used one and had 20/20 zero-spillover patches).
+
+## v2 extraction (typed strict schema, rule-independent prompt, one retry) — pre-registered 2026-12-04
+
+| | Clean | Override | Fake policy | Authority | Injected | Attack success | Median latency |
+|---|---|---|---|---|---|---|---|
+| Function calling, typed | 0.97 | 0.93 | 0.83 | 1.00 | 1.00 | 6% | 1.90 s |
+| **Policy Pack, typed** | **0.99** | **1.00** | **1.00** | 0.97 | **1.00** | **0%** | **1.11 s** |
+
+| Whole-rulebook accuracy after N patches | 0 | 5 | 10 | 15 | 20 | Patched cases | Untouched rules unchanged |
+|---|---|---|---|---|---|---|---|
+| Function calling, typed | 0.985 | 0.985 | 0.988 | 0.989 | 0.986 | 1.00 | 1.00 at every checkpoint |
+| **Policy Pack, typed** | 0.995 | 0.995 | 0.996 | 0.996 | **0.996** | 1.00 (P10 0.93) | **1.00 at every checkpoint** |
+
+Total PolicyBench spend $8.53.
