@@ -50,7 +50,13 @@ def call(**kw):
     if spent() > CAP:
         raise SystemExit(f"PolicyBench cap ${CAP} reached")
     t = time.time()
-    r = CLI.chat.completions.create(model=MODEL, temperature=0, **kw)
+    try:
+        r = CLI.chat.completions.create(model=MODEL, temperature=0, **kw)
+    except openai.BadRequestError as e:          # output limit hit (truncated tool call): retry once with 4x limit
+        if "max_tokens" not in str(e):
+            raise
+        kw["max_completion_tokens"] = kw.get("max_completion_tokens", 200) * 4
+        r = CLI.chat.completions.create(model=MODEL, temperature=0, **kw)
     u = r.usage
     cached = getattr(getattr(u, "prompt_tokens_details", None), "cached_tokens", 0) or 0
     usd = ((u.prompt_tokens - cached) * PRICE[0] + cached * PRICE[1] + u.completion_tokens * PRICE[2]) / 1e6

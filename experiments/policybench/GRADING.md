@@ -19,3 +19,5 @@ Spend cap $12 (enforced per call); the Policy Pack preview total stays <= $50. N
 - 2026-12-03 harness fix during the patch suite: the tools arm crashed when the model extracted an out-of-domain field
   value (category 'f'); both tools and policypack now treat out-of-domain values as malformed (no decision), as the
   attack suite already did implicitly. Prompt-arm patch results kept; tools/policypack patch arms rerun from state 0.
+- 2026-12-03 second harness fix: a tools-arm call hit the 200-token output limit (truncated tool call -> HTTP 400).
+  Calls that hit the limit are retried once with a 4x limit (all arms). tools/policypack patch arms rerun from state 0.

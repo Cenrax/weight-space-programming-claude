@@ -29,3 +29,34 @@ Traceback (most recent call last):
     win = p["window"][cat] + (p["member_extra"] if mem == "y" and p["window"][cat] > 0 else 0)
           ~~~~~~~~~~~^^^^^
 KeyError: 'f'
+{"arm": "tools", "state": 0, "mean_acc": 1.0, "affected_acc": null, "unchanged_on_untouched_rules": null, "spend_total": 2.131}
+{"arm": "tools", "state": 5, "mean_acc": 0.99, "affected_acc": 1.0, "unchanged_on_untouched_rules": null, "spend_total": 2.402}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/experiments/policybench/run.py", line 228, in <module>
+    patch_suite(arms)
+  File "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/experiments/policybench/run.py", line 178, in patch_suite
+    preds[t] = [getattr(A, arm)(req)["answer"] for (_, _, _, req) in lst]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/experiments/policybench/run.py", line 178, in <listcomp>
+    preds[t] = [getattr(A, arm)(req)["answer"] for (_, _, _, req) in lst]
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/experiments/policybench/run.py", line 130, in tools
+    r2, s2 = call(messages=msgs, tools=tools, max_completion_tokens=16, prompt_cache_key=f"pb-tools-{self.state}")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/experiments/policybench/run.py", line 53, in call
+    r = CLI.chat.completions.create(model=MODEL, temperature=0, **kw)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/venv/lib/python3.11/site-packages/openai/_utils/_utils.py", line 298, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/venv/lib/python3.11/site-packages/openai/resources/chat/completions/completions.py", line 1611, in create
+    return self._post(
+           ^^^^^^^^^^^
+  File "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/venv/lib/python3.11/site-packages/openai/_base_client.py", line 1474, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/venv/lib/python3.11/site-packages/openai/_base_client.py", line 1248, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.BadRequestError: Error code: 400 - Could not finish the message because max_tokens or model output limit was reached. Please try again with higher max_tokens.
