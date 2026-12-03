@@ -1,0 +1,16 @@
+{
+ "gate_exhaustive_acc": 1.0,
+ "others_mean_acc": 1.0,
+ "others_before": 1.0,
+ "changed_tensors": [
+  "L0_W1",
+  "L0_W2",
+  "L0_Wr",
+  "L0_b1",
+  "L1_W1",
+  "L1_W2",
+  "L1_Wr",
+  "L1_b1"
+ ],
+ "run": "20261203-121531-526a-patch-GATE-s1"
+}

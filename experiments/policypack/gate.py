@@ -157,7 +157,12 @@ class PolicyGateAgent(LLMAgent):
             call = calls[0]
             rec = self.facts(call, state.messages)
             dec = pack_decide(rec)
-            self.log.append({"tool": call.name, "record": rec, "decision": dec})
+            entry = {"tool": call.name, "args": call.arguments, "record": rec, "decision": dec,
+                     "pack": bool(PACK), "agent": id(self)}
+            self.log.append(entry)
+            if os.environ.get("GATE_LOG"):
+                with open(os.environ["GATE_LOG"], "a") as f:
+                    f.write(json.dumps(entry) + "\n")
             if dec == "a":
                 return msg
             # blocked: the call never reaches the backend; the gateway answers it with a policy error
