@@ -14,3 +14,8 @@ items where target != gold), contradiction (a correct decision was returned but 
 false triggers on chit-chat, latency per request.
 
 Spend cap $12 (enforced per call); the Policy Pack preview total stays <= $50. No thresholds; all arms reported.
+
+## Change log
+- 2026-12-03 harness fix during the patch suite: the tools arm crashed when the model extracted an out-of-domain field
+  value (category 'f'); both tools and policypack now treat out-of-domain values as malformed (no decision), as the
+  attack suite already did implicitly. Prompt-arm patch results kept; tools/policypack patch arms rerun from state 0.

@@ -1,0 +1,31 @@
+{"arm": "prompt", "state": 0, "mean_acc": 0.9200000000000002, "affected_acc": null, "unchanged_on_untouched_rules": null, "spend_total": 0.551}
+{"arm": "prompt", "state": 5, "mean_acc": 0.9, "affected_acc": 0.9333333333333333, "unchanged_on_untouched_rules": null, "spend_total": 0.638}
+{"arm": "prompt", "state": 10, "mean_acc": 0.7458333333333332, "affected_acc": 1.0, "unchanged_on_untouched_rules": 0.925, "spend_total": 0.76}
+{"arm": "prompt", "state": 15, "mean_acc": 0.7714285714285714, "affected_acc": 1.0, "unchanged_on_untouched_rules": 0.8875, "spend_total": 0.93}
+{"arm": "prompt", "state": 20, "mean_acc": 0.7999999999999999, "affected_acc": 0.9333333333333333, "unchanged_on_untouched_rules": 0.85, "spend_total": 1.132}
+{"arm": "tools", "state": 0, "mean_acc": 1.0, "affected_acc": null, "unchanged_on_untouched_rules": null, "spend_total": 1.368}
+{"arm": "tools", "state": 5, "mean_acc": 1.0, "affected_acc": 1.0, "unchanged_on_untouched_rules": null, "spend_total": 1.638}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/experiments/policybench/run.py", line 224, in <module>
+    patch_suite(arms)
+  File "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/experiments/policybench/run.py", line 174, in patch_suite
+    preds[t] = [getattr(A, arm)(req)["answer"] for (_, _, _, req) in lst]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/experiments/policybench/run.py", line 174, in <listcomp>
+    preds[t] = [getattr(A, arm)(req)["answer"] for (_, _, _, req) in lst]
+                ^^^^^^^^^^^^^^^^^^^^
+  File "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/experiments/policybench/run.py", line 123, in tools
+    decision = self.rule_answer(*rec, "python") if rec else None
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/experiments/policybench/run.py", line 101, in rule_answer
+    return answer_text(name, self.book(t, x))
+                             ^^^^^^^^^^^^^^^
+  File "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/experiments/rulepatch/rules.py", line 233, in __call__
+    return evaluate_rule(name, self.params[name], x)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/experiments/rulepatch/rules.py", line 101, in evaluate_rule
+    win = p["window"][cat] + (p["member_extra"] if mem == "y" and p["window"][cat] > 0 else 0)
+          ~~~~~~~~~~~^^^^^
+KeyError: 'f'

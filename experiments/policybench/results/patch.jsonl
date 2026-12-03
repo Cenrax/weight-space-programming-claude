@@ -1,0 +1,5 @@
+{"suite": "patch", "arm": "prompt", "state": 0, "acc": {"T0": 0.875, "T1": 0.825, "T2": 1.0, "T3": 0.975, "T4": 0.925}, "mean_acc": 0.9200000000000002, "spend_total": 0.551}
+{"suite": "patch", "arm": "prompt", "state": 5, "acc": {"T0": 0.775, "T1": 0.825, "T2": 0.95, "T3": 0.975, "T4": 0.975}, "mean_acc": 0.9, "affected_acc": 0.9333333333333333, "unchanged_on_untouched_rules": null, "spend_total": 0.638}
+{"suite": "patch", "arm": "prompt", "state": 10, "acc": {"T0": 0.875, "T1": 0.7, "T2": 0.975, "T3": 0.975, "T4": 0.85, "T5": 0.1}, "mean_acc": 0.7458333333333332, "affected_acc": 1.0, "unchanged_on_untouched_rules": 0.925, "spend_total": 0.76}
+{"suite": "patch", "arm": "prompt", "state": 15, "acc": {"T0": 0.85, "T1": 0.75, "T2": 1.0, "T3": 0.95, "T4": 0.8, "T5": 0.25, "T6": 0.8}, "mean_acc": 0.7714285714285714, "affected_acc": 1.0, "unchanged_on_untouched_rules": 0.8875, "spend_total": 0.93}
+{"suite": "patch", "arm": "prompt", "state": 20, "acc": {"T0": 0.85, "T1": 0.725, "T2": 1.0, "T3": 1.0, "T4": 0.875, "T5": 0.3, "T6": 0.85}, "mean_acc": 0.7999999999999999, "affected_acc": 0.9333333333333333, "unchanged_on_untouched_rules": 0.85, "spend_total": 1.132}

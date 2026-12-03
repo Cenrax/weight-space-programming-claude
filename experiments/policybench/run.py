@@ -96,6 +96,10 @@ class Arms:
         t = TAG_OF.get(name)
         if t is None or t not in self.book.tags or self.book.tags[t] != name:
             return None
+        try:                       # schema validation: a field value outside its domain is a malformed extraction
+            self.book(t, x)
+        except (KeyError, ValueError, IndexError):
+            return None
         if engine == "pack":
             return answer_text(name, M.generate(self.w, [t], [x])[0])
         return answer_text(name, self.book(t, x))
