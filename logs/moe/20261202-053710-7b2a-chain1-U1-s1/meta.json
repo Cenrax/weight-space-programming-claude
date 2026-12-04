@@ -1,0 +1,18 @@
+{
+ "kind": "update",
+ "condition": "chain1-U1",
+ "seed": 1,
+ "update": "U1",
+ "base_run": "20261202-044107-253c-build-ex-s1",
+ "base_weights": "logs/moe/20261202-044107-253c-build-ex-s1/weights/latest.npz",
+ "current_tasks": {
+  "0": "copy",
+  "1": "reverse",
+  "2": "swap_pairs",
+  "3": "caesar3",
+  "4": "digit_plus1",
+  "5": "running_max",
+  "6": "rotate_right_1",
+  "7": "digit_times2"
+ }
+}

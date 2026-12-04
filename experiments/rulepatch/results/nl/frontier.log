@@ -1,0 +1,3 @@
+frontier {"n_done": 0, "mean_acc": 0.7649999999999999, "affected_acc": null, "cost_usd_cum": 0.327}
+frontier {"n_done": 10, "mean_acc": 0.6791666666666666, "affected_acc": 0.9, "cost_usd_cum": 0.461}
+frontier {"n_done": 20, "mean_acc": 0.5785714285714286, "affected_acc": 0.26666666666666666, "cost_usd_cum": 0.702}

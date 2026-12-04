@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/experiments/rulepatch/nl_eval.py", line 268, in <module>
+    run_frontier([0, 10, 20] if a.states == ",".join(map(str, range(len(PATCHES) + 1))) else st)
+  File "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/experiments/rulepatch/nl_eval.py", line 242, in run_frontier
+    res, _ = score_state(s, answer)
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/experiments/rulepatch/nl_eval.py", line 148, in score_state
+    preds[t] = answer_fn(lst)
+               ^^^^^^^^^^^^^^
+  File "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/experiments/rulepatch/nl_eval.py", line 232, in answer
+    r = cli.messages.create(model=model, max_tokens=12, temperature=0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/venv/lib/python3.11/site-packages/anthropic/_utils/_utils.py", line 294, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+TypeError: Messages.create() got an unexpected keyword argument 'temperature'

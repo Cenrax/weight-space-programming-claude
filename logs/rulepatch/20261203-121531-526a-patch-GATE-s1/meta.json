@@ -1,0 +1,7 @@
+{
+ "kind": "patch",
+ "condition": "patch-GATE",
+ "seed": 1,
+ "patch": "GATE",
+ "base_weights": "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/logs/rulepatch/20261203-052248-6853-patch-P20-s1/weights/latest.npz"
+}

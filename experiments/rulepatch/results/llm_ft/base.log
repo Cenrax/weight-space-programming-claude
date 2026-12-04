@@ -1,0 +1,17 @@
+W1203 03:13:25.943000 27327 venv/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/381 [00:00<?, ?it/s]Loading weights: 100%|██████████| 381/381 [00:00<00:00, 19857.96it/s]
+  step 200 loss 0.392 val 0.807
+  step 400 loss 0.346 val 0.893
+  step 600 loss 0.161 val 0.947
+  step 800 loss 0.006 val 0.960
+  step 1000 loss 0.004 val 0.980
+  step 1200 loss 0.231 val 0.990
+  step 1400 loss 0.001 val 0.983
+  step 1600 loss 0.002 val 0.980
+  step 1800 loss 0.000 val 0.997
+  step 2000 loss 0.026 val 0.993
+  step 2200 loss 0.000 val 0.983
+  step 2400 loss 0.060 val 1.000
+base val 1.000 (12491s)
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:11<00:00, 11.87s/it]Writing model shards: 100%|██████████| 1/1 [00:11<00:00, 11.87s/it]
+base {"T0": 0.98, "T1": 0.9933333333333333, "T2": 1.0, "T3": 0.9933333333333333, "T4": 1.0}

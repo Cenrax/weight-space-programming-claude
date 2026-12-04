@@ -1,0 +1,8 @@
+{
+ "kind": "patch",
+ "condition": "patch-P08",
+ "seed": 1,
+ "patch": "P08",
+ "base_run": "20261203-031020-2d76-build-s1",
+ "base_weights": "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/logs/rulepatch/20261203-041601-c8be-patch-P07-s1/weights/latest.npz"
+}

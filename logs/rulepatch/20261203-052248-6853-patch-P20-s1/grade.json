@@ -1,0 +1,48 @@
+{
+ "n_done": 20,
+ "acc": {
+  "T0": 1.0,
+  "T1": 1.0,
+  "T2": 1.0,
+  "T3": 1.0,
+  "T4": 1.0,
+  "T5": 1.0,
+  "T6": 1.0
+ },
+ "acc_sub": {
+  "T0": 1.0,
+  "T1": 1.0,
+  "T2": 1.0,
+  "T3": 1.0,
+  "T4": 1.0,
+  "T5": 1.0,
+  "T6": 1.0
+ },
+ "mean_acc": 1.0,
+ "mean_acc_sub": 1.0,
+ "patch": "P20",
+ "affected_acc": 1.0,
+ "affected_acc_sub": 1.0,
+ "locality": 1.0,
+ "n_changed": 181,
+ "changed_tensors": [
+  "L0_W1",
+  "L0_W2",
+  "L0_b1",
+  "L1_W1",
+  "L1_W2",
+  "L1_b1"
+ ],
+ "changed_slots": [
+  "L0_W1[4]",
+  "L0_b1[4]",
+  "L0_W2[4]",
+  "L1_W1[4]",
+  "L1_b1[4]",
+  "L1_W2[4]"
+ ],
+ "shared_changed": [],
+ "saved": true,
+ "run": "20261203-052248-6853-patch-P20-s1",
+ "cost_usd": 0.316123
+}

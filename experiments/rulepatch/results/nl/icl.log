@@ -1,0 +1,23 @@
+W1203 07:03:52.538000 75766 venv/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/381 [00:00<?, ?it/s]Loading weights: 100%|██████████| 381/381 [00:00<00:00, 4985.15it/s]
+icl {"n_done": 0, "mean_acc": 0.5760000000000001, "affected_acc": null, "locality": null}
+icl {"n_done": 1, "mean_acc": 0.5700000000000001, "affected_acc": 0.65, "locality": 0.8150000000000001}
+icl {"n_done": 2, "mean_acc": 0.558, "affected_acc": 1.0, "locality": 0.855}
+icl {"n_done": 3, "mean_acc": 0.552, "affected_acc": 0.31666666666666665, "locality": 0.89}
+icl {"n_done": 4, "mean_acc": 0.546, "affected_acc": 0.95, "locality": 0.845}
+icl {"n_done": 5, "mean_acc": 0.54, "affected_acc": 0.26666666666666666, "locality": 0.875}
+icl {"n_done": 6, "mean_acc": 0.5740000000000001, "affected_acc": 1.0, "locality": 0.8599999999999999}
+icl {"n_done": 7, "mean_acc": 0.594, "affected_acc": 0.43333333333333335, "locality": 0.8674999999999999}
+icl {"n_done": 8, "mean_acc": 0.5233333333333333, "affected_acc": 0.26666666666666666, "locality": 0.8779999999999999}
+icl {"n_done": 9, "mean_acc": 0.5333333333333333, "affected_acc": 0.4666666666666667, "locality": 0.9099999999999999}
+icl {"n_done": 10, "mean_acc": 0.4633333333333332, "affected_acc": 0.6833333333333333, "locality": 0.8400000000000001}
+icl {"n_done": 11, "mean_acc": 0.4766666666666666, "affected_acc": 1.0, "locality": 0.882}
+icl {"n_done": 12, "mean_acc": 0.48666666666666675, "affected_acc": 0.7666666666666667, "locality": 0.9}
+icl {"n_done": 13, "mean_acc": 0.465, "affected_acc": 0.31666666666666665, "locality": 0.9339999999999999}
+icl {"n_done": 14, "mean_acc": 0.48285714285714276, "affected_acc": 0.6, "locality": 0.8266666666666665}
+icl {"n_done": 15, "mean_acc": 0.49857142857142855, "affected_acc": 0.2727272727272727, "locality": 0.8966666666666666}
+icl {"n_done": 16, "mean_acc": 0.4842857142857143, "affected_acc": 1.0, "locality": 0.8916666666666666}
+icl {"n_done": 17, "mean_acc": 0.4685714285714286, "affected_acc": 0.05, "locality": 0.9133333333333334}
+icl {"n_done": 18, "mean_acc": 0.5014285714285714, "affected_acc": 1.0, "locality": 0.8716666666666667}
+icl {"n_done": 19, "mean_acc": 0.5142857142857143, "affected_acc": 0.9, "locality": 0.9066666666666666}
+icl {"n_done": 20, "mean_acc": 0.48000000000000004, "affected_acc": 0.38333333333333336, "locality": 0.9333333333333335}

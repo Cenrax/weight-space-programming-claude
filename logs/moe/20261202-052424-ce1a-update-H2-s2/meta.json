@@ -1,0 +1,8 @@
+{
+ "kind": "update",
+ "condition": "update-H2",
+ "seed": 2,
+ "update": "H2",
+ "base_run": "20261202-044107-253c-build-ex-s1",
+ "base_weights": "logs/moe/20261202-044107-253c-build-ex-s1/weights/latest.npz"
+}

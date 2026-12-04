@@ -1,0 +1,20 @@
+[
+ {
+  "name": "python",
+  "description": "Run Python code in a persistent session (variables persist across calls; like a notebook). numpy is available as `np`. The network's weights are preloaded as float32 numpy arrays, both in the dict `weights` and as variables: tok_emb[51, 256], pos_emb[19, 256], L0_Wq[256, 256], L0_bq[256], L0_Wk[256, 256], L0_bk[256], L0_Wv[256, 256], L0_bv[256], L0_Wo[256, 256], L0_bo[256], L0_Wr[256, 12], L0_br[12], L0_W1[12, 256, 256], L0_b1[12, 256], L0_W2[12, 256, 256], L0_b2[12, 256], L1_Wq[256, 256], L1_bq[256], L1_Wk[256, 256], L1_bk[256], L1_Wv[256, 256], L1_bv[256], L1_Wo[256, 256], L1_bo[256], L1_Wr[256, 12], L1_br[12], L1_W1[12, 256, 256], L1_b1[12, 256], L1_W2[12, 256, 256], L1_b2[12, 256], W_out[256, 51], b_out[51]. W<k> has shape [in, out] (row = input unit). The network and environment cannot be run here except through these functions:\n- save_weights: save_weights(params=None, **arrays) -> str. Save weight tensors (e.g. save_weights(W1=W1, b1=b1) or save_weights(weights)); only the given tensors are replaced. Budgeted functions use the saved weights.\n- load_saved_weights: load_saved_weights() -> dict of the currently saved weight arrays.\n- budget_status: budget_status() -> {name: {used, budget}}. Free.\nstdout and the value of the last expression are returned (truncated to 15000 chars). Each call times out after 300s.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "code": {
+     "type": "string",
+     "description": "Python source to execute."
+    }
+   },
+   "required": [
+    "code"
+   ],
+   "additionalProperties": false
+  },
+  "eager_input_streaming": true
+ }
+]

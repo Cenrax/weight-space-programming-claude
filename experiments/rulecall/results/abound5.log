@@ -1,0 +1,4 @@
+W1203 06:58:41.988000 75084 venv/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/381 [00:00<?, ?it/s]Loading weights: 100%|██████████| 381/381 [00:00<00:00, 9835.54it/s]
+A_bound probe train acc 1.0
+A_bound done 320 items in 921s

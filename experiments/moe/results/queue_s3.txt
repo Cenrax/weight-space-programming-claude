@@ -1,0 +1,12 @@
+--update U1 --trained --seed 1
+--update U2 --trained --seed 1
+--update U3 --trained --seed 1
+--update U4 --trained --seed 1
+--update U5 --trained --seed 1
+--update U6 --trained --seed 1
+--update H1 --trained --seed 1
+--update H2 --trained --seed 1
+--update H3 --trained --seed 1
+--update H4 --trained --seed 1
+--update H5 --trained --seed 1
+--update H6 --trained --seed 1

@@ -1,0 +1,20 @@
+{
+ "kind": "update",
+ "condition": "chain4-U4",
+ "seed": 1,
+ "update": "U4",
+ "base_run": "20261202-044107-253c-build-ex-s1",
+ "base_weights": "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/logs/moe/20261202-054411-3d2a-chain3-U3-s1/weights/latest.npz",
+ "current_tasks": {
+  "0": "copy",
+  "1": "reverse",
+  "2": "swap_pairs",
+  "3": "caesar5",
+  "4": "digit_plus1",
+  "5": "running_max",
+  "6": "rotate_right_1",
+  "7": "digit_times2",
+  "8": "atbash",
+  "9": "subst"
+ }
+}

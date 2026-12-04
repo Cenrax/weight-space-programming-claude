@@ -1,0 +1,40 @@
+{
+ "n_done": 12,
+ "acc": {
+  "T0": 1.0,
+  "T1": 1.0,
+  "T2": 1.0,
+  "T3": 1.0,
+  "T4": 1.0,
+  "T5": 1.0
+ },
+ "acc_sub": {
+  "T0": 1.0,
+  "T1": 1.0,
+  "T2": 1.0,
+  "T3": 1.0,
+  "T4": 1.0,
+  "T5": 1.0
+ },
+ "mean_acc": 1.0,
+ "mean_acc_sub": 1.0,
+ "patch": "P12",
+ "affected_acc": 1.0,
+ "affected_acc_sub": 1.0,
+ "locality": 1.0,
+ "n_changed": 28,
+ "changed_tensors": [
+  "L1_W1",
+  "L1_W2",
+  "L1_b1"
+ ],
+ "changed_slots": [
+  "L1_W1[0]",
+  "L1_b1[0]",
+  "L1_W2[0]"
+ ],
+ "shared_changed": [],
+ "saved": true,
+ "run": "20261203-050743-b4ba-patch-P12-s2",
+ "cost_usd": 0.209527
+}

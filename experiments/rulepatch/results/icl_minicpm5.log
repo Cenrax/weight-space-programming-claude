@@ -1,0 +1,23 @@
+W1203 03:10:24.429000 24594 venv/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/381 [00:00<?, ?it/s]Loading weights: 100%|██████████| 381/381 [00:00<00:00, 14185.29it/s]
+{"n_done": 0, "mean_acc": 0.6213333333333333, "affected_acc": null, "locality": null, "sec": 135}
+{"n_done": 1, "mean_acc": 0.64, "affected_acc": 0.75, "locality": 0.8433333333333334, "sec": 501}
+{"n_done": 2, "mean_acc": 0.6346666666666667, "affected_acc": 1.0, "locality": 0.8833333333333333, "sec": 644}
+{"n_done": 3, "mean_acc": 0.6173333333333334, "affected_acc": 0.37, "locality": 0.935, "sec": 580}
+{"n_done": 4, "mean_acc": 0.6773333333333332, "affected_acc": 0.85, "locality": 0.87, "sec": 415}
+{"n_done": 5, "mean_acc": 0.6613333333333333, "affected_acc": 0.3, "locality": 0.9283333333333335, "sec": 345}
+{"n_done": 6, "mean_acc": 0.6586666666666667, "affected_acc": 0.95, "locality": 0.8733333333333333, "sec": 523}
+{"n_done": 7, "mean_acc": 0.6839999999999999, "affected_acc": 0.53, "locality": 0.8833333333333333, "sec": 403}
+{"n_done": 8, "mean_acc": 0.5877777777777778, "affected_acc": 0.08, "locality": 0.9026666666666667, "sec": 549}
+{"n_done": 9, "mean_acc": 0.5766666666666668, "affected_acc": 0.53, "locality": 0.9520000000000002, "sec": 669}
+{"n_done": 10, "mean_acc": 0.561111111111111, "affected_acc": 0.56, "locality": 0.9066666666666666, "sec": 595}
+{"n_done": 11, "mean_acc": 0.5566666666666665, "affected_acc": 1.0, "locality": 0.9239999999999998, "sec": 520}
+{"n_done": 12, "mean_acc": 0.5477777777777777, "affected_acc": 0.77, "locality": 0.932, "sec": 459}
+{"n_done": 13, "mean_acc": 0.5077777777777778, "affected_acc": 0.17, "locality": 0.9466666666666667, "sec": 542}
+{"n_done": 14, "mean_acc": 0.5704761904761906, "affected_acc": 0.72, "locality": 0.8622222222222223, "sec": 699}
+{"n_done": 15, "mean_acc": 0.5761904761904761, "affected_acc": 0.9090909090909091, "locality": 0.8677777777777779, "sec": 568}
+{"n_done": 16, "mean_acc": 0.5866666666666668, "affected_acc": 1.0, "locality": 0.9255555555555556, "sec": 642}
+{"n_done": 17, "mean_acc": 0.5533333333333333, "affected_acc": 0.15, "locality": 0.9166666666666666, "sec": 741}
+{"n_done": 18, "mean_acc": 0.5904761904761904, "affected_acc": 1.0, "locality": 0.9, "sec": 685}
+{"n_done": 19, "mean_acc": 0.5838095238095237, "affected_acc": 0.99, "locality": 0.9344444444444444, "sec": 709}
+{"n_done": 20, "mean_acc": 0.5228571428571429, "affected_acc": 0.59, "locality": 0.9333333333333332, "sec": 735}

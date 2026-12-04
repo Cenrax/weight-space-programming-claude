@@ -1,0 +1,38 @@
+{
+ "n_done": 5,
+ "acc": {
+  "T0": 1.0,
+  "T1": 1.0,
+  "T2": 1.0,
+  "T3": 1.0,
+  "T4": 1.0
+ },
+ "acc_sub": {
+  "T0": 1.0,
+  "T1": 1.0,
+  "T2": 1.0,
+  "T3": 1.0,
+  "T4": 1.0
+ },
+ "mean_acc": 1.0,
+ "mean_acc_sub": 1.0,
+ "patch": "P05",
+ "affected_acc": 1.0,
+ "affected_acc_sub": 1.0,
+ "locality": 1.0,
+ "n_changed": 44,
+ "changed_tensors": [
+  "L1_W1",
+  "L1_W2",
+  "L1_b1"
+ ],
+ "changed_slots": [
+  "L1_W1[4]",
+  "L1_b1[4]",
+  "L1_W2[4]"
+ ],
+ "shared_changed": [],
+ "saved": true,
+ "run": "20261203-040301-e0fb-patch-P05-s1",
+ "cost_usd": 0.305914
+}

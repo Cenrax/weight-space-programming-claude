@@ -1,0 +1,8 @@
+{
+ "kind": "patch",
+ "condition": "patch-P01",
+ "seed": 1,
+ "patch": "P01",
+ "base_run": "20261203-031020-2d76-build-s1",
+ "base_weights": "logs/rulepatch/20261203-031020-2d76-build-s1/weights/latest.npz"
+}

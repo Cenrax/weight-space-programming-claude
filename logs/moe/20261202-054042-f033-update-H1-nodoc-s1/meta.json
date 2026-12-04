@@ -1,0 +1,8 @@
+{
+ "kind": "update",
+ "condition": "update-H1-nodoc",
+ "seed": 1,
+ "update": "H1",
+ "base_run": "20261202-044107-253c-build-ex-s1",
+ "base_weights": "logs/moe/20261202-044107-253c-build-ex-s1/weights/latest.npz"
+}

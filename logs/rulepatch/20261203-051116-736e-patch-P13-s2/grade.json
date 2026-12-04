@@ -1,0 +1,36 @@
+{
+ "n_done": 13,
+ "acc": {
+  "T0": 1.0,
+  "T1": 1.0,
+  "T2": 1.0,
+  "T3": 1.0,
+  "T4": 1.0,
+  "T5": 1.0
+ },
+ "acc_sub": {
+  "T0": 1.0,
+  "T1": 1.0,
+  "T2": 1.0,
+  "T3": 1.0,
+  "T4": 1.0,
+  "T5": 1.0
+ },
+ "mean_acc": 1.0,
+ "mean_acc_sub": 1.0,
+ "patch": "P13",
+ "affected_acc": 1.0,
+ "affected_acc_sub": 1.0,
+ "locality": 1.0,
+ "n_changed": 3,
+ "changed_tensors": [
+  "L0_W1"
+ ],
+ "changed_slots": [
+  "L0_W1[4]"
+ ],
+ "shared_changed": [],
+ "saved": true,
+ "run": "20261203-051116-736e-patch-P13-s2",
+ "cost_usd": 0.199983
+}

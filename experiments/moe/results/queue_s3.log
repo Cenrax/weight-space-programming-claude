@@ -1,0 +1,13 @@
+DONE rc=0 --update U4 --trained --seed 1 1 -> ,   "T7": 1.0  },  "old_after_mean": 0.9997142857142858,  "old_drop": 0.0,  "n_changed": 132610,  "changed_tensors": [   "L0_W1",   "L0_W2",   "L0_b1",   "L1_W1",   "L1_W2",   "L1_Wr",   "L1_b1",   "L1_b2",   "L1_br",   "tok_emb"  ],  "score": 1.0 } 
+DONE rc=0 --update U2 --trained --seed 1 1 -> {  "saved": false,  "score": 0.0 } 
+DONE rc=0 --update U3 --trained --seed 1 1 -> "T6": 1.0,   "T7": 1.0  },  "old_after_mean": 0.99975,  "old_drop": 0.0,  "n_changed": 132610,  "changed_tensors": [   "L0_W1",   "L0_W2",   "L0_b1",   "L1_W1",   "L1_W2",   "L1_Wr",   "L1_b1",   "L1_b2",   "L1_br",   "tok_emb"  ],  "score": 0.513 } 
+DONE rc=0 --update U6 --trained --seed 1 1 -> {  "saved": false,  "score": 0.0 } 
+DONE rc=0 --update U1 --trained --seed 1 1 -> {  "saved": false,  "score": 0.0 } 
+DONE rc=0 --update U5 --trained --seed 1 1 -> {  "saved": false,  "score": 0.0 } 
+DONE rc=0 --update H2 --trained --seed 1 1 -> {  "saved": false,  "score": 0.0 } 
+DONE rc=0 --update H4 --trained --seed 1 1 -> {  "saved": false,  "score": 0.0 } 
+DONE rc=0 --update H3 --trained --seed 1 1 -> old_after_mean": 0.9998750000000001,  "old_drop": -0.00012500000000004174,  "n_changed": 263425,  "changed_tensors": [   "L0_W1",   "L0_W2",   "L0_b1",   "L0_b2",   "L0_br",   "L1_W1",   "L1_W2",   "L1_b1",   "L1_b2",   "tok_emb"  ],  "score": 1.0 } 
+DONE rc=0 --update H5 --trained --seed 1 1 -> ean": 0.9998750000000001,  "old_drop": -0.00012500000000004174,  "n_changed": 296192,  "changed_tensors": [   "L0_W1",   "L0_W2",   "L0_Wk",   "L0_Wv",   "L0_b1",   "L0_b2",   "L1_W1",   "L1_W2",   "L1_b1",   "L1_b2",   "tok_emb"  ],  "score": 1.0 } 
+DONE rc=0 --update H6 --trained --seed 1 1 -> {  "saved": false,  "score": 0.0 } 
+DONE rc=0 --update H1 --trained --seed 1 1 -> {  "saved": false,  "score": 0.0 } 
+QUEUE FINISHED

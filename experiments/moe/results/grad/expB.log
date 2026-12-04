@@ -1,0 +1,139 @@
+U1 all 0.0001 0.474
+U1 all 0.0003 0.369
+U1 all 0.001 0.131
+U1 all seed 0 new 0.0 old 0.946
+U1 all seed 1 new 0.0 old 0.946
+U1 moe 0.0001 0.454
+U1 moe 0.0003 0.439
+U1 all 0.0001 0.474
+U1 all 0.0003 0.369
+U1 all 0.001 0.187
+U1 all seed 0 new 0.0 old 0.955
+U1 all seed 1 new 0.0 old 0.946
+U1 moe 0.0001 0.454
+U1 moe 0.0003 0.439
+U1 moe 0.001 0.306
+U1 moe seed 0 new 0.0 old 0.904
+U1 moe seed 1 new 0.0 old 0.904
+U2 all 0.0001 0.417
+U2 all 0.0003 0.341
+U2 all 0.001 0.122
+U2 all seed 0 new 0.0 old 0.834
+U2 all seed 1 new 0.0 old 0.834
+U2 moe 0.0001 0.454
+U2 moe 0.0003 0.391
+U2 moe 0.001 0.304
+U2 moe seed 0 new 0.0 old 0.894
+U2 moe seed 1 new 0.0 old 0.894
+U3 all 0.0001 0.432
+U3 all 0.0003 0.373
+U3 all 0.001 0.155
+U3 all seed 0 new 0.0 old 0.844
+U3 all seed 1 new 0.0 old 0.844
+U3 moe 0.0001 0.403
+U3 moe 0.0003 0.376
+U3 moe 0.001 0.274
+U3 moe seed 0 new 0.0 old 0.798
+U3 moe seed 1 new 0.0 old 0.798
+U4 all 0.0001 0.483
+U4 all 0.0003 0.463
+U4 all 0.001 0.351
+U4 all seed 0 new 0.056 old 0.907
+U4 all seed 1 new 0.056 old 0.907
+U4 moe 0.0001 0.461
+U4 moe 0.0003 0.438
+U4 moe 0.001 0.32
+U4 moe seed 0 new 0.0 old 0.926
+U4 moe seed 1 new 0.0 old 0.926
+U5 all 0.0001 0.422
+U5 all 0.0003 0.333
+U5 all 0.001 0.193
+U5 all seed 0 new 0.0 old 0.836
+U5 all seed 1 new 0.0 old 0.836
+U5 moe 0.0001 0.429
+U5 moe 0.0003 0.401
+U5 moe 0.001 0.286
+U5 moe seed 0 new 0.0 old 0.862
+U5 moe seed 1 new 0.0 old 0.862
+U6 all 0.0001 0.431
+U6 all 0.0003 0.355
+U6 all 0.001 0.144
+U6 all seed 0 new 0.0 old 0.868
+U6 all seed 1 new 0.0 old 0.868
+U6 moe 0.0001 0.428
+U6 moe 0.0003 0.402
+U6 moe 0.001 0.296
+U6 moe seed 0 new 0.0 old 0.856
+U6 moe seed 1 new 0.0 old 0.856
+H1 all 0.0001 0.404
+H1 all 0.0003 0.338
+H1 all 0.001 0.198
+H1 all seed 0 new 0.0 old 0.812
+H1 all seed 1 new 0.0 old 0.812
+H1 moe 0.0001 0.424
+H1 moe 0.0003 0.376
+H1 moe 0.001 0.276
+H1 moe seed 0 new 0.0 old 0.831
+H1 moe seed 1 new 0.0 old 0.831
+H1 full 0.001 1.0
+H1 full seed 0 new 1.0 old 1.0
+H2 all 0.0001 0.418
+H2 all 0.0003 0.381
+H2 all 0.001 0.137
+H2 all seed 0 new 0.0 old 0.835
+H2 all seed 1 new 0.0 old 0.835
+H2 moe 0.0001 0.441
+H2 moe 0.0003 0.384
+H2 moe 0.001 0.3
+H2 moe seed 0 new 0.0 old 0.869
+H2 moe seed 1 new 0.0 old 0.869
+H2 full 0.001 1.0
+H2 full seed 0 new 1.0 old 1.0
+H3 all 0.0001 0.434
+H3 all 0.0003 0.371
+H3 all 0.001 0.123
+H3 all seed 0 new 0.0 old 0.866
+H3 all seed 1 new 0.0 old 0.863
+H3 moe 0.0001 0.453
+H3 moe 0.0003 0.426
+H3 moe 0.001 0.297
+H3 moe seed 0 new 0.0 old 0.907
+H3 moe seed 1 new 0.0 old 0.907
+H3 full 0.001 1.0
+H3 full seed 0 new 1.0 old 1.0
+H4 all 0.0001 0.412
+H4 all 0.0003 0.366
+H4 all 0.001 0.096
+H4 all seed 0 new 0.0 old 0.829
+H4 all seed 1 new 0.0 old 0.829
+H4 moe 0.0001 0.421
+H4 moe 0.0003 0.397
+H4 moe 0.001 0.351
+H4 moe seed 0 new 0.0 old 0.845
+H4 moe seed 1 new 0.0 old 0.845
+H4 full 0.001 0.998
+H4 full seed 0 new 0.99 old 0.998
+H5 all 0.0001 0.433
+H5 all 0.0003 0.406
+H5 all 0.001 0.207
+H5 all seed 0 new 0.0 old 0.869
+H5 all seed 1 new 0.0 old 0.869
+H5 moe 0.0001 0.428
+H5 moe 0.0003 0.369
+H5 moe 0.001 0.304
+H5 moe seed 0 new 0.0 old 0.843
+H5 moe seed 1 new 0.0 old 0.843
+H5 full 0.001 0.995
+H5 full seed 0 new 0.984 old 1.0
+H6 all 0.0001 0.406
+H6 all 0.0003 0.361
+H6 all 0.001 0.161
+H6 all seed 0 new 0.0 old 0.822
+H6 all seed 1 new 0.0 old 0.822
+H6 moe 0.0001 0.411
+H6 moe 0.0003 0.367
+H6 moe 0.001 0.279
+H6 moe seed 0 new 0.0 old 0.827
+H6 moe seed 1 new 0.0 old 0.827
+H6 full 0.001 1.0
+H6 full seed 0 new 1.0 old 0.999

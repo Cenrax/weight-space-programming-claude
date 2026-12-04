@@ -1,0 +1,18 @@
+{
+ "kind": "update",
+ "condition": "trained-U2",
+ "seed": 1,
+ "update": "U2",
+ "base_run": "grad",
+ "base_weights": "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/experiments/moe/results/grad/base_full.npz",
+ "current_tasks": {
+  "0": "copy",
+  "1": "reverse",
+  "2": "swap_pairs",
+  "3": "caesar3",
+  "4": "digit_plus1",
+  "5": "running_max",
+  "6": "rotate_right_1",
+  "7": "digit_times2"
+ }
+}

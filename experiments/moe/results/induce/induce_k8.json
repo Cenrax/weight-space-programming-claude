@@ -1,0 +1,112 @@
+{
+ "dsl_affine": {
+  "families": {
+   "T0": "affine a=1 b=0",
+   "T1": "affine a=1 b=0",
+   "T2": "affine a=1 b=0",
+   "T3": "affine a=1 b=3",
+   "T4": "affine a=1 b=1",
+   "T5": "max",
+   "T6": "affine a=1 b=0",
+   "T7": "affine a=2 b=0"
+  },
+  "base": {
+   "T0": 1.0,
+   "T1": 1.0,
+   "T2": 1.0,
+   "T3": 1.0,
+   "T4": 1.0,
+   "T5": 1.0,
+   "T6": 1.0,
+   "T7": 1.0
+  },
+  "base_mean": 1.0,
+  "updates": {
+   "U1": {
+    "family": "affine a=1 b=5",
+    "new_task": 1.0,
+    "old_after_mean": 1.0
+   },
+   "U2": {
+    "family": "affine a=25 b=25",
+    "new_task": 1.0,
+    "old_after_mean": 1.0
+   },
+   "U3": {
+    "family": "lookup",
+    "new_task": 0.515,
+    "old_after_mean": 1.0
+   },
+   "U4": {
+    "family": "affine a=3 b=0",
+    "new_task": 1.0,
+    "old_after_mean": 1.0
+   },
+   "U5": {
+    "family": "affine a=1 b=1",
+    "new_task": 1.0,
+    "old_after_mean": 1.0
+   },
+   "U6": {
+    "family": "affine a=1 b=0",
+    "new_task": 1.0,
+    "old_after_mean": 1.0
+   }
+  }
+ },
+ "dsl_lookup": {
+  "families": {
+   "T0": "lookup",
+   "T1": "lookup",
+   "T2": "lookup",
+   "T3": "lookup",
+   "T4": "lookup",
+   "T5": "max",
+   "T6": "lookup",
+   "T7": "lookup"
+  },
+  "base": {
+   "T0": 1.0,
+   "T1": 1.0,
+   "T2": 1.0,
+   "T3": 0.375,
+   "T4": 1.0,
+   "T5": 1.0,
+   "T6": 1.0,
+   "T7": 1.0
+  },
+  "base_mean": 0.921875,
+  "updates": {
+   "U1": {
+    "family": "lookup",
+    "new_task": 0.375,
+    "old_after_mean": 1.0
+   },
+   "U2": {
+    "family": "lookup",
+    "new_task": 0.253,
+    "old_after_mean": 0.9270833333333334
+   },
+   "U3": {
+    "family": "lookup",
+    "new_task": 0.515,
+    "old_after_mean": 0.9270833333333334
+   },
+   "U4": {
+    "family": "lookup",
+    "new_task": 1.0,
+    "old_after_mean": 0.9166666666666666
+   },
+   "U5": {
+    "family": "lookup",
+    "new_task": 0.391,
+    "old_after_mean": 0.9270833333333334
+   },
+   "U6": {
+    "family": "lookup",
+    "new_task": 1.0,
+    "old_after_mean": 0.9166666666666666
+   }
+  }
+ }
+}

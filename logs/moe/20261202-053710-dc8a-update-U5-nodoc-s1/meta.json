@@ -1,0 +1,8 @@
+{
+ "kind": "update",
+ "condition": "update-U5-nodoc",
+ "seed": 1,
+ "update": "U5",
+ "base_run": "20261202-044107-253c-build-ex-s1",
+ "base_weights": "logs/moe/20261202-044107-253c-build-ex-s1/weights/latest.npz"
+}

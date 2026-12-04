@@ -1,0 +1,22 @@
+{
+  "exp_id": "rulepatch",
+  "run_id": "20261203-121531-526a-patch-GATE-s1",
+  "model": "claude-opus-5-5",
+  "condition": "patch-GATE",
+  "target": null,
+  "answer": null,
+  "correct": null,
+  "confidence": null,
+  "score": null,
+  "tokens_in": 171746,
+  "tokens_out": 6673,
+  "cost_usd": 0.269438,
+  "timestamp": "2026-12-03T12:16:49+0530",
+  "status": "complete",
+  "n_turns": 12,
+  "stop_reason": "end_turn",
+  "kind": "patch",
+  "seed": 1,
+  "patch": "GATE",
+  "base_weights": "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/logs/rulepatch/20261203-052248-6853-patch-P20-s1/weights/latest.npz"
+}

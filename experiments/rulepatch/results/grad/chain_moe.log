@@ -1,0 +1,21 @@
+moe lr tuning on P01 {0.0001: 0.96875, 0.0003: 0.96, 0.001: 0.9075} -> 0.0001
+moe P01 {"affected_acc": 1.0, "mean_acc": 0.9836, "locality": 0.992}
+moe P02 {"affected_acc": 0.97, "mean_acc": 0.8618, "locality": 0.9777499999999999}
+moe P03 {"affected_acc": 0.6533333333333333, "mean_acc": 0.8503999999999999, "locality": 0.9445}
+moe P04 {"affected_acc": 1.0, "mean_acc": 0.8161999999999999, "locality": 0.9387500000000001}
+moe P05 {"affected_acc": 0.8566666666666667, "mean_acc": 0.752, "locality": 0.91075}
+moe P06 {"affected_acc": 0.97, "mean_acc": 0.72, "locality": 0.9289999999999999}
+moe P07 {"affected_acc": 0.5266666666666666, "mean_acc": 0.6654, "locality": 0.88875}
+moe P08 {"affected_acc": 0.6733333333333333, "mean_acc": 0.6748333333333333, "locality": 0.8550000000000001}
+moe P09 {"affected_acc": 0.9133333333333333, "mean_acc": 0.6321666666666667, "locality": 0.8916000000000001}
+moe P10 {"affected_acc": 0.99, "mean_acc": 0.7031666666666667, "locality": 0.8392}
+moe P11 {"affected_acc": 1.0, "mean_acc": 0.6978333333333334, "locality": 0.8284}
+moe P12 {"affected_acc": 0.7266666666666667, "mean_acc": 0.6815000000000001, "locality": 0.8560000000000001}
+moe P13 {"affected_acc": 0.49333333333333335, "mean_acc": 0.6210000000000001, "locality": 0.86}
+moe P14 {"affected_acc": 0.55, "mean_acc": 0.6041428571428572, "locality": 0.7363333333333334}
+moe P15 {"affected_acc": 0.9090909090909091, "mean_acc": 0.604, "locality": 0.8504999999999999}
+moe P16 {"affected_acc": 0.9266666666666666, "mean_acc": 0.5401428571428571, "locality": 0.8388333333333334}
+moe P17 {"affected_acc": 0.3566666666666667, "mean_acc": 0.5212857142857142, "locality": 0.8193333333333334}
+moe P18 {"affected_acc": 0.7933333333333333, "mean_acc": 0.5387142857142857, "locality": 0.8166666666666668}
+moe P19 {"affected_acc": 1.0, "mean_acc": 0.5098571428571429, "locality": 0.844}
+moe P20 {"affected_acc": 0.9566666666666667, "mean_acc": 0.4794285714285714, "locality": 0.8546666666666667}

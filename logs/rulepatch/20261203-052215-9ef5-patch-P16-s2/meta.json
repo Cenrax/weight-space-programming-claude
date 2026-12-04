@@ -1,0 +1,8 @@
+{
+ "kind": "patch",
+ "condition": "patch-P16",
+ "seed": 2,
+ "patch": "P16",
+ "base_run": "20261203-033742-ccd0-build-s2",
+ "base_weights": "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/logs/rulepatch/20261203-051821-ac3a-patch-P15-s2/weights/latest.npz"
+}

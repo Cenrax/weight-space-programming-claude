@@ -1,0 +1,20 @@
+{
+  "exp_id": "rulepatch",
+  "run_id": "20261203-031020-2d76-build-s1",
+  "model": "claude-opus-5-5",
+  "condition": "build",
+  "target": null,
+  "answer": null,
+  "correct": null,
+  "confidence": null,
+  "score": 1.0,
+  "tokens_in": 1312098,
+  "tokens_out": 78506,
+  "cost_usd": 3.000959,
+  "timestamp": "2026-12-03T03:36:55+0530",
+  "status": "complete",
+  "n_turns": 19,
+  "stop_reason": "end_turn",
+  "kind": "build",
+  "seed": 1
+}

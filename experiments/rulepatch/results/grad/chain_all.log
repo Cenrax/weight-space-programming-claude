@@ -1,0 +1,21 @@
+all lr tuning on P01 {0.0001: 0.96375, 0.0003: 0.92875, 0.001: 0.5774999999999999} -> 0.0001
+all P01 {"affected_acc": 1.0, "mean_acc": 0.9678000000000001, "locality": 0.97675}
+all P02 {"affected_acc": 0.9966666666666667, "mean_acc": 0.8394, "locality": 0.9735}
+all P03 {"affected_acc": 0.7, "mean_acc": 0.7790000000000001, "locality": 0.92725}
+all P04 {"affected_acc": 1.0, "mean_acc": 0.7577999999999999, "locality": 0.91225}
+all P05 {"affected_acc": 0.8966666666666666, "mean_acc": 0.7082, "locality": 0.9055}
+all P06 {"affected_acc": 1.0, "mean_acc": 0.663, "locality": 0.86975}
+all P07 {"affected_acc": 0.67, "mean_acc": 0.6394, "locality": 0.8917499999999999}
+all P08 {"affected_acc": 0.8566666666666667, "mean_acc": 0.6289999999999999, "locality": 0.8298}
+all P09 {"affected_acc": 0.8533333333333334, "mean_acc": 0.6398333333333334, "locality": 0.8865999999999999}
+all P10 {"affected_acc": 0.9866666666666667, "mean_acc": 0.7128333333333333, "locality": 0.9052}
+all P11 {"affected_acc": 1.0, "mean_acc": 0.6898333333333334, "locality": 0.8178000000000001}
+all P12 {"affected_acc": 0.46, "mean_acc": 0.6883333333333334, "locality": 0.8824}
+all P13 {"affected_acc": 0.6833333333333333, "mean_acc": 0.5943333333333333, "locality": 0.8588000000000001}
+all P14 {"affected_acc": 0.7266666666666667, "mean_acc": 0.5991428571428571, "locality": 0.7896666666666666}
+all P15 {"affected_acc": 1.0, "mean_acc": 0.5697142857142857, "locality": 0.8381666666666665}
+all P16 {"affected_acc": 1.0, "mean_acc": 0.5755714285714285, "locality": 0.8878333333333334}
+all P17 {"affected_acc": 0.26666666666666666, "mean_acc": 0.5601428571428572, "locality": 0.8805000000000001}
+all P18 {"affected_acc": 0.9933333333333333, "mean_acc": 0.5444285714285714, "locality": 0.8186666666666665}
+all P19 {"affected_acc": 0.9066666666666666, "mean_acc": 0.485, "locality": 0.7773333333333334}
+all P20 {"affected_acc": 0.9833333333333333, "mean_acc": 0.47200000000000003, "locality": 0.8506666666666667}

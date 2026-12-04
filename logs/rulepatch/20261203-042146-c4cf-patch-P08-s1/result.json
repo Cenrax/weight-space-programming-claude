@@ -1,0 +1,23 @@
+{
+  "exp_id": "rulepatch",
+  "run_id": "20261203-042146-c4cf-patch-P08-s1",
+  "model": "claude-opus-5-5",
+  "condition": "patch-P08",
+  "target": null,
+  "answer": null,
+  "correct": null,
+  "confidence": null,
+  "score": 1.0,
+  "tokens_in": 124352,
+  "tokens_out": 7697,
+  "cost_usd": 0.289091,
+  "timestamp": "2026-12-03T04:27:34+0530",
+  "status": "complete",
+  "n_turns": 6,
+  "stop_reason": "end_turn",
+  "kind": "patch",
+  "seed": 1,
+  "patch": "P08",
+  "base_run": "20261203-031020-2d76-build-s1",
+  "base_weights": "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/logs/rulepatch/20261203-041601-c8be-patch-P07-s1/weights/latest.npz"
+}

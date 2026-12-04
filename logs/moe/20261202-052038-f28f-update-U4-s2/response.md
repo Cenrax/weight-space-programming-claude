@@ -1,0 +1,5 @@
+I worked out the new T4 rule as **multiply each digit by 3, mod 10**. All 8 new examples fit it (for example 8→4, 3→9, 7→1). Output positions are unchanged: y_j still comes from x_j.
+
+**What I changed:** only the output side of layer-1 expert 4 (`L1_W2[4]`). The 10 hidden units for digits 0–9 already fire on the fetched digit. I changed which logit each one writes to: unit d now adds 10 to the logit for (3·d mod 10), where it used to be (d+1 mod 10). That's 20 non-zero weights edited: 10 old entries set to zero and 10 new ones set to 10. Layer 0 (which position to read from), the routers, the attention heads and all other experts are untouched. Only `L1_W2` was saved; every other tensor is as it was.
+
+**Checks:** the model gets 100% exact match on all given examples, both the 8 new T4 ones and the regression examples for T0, T1, T2, T3, T5, T6 and T7. It also gets 100% on 500 fresh random T4 inputs, but those were scored against my reading of the rule, so they only confirm the weights do what I intended.

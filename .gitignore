@@ -34,3 +34,13 @@ logs/exp8/*/weights/
 logs/exp8/*/final_edit.npz
 experiments/exp8/cache/
 vendor/
+
+# WSP-MoE / RulePatch / Policy Packs (2026-12-04)
+# - per-run weight snapshots written by the sandbox (15 MB each, ~2.7 GB total). The published artifacts are the
+#   transcripts/grades in logs/*/ and the compiled Policy Packs in experiments/policypack/packs/*.ppk.
+logs/moe/*/weights/
+logs/rulepatch/*/weights/
+# - merged LoRA fine-tune of MiniCPM5-2B (4.7 GB; rebuild with `python -m experiments.rulepatch.llm_ft --base`)
+experiments/rulepatch/results/llm_ft/base_merged/
+# - duplicate safety copy of the S3 base (experiments/moe/results/grad/base_full.npz is kept)
+experiments/moe/results/grad/base_full.backup.npz

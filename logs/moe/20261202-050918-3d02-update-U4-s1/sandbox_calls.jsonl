@@ -1,0 +1,1 @@
+{"time": "05:09:38", "name": "save_weights", "used": 0, "budget": null, "ok": true, "duration_s": 0.266, "args": [], "kwargs": {"L1_W2": {"ndarray": [12, 256, 256], "dtype": "float32"}}, "result": "saved ['L1_W2'] (save #1)"}

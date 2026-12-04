@@ -1,0 +1,23 @@
+{
+  "exp_id": "moe",
+  "run_id": "20261202-051458-7bb3-update-H4-s1",
+  "model": "claude-opus-5-5",
+  "condition": "update-H4",
+  "target": null,
+  "answer": null,
+  "correct": null,
+  "confidence": null,
+  "score": 1.0,
+  "tokens_in": 129871,
+  "tokens_out": 6248,
+  "cost_usd": 0.236194,
+  "timestamp": "2026-12-02T05:21:49+0530",
+  "status": "complete",
+  "n_turns": 10,
+  "stop_reason": "end_turn",
+  "kind": "update",
+  "seed": 1,
+  "update": "H4",
+  "base_run": "20261202-044107-253c-build-ex-s1",
+  "base_weights": "logs/moe/20261202-044107-253c-build-ex-s1/weights/latest.npz"
+}

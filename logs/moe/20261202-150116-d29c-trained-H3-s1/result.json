@@ -1,0 +1,33 @@
+{
+  "exp_id": "moe",
+  "run_id": "20261202-150116-d29c-trained-H3-s1",
+  "model": "claude-opus-5-5",
+  "condition": "trained-H3",
+  "target": null,
+  "answer": null,
+  "correct": null,
+  "confidence": null,
+  "score": 1.0,
+  "tokens_in": 4524344,
+  "tokens_out": 108919,
+  "cost_usd": 3.705369,
+  "timestamp": "2026-12-02T15:37:20+0530",
+  "status": "complete",
+  "n_turns": 58,
+  "stop_reason": "end_turn",
+  "kind": "update",
+  "seed": 1,
+  "update": "H3",
+  "base_run": "grad",
+  "base_weights": "/Users/subham/Desktop/codes/weightspaceprogrammingclaude/experiments/moe/results/grad/base_full.npz",
+  "current_tasks": {
+    "0": "copy",
+    "1": "reverse",
+    "2": "swap_pairs",
+    "3": "caesar3",
+    "4": "digit_plus1",
+    "5": "running_max",
+    "6": "rotate_right_1",
+    "7": "digit_times2"
+  }
+}

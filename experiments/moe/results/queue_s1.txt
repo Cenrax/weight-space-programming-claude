@@ -1,0 +1,12 @@
+--update U1 --base logs/moe/20261202-044107-253c-build-ex-s1 --no-doc --seed 1
+--update U2 --base logs/moe/20261202-044107-253c-build-ex-s1 --no-doc --seed 1
+--update U3 --base logs/moe/20261202-044107-253c-build-ex-s1 --no-doc --seed 1
+--update U4 --base logs/moe/20261202-044107-253c-build-ex-s1 --no-doc --seed 1
+--update U5 --base logs/moe/20261202-044107-253c-build-ex-s1 --no-doc --seed 1
+--update U6 --base logs/moe/20261202-044107-253c-build-ex-s1 --no-doc --seed 1
+--update H1 --base logs/moe/20261202-044107-253c-build-ex-s1 --no-doc --seed 1
+--update H2 --base logs/moe/20261202-044107-253c-build-ex-s1 --no-doc --seed 1
+--update H3 --base logs/moe/20261202-044107-253c-build-ex-s1 --no-doc --seed 1
+--update H4 --base logs/moe/20261202-044107-253c-build-ex-s1 --no-doc --seed 1
+--update H5 --base logs/moe/20261202-044107-253c-build-ex-s1 --no-doc --seed 1
+--update H6 --base logs/moe/20261202-044107-253c-build-ex-s1 --no-doc --seed 1

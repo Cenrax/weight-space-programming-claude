@@ -1,0 +1,38 @@
+{
+ "n_done": 19,
+ "acc": {
+  "T0": 1.0,
+  "T1": 1.0,
+  "T2": 1.0,
+  "T3": 1.0,
+  "T4": 1.0,
+  "T5": 1.0,
+  "T6": 1.0
+ },
+ "acc_sub": {
+  "T0": 1.0,
+  "T1": 1.0,
+  "T2": 1.0,
+  "T3": 1.0,
+  "T4": 1.0,
+  "T5": 1.0,
+  "T6": 1.0
+ },
+ "mean_acc": 1.0,
+ "mean_acc_sub": 1.0,
+ "patch": "P19",
+ "affected_acc": 1.0,
+ "affected_acc_sub": 1.0,
+ "locality": 1.0,
+ "n_changed": 1,
+ "changed_tensors": [
+  "L0_W1"
+ ],
+ "changed_slots": [
+  "L0_W1[3]"
+ ],
+ "shared_changed": [],
+ "saved": true,
+ "run": "20261203-052011-d076-patch-P19-s1",
+ "cost_usd": 0.258199
+}

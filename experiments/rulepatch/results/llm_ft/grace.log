@@ -1,0 +1,28 @@
+W1203 09:18:02.545000 82520 venv/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/381 [00:00<?, ?it/s]Loading weights: 100%|██████████| 381/381 [00:00<00:00, 5926.55it/s]
+grace layer 28 median key distance 40.77
+Loading weights:   0%|          | 0/381 [00:00<?, ?it/s]Loading weights: 100%|██████████| 381/381 [00:00<00:00, 26153.48it/s]
+Loading weights:   0%|          | 0/381 [00:00<?, ?it/s]Loading weights: 100%|██████████| 381/381 [00:00<00:00, 5364.08it/s]
+Loading weights:   0%|          | 0/381 [00:00<?, ?it/s]Loading weights: 100%|██████████| 381/381 [00:00<00:00, 6130.24it/s]
+grace eps tuning on P01 {0.02: 0.5116666666666667, 0.1: 0.5366666666666667, 0.3: 0.5666666666666667} -> 0.3
+Loading weights:   0%|          | 0/381 [00:00<?, ?it/s]Loading weights: 100%|██████████| 381/381 [00:00<00:00, 5097.94it/s]
+grace P01 {"mean_acc": 0.9933333333333334, "affected_acc": 0.14, "locality": 1.0}
+grace P02 {"mean_acc": 0.9853333333333332, "affected_acc": 0.0, "locality": 1.0}
+grace P03 {"mean_acc": 0.9800000000000001, "affected_acc": 0.14, "locality": 1.0}
+grace P04 {"mean_acc": 0.9813333333333333, "affected_acc": 0.56, "locality": 1.0}
+grace P05 {"mean_acc": 0.9719999999999999, "affected_acc": 0.62, "locality": 0.9983333333333333}
+grace P06 {"mean_acc": 0.9333333333333332, "affected_acc": 0.99, "locality": 1.0}
+grace P07 {"mean_acc": 0.9186666666666667, "affected_acc": 0.09, "locality": 1.0}
+grace P08 {"mean_acc": 0.8000000000000002, "affected_acc": 0.22, "locality": 1.0}
+grace P09 {"mean_acc": 0.7455555555555556, "affected_acc": 0.41, "locality": 0.9733333333333333}
+grace P10 {"mean_acc": 0.7666666666666666, "affected_acc": 1.0, "locality": 1.0}
+grace P11 {"mean_acc": 0.7622222222222222, "affected_acc": 0.95, "locality": 1.0}
+grace P12 {"mean_acc": 0.758888888888889, "affected_acc": 0.26, "locality": 1.0}
+grace P13 {"mean_acc": 0.7411111111111112, "affected_acc": 0.51, "locality": 0.984}
+grace P14 {"mean_acc": 0.6504761904761905, "affected_acc": 0.15, "locality": 0.9922222222222222}
+grace P15 {"mean_acc": 0.6647619047619048, "affected_acc": 0.45454545454545453, "locality": 1.0}
+grace P16 {"mean_acc": 0.6514285714285714, "affected_acc": 0.13, "locality": 1.0}
+grace P17 {"mean_acc": 0.6238095238095237, "affected_acc": 0.02, "locality": 0.9811111111111112}
+grace P18 {"mean_acc": 0.6428571428571429, "affected_acc": 0.47, "locality": 0.9955555555555556}
+grace P19 {"mean_acc": 0.64, "affected_acc": 0.0, "locality": 0.9988888888888888}
+grace P20 {"mean_acc": 0.6247619047619049, "affected_acc": 0.58, "locality": 1.0}

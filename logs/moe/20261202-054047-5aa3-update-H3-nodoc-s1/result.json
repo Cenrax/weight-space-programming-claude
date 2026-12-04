@@ -1,0 +1,23 @@
+{
+  "exp_id": "moe",
+  "run_id": "20261202-054047-5aa3-update-H3-nodoc-s1",
+  "model": "claude-opus-5-5",
+  "condition": "update-H3-nodoc",
+  "target": null,
+  "answer": null,
+  "correct": null,
+  "confidence": null,
+  "score": 1.0,
+  "tokens_in": 113025,
+  "tokens_out": 4406,
+  "cost_usd": 0.232696,
+  "timestamp": "2026-12-02T05:44:22+0530",
+  "status": "complete",
+  "n_turns": 7,
+  "stop_reason": "end_turn",
+  "kind": "update",
+  "seed": 1,
+  "update": "H3",
+  "base_run": "20261202-044107-253c-build-ex-s1",
+  "base_weights": "logs/moe/20261202-044107-253c-build-ex-s1/weights/latest.npz"
+}
